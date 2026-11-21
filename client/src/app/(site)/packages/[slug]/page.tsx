@@ -91,9 +91,12 @@ export default async function PackagePage({
   );
 
   const defaultPkg = DEFAULT_PACKAGES.find((p) => p.slug === pkg.slug || p.id === pkg.id);
+  const pkgImageUrls = (pkg.images || []).map((i) => i.url).join(',');
+  const defaultImageUrls = (defaultPkg?.images || []).map((i) => i.url).join(',');
   const isDummyImages =
     !pkg.images ||
     pkg.images.length === 0 ||
+    (Boolean(defaultPkg) && pkgImageUrls !== defaultImageUrls) ||
     pkg.images.some(
       (i) =>
         i.url.includes('gallery-') ||

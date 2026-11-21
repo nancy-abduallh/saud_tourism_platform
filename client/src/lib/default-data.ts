@@ -396,7 +396,7 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
       { id: 1, url: '/images/makkah.jpg' },
       { id: 2, url: '/images/madinah-umbrellas.jpg' },
       { id: 3, url: '/images/madinah.jpg' },
-      { id: 4, url: '/images/medical-salam-park.jpg' },
+      { id: 4, url: '/images/makkah-kaaba-mataf.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -456,9 +456,9 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     destination: { name: 'تبوك', slug: 'tabuk' },
     images: [
       { id: 1, url: '/images/haql-shipwreck.jpg' },
-      { id: 2, url: '/images/tuwaiq-safari.jpg' },
+      { id: 2, url: '/images/tabuk-disah-canyon.jpg' },
       { id: 3, url: '/images/red-sea-aerial-islands.jpg' },
-      { id: 4, url: '/images/alula-heritage-canyon.jpg' },
+      { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -517,9 +517,9 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     destination: { name: 'القصيم', slug: 'qassim' },
     images: [
       { id: 1, url: '/images/qassim-souq-musawkaf.jpg' },
-      { id: 2, url: '/images/diriyah-atturaif.jpg' },
-      { id: 3, url: '/images/medical-ahsa.jpg' },
-      { id: 4, url: '/images/diriyah-night-palace.jpg' },
+      { id: 2, url: '/images/qassim-palm-groves.jpg' },
+      { id: 3, url: '/images/qassim-heritage-village.jpg' },
+      { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -547,8 +547,8 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     destination: { name: 'الخرج', slug: 'kharj' },
     images: [
       { id: 1, url: '/images/kharj-palace-abdulaziz.jpg' },
-      { id: 2, url: '/images/qassim.jpg' },
-      { id: 3, url: '/images/medical-salam-park.jpg' },
+      { id: 2, url: '/images/kharj-palace-detail.jpg' },
+      { id: 3, url: '/images/qassim-palm-groves.jpg' },
       { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
@@ -637,8 +637,8 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     images: [
       { id: 1, url: '/images/madinah-umbrellas.jpg' },
       { id: 2, url: '/images/makkah-royal-kaaba-suite.jpg' },
-      { id: 3, url: '/images/tuwaiq-range-rover.jpg' },
-      { id: 4, url: '/images/medical-salam-park.jpg' },
+      { id: 3, url: '/images/makkah.jpg' },
+      { id: 4, url: '/images/makkah-kaaba-mataf.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [

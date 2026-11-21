@@ -255,9 +255,12 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
         const [itinerary] = await p.query<any[]>('SELECT id, day_number, title, description FROM itinerary_days WHERE package_id = ? ORDER BY day_number ASC', [r.id]);
 
         // Validate if DB images are dummy/placeholder gallery-*.jpg or pkg-*.jpg or outdated
+        const dbUrls = (images || []).map((img: any) => img.url).join(',');
+        const defaultUrls = (defaultPkg?.images || []).map((img: any) => img.url).join(',');
         const isDummyGallery =
           !images ||
           images.length === 0 ||
+          (Boolean(defaultPkg) && dbUrls !== defaultUrls) ||
           images.some((img: any) =>
             img.url.includes('gallery-') ||
             img.url.includes('/images/pkg-') ||
