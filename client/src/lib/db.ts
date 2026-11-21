@@ -184,7 +184,7 @@ export async function getPackages(filter?: { destination?: string; featuredOnly?
       const [rows] = await p.query<any[]>(query, params);
       if (Array.isArray(rows)) {
         return rows.map((r) => {
-          const defaultPkg = DEFAULT_PACKAGES.find((pkg) => pkg.slug === r.slug || pkg.id === r.id);
+          const defaultPkg = DEFAULT_PACKAGES.find((pkg) => pkg.slug === r.slug);
           const coverImage = (defaultPkg && (r.cover_image?.includes('gallery-') || r.cover_image?.includes('pkg-') || r.cover_image !== defaultPkg.coverImage))
             ? defaultPkg.coverImage
             : (r.cover_image || defaultPkg?.coverImage || '/images/tuwaiq-edge.jpg');

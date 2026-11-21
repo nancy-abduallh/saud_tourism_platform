@@ -90,7 +90,7 @@ export default async function PackagePage({
     []
   );
 
-  const defaultPkg = DEFAULT_PACKAGES.find((p) => p.slug === pkg.slug || p.id === pkg.id);
+  const defaultPkg = DEFAULT_PACKAGES.find((p) => p.slug === slug || p.slug === pkg.slug);
   const pkgImageUrls = (pkg.images || []).map((i) => i.url).join(',');
   const defaultImageUrls = (defaultPkg?.images || []).map((i) => i.url).join(',');
   const isDummyImages =
