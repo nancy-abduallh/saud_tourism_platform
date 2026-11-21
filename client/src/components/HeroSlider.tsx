@@ -55,7 +55,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
 
   return (
     <motion.section
-      className="relative z-10 min-h-[700px] sm:min-h-[780px] lg:min-h-[880px] w-full bg-navy-950 overflow-hidden"
+      className="relative z-10 min-h-[640px] sm:min-h-[780px] lg:min-h-[880px] w-full bg-navy-950 overflow-hidden"
       style={{ touchAction: 'pan-y' }}
       onPanEnd={(_, info) => {
         if (info.offset.x < -80) next();
@@ -94,7 +94,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
       </div>
 
       {/* Content */}
-      <div className="container-x relative z-40 grid min-h-[700px] sm:min-h-[780px] lg:min-h-[880px] items-center gap-8 pb-16 pt-24 sm:pb-36 sm:pt-28 lg:grid-cols-[1fr_auto]">
+      <div className="container-x relative z-40 grid min-h-[640px] sm:min-h-[780px] lg:min-h-[880px] items-center gap-8 pb-20 pt-24 sm:pb-36 sm:pt-28 lg:grid-cols-[1fr_auto]">
         <AnimatePresence mode="wait">
           <motion.div key={index} variants={group} initial="hidden" animate="show" exit="exit" className="max-w-2xl xl:max-w-3xl">
             {slide.titleEn && (
@@ -126,9 +126,9 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
               )}
             </motion.h1>
             {slide.subtitle && <motion.p variants={fade} className="mt-3 sm:mt-5 max-w-xl text-sm leading-6 text-white/80 sm:text-lg sm:leading-8">{slide.subtitle}</motion.p>}
-            <motion.div variants={fade} className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-              <Link href={slide.ctaLink} className="btn-gold px-6 sm:px-8 py-3 text-base sm:text-lg text-center justify-center">{slide.ctaText}</Link>
-              <Link href="/contact" className="btn-outline px-6 sm:px-8 py-3 text-base sm:text-lg text-center justify-center">استشارة خاصة</Link>
+            <motion.div variants={fade} className="mt-6 sm:mt-7 flex flex-row items-center gap-3 sm:gap-4">
+              <Link href={slide.ctaLink} className="btn-gold flex-1 sm:flex-none px-5 sm:px-8 py-3 text-sm sm:text-lg text-center justify-center">{slide.ctaText}</Link>
+              <Link href="/contact" className="btn-outline flex-1 sm:flex-none px-5 sm:px-8 py-3 text-sm sm:text-lg text-center justify-center">استشارة خاصة</Link>
             </motion.div>
 
             {/* Slider Switcher Controls */}
@@ -198,7 +198,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
           </motion.div>
         </AnimatePresence>
 
-        <div className="w-full max-w-xl mx-auto lg:mx-0 lg:w-[480px] xl:w-[520px] justify-self-end relative z-40 mt-4 lg:mt-0">
+        <div className="hidden lg:block w-[460px] lg:w-[480px] xl:w-[520px] justify-self-end relative z-50">
           <HeroSearch destinations={destinations} />
         </div>
       </div>

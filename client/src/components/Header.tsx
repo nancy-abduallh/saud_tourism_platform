@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Phone,
   Radio,
+  Search,
   Sparkles,
   Star,
   Users,
@@ -21,13 +22,21 @@ import {
 import clsx from 'clsx';
 import { EASE } from '@/lib/motion';
 import LiveBanner from './LiveBanner';
+import MobileSearchModal from './MobileSearchModal';
 import type { LiveStreamSettings } from '@/lib/types';
 
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [liveSettings, setLiveSettings] = useState<LiveStreamSettings | null>(null);
+
+  useEffect(() => {
+    const handleOpen = () => setSearchOpen(true);
+    window.addEventListener('open-search-modal', handleOpen);
+    return () => window.removeEventListener('open-search-modal', handleOpen);
+  }, []);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -155,6 +164,16 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link href="/packages" className="btn-gold hidden !py-2.5 text-sm sm:inline-flex">احجز الآن</Link>
 
+          {/* Mobile Search Icon Button in Navbar */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex lg:hidden items-center justify-center h-10 w-10 rounded-xl bg-gold-500/15 border border-gold-400/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 active:scale-90 transition-transform shadow-sm"
+            aria-label="البحث عن باقة أو وجهة"
+          >
+            <Search size={18} />
+          </button>
+
           {/* Quick WhatsApp Concierge Button on Mobile */}
           <a
             href="https://wa.me/966571713078?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D9%88%D9%86%D8%B3%D9%8A%D8%B1%D8%AC%20SA%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9"
@@ -216,8 +235,26 @@ export default function Header() {
                 </a>
               </div>
 
+              {/* Quick Search Trigger in Drawer */}
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="flex w-full items-center justify-between rounded-xl border border-gold-500/30 bg-gold-500/10 px-3.5 py-2.5 text-xs font-bold text-gold-300 transition-all active:scale-[0.98]"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Search size={16} className="text-gold-400" />
+                  <span>تخصيص وبحث الرحلات (نافذة سريعة)</span>
+                </div>
+                <span className="text-[10px] bg-gold-500/20 px-2 py-0.5 rounded-full border border-gold-500/30 text-gold-200">
+                  ابحث الآن
+                </span>
+              </button>
+
               {/* Navigation Items App List */}
-              <div className="space-y-1.5 pt-2">
+              <div className="space-y-1.5 pt-1">
                 {links.map((l) => {
                   const Icon = l.icon || Compass;
                   const isActive = pathname === l.href;
@@ -270,6 +307,9 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Mobile Search Bottom Sheet Pop Card (Slides from bottom to up) */}
+      <MobileSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </motion.header>
   );
 }
