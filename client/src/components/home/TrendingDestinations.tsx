@@ -138,49 +138,49 @@ export default function TrendingDestinations() {
           ))}
         </div>
 
-        {/* Bottom Grid: 3 Cards */}
-        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 touch-scroll">
+        {/* Bottom Grid: 3 Cards (Clean Responsive Grid - No Slider) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {TRENDING_BOTTOM.map((dest, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.2 + idx * 0.1 }}
-              className="w-[80vw] max-w-[300px] shrink-0 sm:w-auto snap-center"
+              transition={{ delay: 0.15 + idx * 0.08 }}
+              className="w-full"
             >
               <Link
                 href={dest.href}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/10 bg-navy-900 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-2xl hover:shadow-black"
+                className="group relative block aspect-[16/9] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/10 bg-navy-900 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-2xl hover:shadow-black active:scale-[0.99]"
               >
                 <img
                   src={dest.image}
                   alt={dest.name}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
 
                 {/* Top Badge */}
-                <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy-950/85 px-3 py-1 text-xs font-black text-white backdrop-blur-md">
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy-950/85 px-3 py-1 text-xs font-black text-white backdrop-blur-md shadow-md">
                     <span>🇸🇦</span>
                     <span>{dest.name}</span>
                   </span>
                 </div>
 
-                <div className="absolute top-3 left-3 rounded-lg border border-gold-500/30 bg-navy-950/80 px-2 py-0.5 text-[11px] font-bold text-gold-300">
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-xl border border-gold-500/30 bg-navy-950/80 px-2.5 py-0.5 text-xs font-black text-gold-300 backdrop-blur-md shadow-sm">
                   {dest.rating}
                 </div>
 
                 {/* Bottom Content */}
-                <div className="absolute bottom-0 right-0 left-0 p-5">
-                  <span className="inline-block text-[10px] font-bold text-gold-400 mb-1">
+                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+                  <span className="inline-block rounded-lg bg-gold-500/20 border border-gold-500/40 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-gold-300 mb-1.5">
                     {dest.tag}
                   </span>
-                  <h3 className="font-display text-xl font-black text-white group-hover:text-gold-300 transition-colors">
+                  <h3 className="font-display text-lg sm:text-xl font-black text-white group-hover:text-gold-300 transition-colors leading-tight">
                     {dest.name}
                   </h3>
-                  <p className="mt-1 text-xs text-white/70 line-clamp-2 leading-relaxed">
+                  <p className="mt-1 text-xs text-white/75 line-clamp-2 leading-relaxed">
                     {dest.subtitle}
                   </p>
                 </div>
