@@ -10,7 +10,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header />
-      <main className="pb-20 md:pb-0">{children}</main>
+      <main>{children}</main>
       <Footer settings={settings} />
       <FloatingActions settings={settings} />
       <MobileBottomNav settings={settings} />

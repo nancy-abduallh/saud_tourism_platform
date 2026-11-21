@@ -11,7 +11,7 @@ export default function CtaBanner() {
   const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
 
   return (
-    <section ref={ref} className="relative overflow-hidden py-28 md:py-36">
+    <section ref={ref} className="relative overflow-hidden bg-navy-950 py-16 md:py-36">
       <motion.div style={{ y }} className="absolute inset-x-0 -top-[15%] h-[130%]">
         <Img src="/images/gallery-3.jpg" alt="رحلتك الفاخرة تبدأ من هنا - SA للسياحة السعودية" className="h-full w-full object-cover" />
       </motion.div>
