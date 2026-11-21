@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import clsx from 'clsx';
@@ -23,6 +23,22 @@ export default function Gallery({ images, title }: { images: string[]; title: st
     setActiveMobileIdx((prev) => (prev - 1 + images.length) % images.length);
   };
 
+  // Keyboard navigation for Lightbox
+  useEffect(() => {
+    if (open === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowLeft') {
+        setOpen((prev) => (prev !== null ? (prev + 1) % images.length : null));
+      }
+      if (e.key === 'ArrowRight') {
+        setOpen((prev) => (prev !== null ? (prev - 1 + images.length) % images.length : null));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, images.length]);
+
   return (
     <>
       {/* ========================================================= */}
@@ -31,7 +47,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
       <div className="block sm:hidden w-full">
         {/* Main Active Image Box */}
         <div
-          className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-gold-400/80 bg-navy-900 shadow-md select-none"
+          className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-gold-400/80 bg-navy-900 shadow-md select-none cursor-pointer"
           onClick={() => setOpen(activeMobileIdx)}
         >
           <AnimatePresence mode="wait">
@@ -53,27 +69,27 @@ export default function Gallery({ images, title }: { images: string[]; title: st
 
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none" />
 
-          {/* Navigation Arrows for Mobile */}
+          {/* Navigation Arrows for Mobile (Explicit Left and Right positioning) */}
           {images.length > 1 && (
             <>
-              {/* Next in RTL: points Left */}
+              {/* Left Arrow (points Left) */}
               <button
                 type="button"
                 onClick={nextMobile}
-                className="absolute start-2 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-navy-950/75 border border-gold-400/50 text-gold-300 shadow-md backdrop-blur-md active:scale-90"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full bg-navy-950/85 border border-gold-400/70 text-gold-300 shadow-lg backdrop-blur-md active:scale-90 z-20 cursor-pointer hover:bg-gold-500 hover:text-navy-950 transition-colors"
                 aria-label="الصورة التالية"
               >
-                <ChevronLeft size={18} />
+                <ChevronLeft size={20} />
               </button>
 
-              {/* Prev in RTL: points Right */}
+              {/* Right Arrow (points Right) */}
               <button
                 type="button"
                 onClick={prevMobile}
-                className="absolute end-2 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-navy-950/75 border border-gold-400/50 text-gold-300 shadow-md backdrop-blur-md active:scale-90"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full bg-navy-950/85 border border-gold-400/70 text-gold-300 shadow-lg backdrop-blur-md active:scale-90 z-20 cursor-pointer hover:bg-gold-500 hover:text-navy-950 transition-colors"
                 aria-label="الصورة السابقة"
               >
-                <ChevronRight size={18} />
+                <ChevronRight size={20} />
               </button>
             </>
           )}
@@ -102,7 +118,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
                   type="button"
                   onClick={() => setActiveMobileIdx(idx)}
                   className={clsx(
-                    'relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 active:scale-95',
+                    'relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 active:scale-95 cursor-pointer',
                     isActive
                       ? 'border-gold-500 ring-2 ring-gold-400/50 scale-105 opacity-100 shadow-md'
                       : 'border-slate-200/90 opacity-60 hover:opacity-100'
@@ -134,7 +150,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.08 }}
             className={clsx(
-              'group relative overflow-hidden rounded-2xl bg-navy-900 border border-slate-200/80 shadow-sm transition-all duration-300 hover:border-gold-400 hover:shadow-xl',
+              'group relative overflow-hidden rounded-2xl bg-navy-900 border border-slate-200/80 shadow-sm transition-all duration-300 hover:border-gold-400 hover:shadow-xl cursor-pointer',
               big && i === 0 && 'col-span-2 row-span-2'
             )}
           >
@@ -166,46 +182,48 @@ export default function Gallery({ images, title }: { images: string[]; title: st
             onClick={() => setOpen(null)}
           >
             {/* Top Bar */}
-            <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-              <span className="rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-gold-300 border border-gold-400/40">
+            <div className="absolute top-4 inset-x-4 flex items-center justify-between z-30">
+              <span className="rounded-full bg-navy-900/90 px-3.5 py-1 text-xs font-bold text-gold-300 border border-gold-400/40 shadow-lg">
                 {open + 1} / {images.length}
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(null)}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white hover:bg-gold-500 hover:text-navy-950 transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full bg-navy-900/90 text-white border border-white/20 hover:bg-gold-500 hover:text-navy-950 hover:border-gold-500 transition-all shadow-lg cursor-pointer active:scale-90"
                 aria-label="إغلاق"
               >
-                <X size={24} />
+                <X size={22} />
               </button>
             </div>
 
-            {/* Navigation Arrows */}
+            {/* Left Navigation Button (Points Left) */}
             {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOpen((open + 1) % images.length);
-                  }}
-                  className="absolute start-4 top-1/2 -translate-y-1/2 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-gold-400 hover:text-navy-950 transition-colors shadow-lg z-10"
-                  aria-label="التالي"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOpen((open - 1 + images.length) % images.length);
-                  }}
-                  className="absolute end-4 top-1/2 -translate-y-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-gold-400 hover:text-navy-950 transition-colors shadow-lg z-10"
-                  aria-label="السابق"
-                >
-                  <ChevronRight size={24} />
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen((open + 1) % images.length);
+                }}
+                className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-full bg-navy-950/90 border-2 border-gold-400/80 text-gold-300 hover:bg-gold-500 hover:text-navy-950 hover:scale-110 active:scale-95 transition-all duration-200 shadow-2xl backdrop-blur-md z-30 cursor-pointer"
+                aria-label="الصورة التالية"
+              >
+                <ChevronLeft size={24} className="sm:scale-125" />
+              </button>
+            )}
+
+            {/* Right Navigation Button (Points Right) */}
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen((open - 1 + images.length) % images.length);
+                }}
+                className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-full bg-navy-950/90 border-2 border-gold-400/80 text-gold-300 hover:bg-gold-500 hover:text-navy-950 hover:scale-110 active:scale-95 transition-all duration-200 shadow-2xl backdrop-blur-md z-30 cursor-pointer"
+                aria-label="الصورة السابقة"
+              >
+                <ChevronRight size={24} className="sm:scale-125" />
+              </button>
             )}
 
             {/* Main Lightbox Image */}
@@ -215,9 +233,9 @@ export default function Gallery({ images, title }: { images: string[]; title: st
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl shadow-2xl border border-gold-400/30"
+              className="max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl shadow-2xl border-2 border-gold-400/40 bg-navy-900"
             >
-              <Img src={images[open]} alt={title} className="max-h-[85vh] w-full object-contain" />
+              <Img src={images[open]} alt={title} className="max-h-[85vh] w-full object-contain select-none" />
             </motion.div>
           </motion.div>
         )}
