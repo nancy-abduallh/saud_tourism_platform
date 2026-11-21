@@ -1269,11 +1269,14 @@ export default function AdminSectionsPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-display text-base font-bold text-navy-950">
-                  وجهات الاستشفاء والعافية ({(data.medicalDestinations || []).length} وجهات)
+                <h3 className="font-display text-base font-bold text-navy-950 flex items-center gap-2">
+                  <span>وجهات الاستشفاء والعافية ({(data.medicalDestinations || []).length} وجهات)</span>
+                  <span className="rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 text-[10px] font-bold">
+                    أول 3 تظهر بالرئيسية + زر استعراض الكل
+                  </span>
                 </h3>
-                <p className="text-xs text-slate-500">
-                  تحكم كامل في نصوص، صور، ميزات، واقتباسات كل وجهة علاجية تظهر للمسافرين.
+                <p className="text-xs text-slate-500 mt-1">
+                  تظهر أول 3 وجهات في الصفحة الرئيسية للزوار، بينما تتاح كافة الوجهات الـ 7 في صفحة السياحة العلاجية الكاملة (/medical-tourism).
                 </p>
               </div>
 

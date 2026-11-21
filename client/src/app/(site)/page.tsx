@@ -119,7 +119,10 @@ export default async function HomePage() {
       {vis.popularStays !== false && <PopularStays stays={sectionsData.popularStays} />}
       {vis.vipClubBanner !== false && <VipClubBanner config={sectionsData.vipBanner} />}
       {vis.medicalTourism !== false && (
-        <MedicalTourismSection destinations={sectionsData.medicalDestinations} />
+        <MedicalTourismSection
+          destinations={sectionsData.medicalDestinations}
+          heroConfig={sectionsData.medicalHero}
+        />
       )}
       {vis.stats !== false && <Stats data={stats} />}
       {vis.vipServices !== false && <VipServices services={services} />}

@@ -76,10 +76,19 @@ const HIGHLIGHT_DESTINATIONS = [
   },
 ];
 
+interface MedicalHeroConfig {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  whatsappPhone?: string;
+}
+
 export default function MedicalTourismSection({
   destinations,
+  heroConfig,
 }: {
   destinations?: MedicalDestinationItem[];
+  heroConfig?: MedicalHeroConfig;
 }) {
   const items =
     destinations && destinations.length > 0
@@ -87,11 +96,23 @@ export default function MedicalTourismSection({
           id: d.id,
           name: d.name,
           title: d.title,
-          desc: d.description ? d.description.slice(0, 95) + '...' : '',
+          desc: d.description ? (d.description.length > 100 ? d.description.slice(0, 95) + '...' : d.description) : '',
           image: d.image,
           badge: d.badge,
         }))
       : HIGHLIGHT_DESTINATIONS;
+
+  // Show only 3 cards on the main page as requested
+  const displayItems = items.slice(0, 3);
+  const totalCount = 7;
+
+  const badgeText = heroConfig?.badge || 'السياحة العلاجية والاستشفائية في المملكة';
+  const titleText = heroConfig?.title || 'وجهات الاستشفاء والعافية الطبيعية في المملكة';
+  const subtitleText =
+    heroConfig?.subtitle ||
+    'بيئات طبيعية ساحرة وملاذات هادئة صُممت لتمنح الجسد والروح فرصة للاسترخاء، واستعادة النشاط، والسلام الداخلي.';
+
+  const waPhone = (heroConfig?.whatsappPhone || '966571713078').replace(/[^0-9]/g, '');
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 sm:py-24 border-t border-slate-200">
@@ -105,15 +126,15 @@ export default function MedicalTourismSection({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-800 shadow-sm">
               <Sun size={15} className="text-emerald-600" />
-              <span>السياحة العلاجية والاستشفائية في المملكة</span>
+              <span>{badgeText}</span>
             </div>
 
             <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950 leading-tight">
-              7 وجهات للسياحة العلاجية والاستشفاء الطبيعي بالمملكة
+              {titleText}
             </h2>
 
             <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-              بيئات طبيعية ساحرة وملاذات هادئة صُممت لتمنح الجسد والروح فرصة للاسترخاء، واستعادة النشاط، والسلام الداخلي.
+              {subtitleText}
             </p>
           </div>
 
@@ -121,14 +142,14 @@ export default function MedicalTourismSection({
             href="/medical-tourism"
             className="inline-flex items-center gap-2 rounded-2xl bg-gold-gradient px-5 py-2.5 text-xs font-black text-navy-950 shadow-gold transition-transform hover:scale-105 self-start sm:self-auto shrink-0"
           >
-            <span>استعراض كافة الوجهات الـ 7 وكيفية الحجز</span>
+            <span>استعراض كافة الوجهات ({totalCount} وجهات) وكيفية الحجز</span>
             <span>←</span>
           </Link>
         </div>
 
-        {/* Destination Cards Grid */}
+        {/* Destination Cards Grid (Only 3 on Homepage) */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((dest, idx) => (
+          {displayItems.map((dest, idx) => (
             <motion.div
               key={dest.id}
               initial={{ opacity: 0, y: 20 }}
@@ -182,6 +203,24 @@ export default function MedicalTourismSection({
           ))}
         </div>
 
+        {/* View All Destinations Button */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link
+            href="/medical-tourism"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gold-gradient px-8 py-3 text-xs font-black text-navy-950 shadow-gold transition-all hover:scale-105 group"
+          >
+            <span>استعراض كافة وجهات الاستشفاء الـ {totalCount} بالتفصيل</span>
+            <span className="transition-transform group-hover:-translate-x-1">←</span>
+          </Link>
+
+          <Link
+            href="/medical-tourism#booking-form-section"
+            className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3 text-xs font-bold text-slate-800 transition-all hover:scale-105 shadow-sm"
+          >
+            <span>طلب برنامج استشفائي خاص</span>
+          </Link>
+        </div>
+
         {/* Quick Booking Callout */}
         <div className="mt-12 rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-right">
@@ -205,7 +244,9 @@ export default function MedicalTourismSection({
               احجز رحلتك العلاجية الآن
             </Link>
             <a
-              href="https://wa.me/966571713078?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D9%88%D9%88%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D9%81%D8%A7%D8%A6%D9%8A%D8%A9."
+              href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
+                'مرحباً، أود الاستفسار عن برامج ووجهات السياحة العلاجية والاستشفائية في المملكة.'
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-3 text-xs font-bold text-white transition-all backdrop-blur-md"

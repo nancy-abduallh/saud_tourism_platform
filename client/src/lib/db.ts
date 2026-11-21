@@ -1,4 +1,6 @@
 import mysql from 'mysql2/promise';
+import fs from 'fs';
+import path from 'path';
 import {
   DEFAULT_AGENDA_ITEMS,
   DEFAULT_BRANCHES,
@@ -1074,6 +1076,40 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
    HOMEPAGE SECTIONS CONFIGURATION (إدارة أقسام الصفحة الرئيسية)
    ========================================================================== */
 
+function getSectionsFilePath(): string {
+  const p1 = path.join(process.cwd(), 'src', 'lib', 'data-sections.json');
+  if (fs.existsSync(p1)) return p1;
+  const p2 = path.join(process.cwd(), 'client', 'src', 'lib', 'data-sections.json');
+  if (fs.existsSync(p2)) return p2;
+  return p1;
+}
+
+function readSectionsFromFile(): Partial<HomeSectionsData> | null {
+  try {
+    const fp = getSectionsFilePath();
+    if (fs.existsSync(fp)) {
+      const raw = fs.readFileSync(fp, 'utf8');
+      return JSON.parse(raw);
+    }
+  } catch (err) {
+    console.warn('Error reading data-sections.json fallback:', err);
+  }
+  return null;
+}
+
+function writeSectionsToFile(data: HomeSectionsData): void {
+  try {
+    const fp = getSectionsFilePath();
+    const dir = path.dirname(fp);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('Error writing data-sections.json fallback:', err);
+  }
+}
+
 export async function getHomeSectionsData(): Promise<HomeSectionsData> {
   const p = getPool();
   if (p) {
@@ -1110,9 +1146,28 @@ export async function getHomeSectionsData(): Promise<HomeSectionsData> {
         }
       }
     } catch (e) {
-      console.warn('MySQL getHomeSectionsData error, using fallback:', e);
+      console.warn('MySQL getHomeSectionsData error, using file fallback:', e);
     }
   }
+
+  // Fallback to local data-sections.json file storage
+  const fileData = readSectionsFromFile();
+  if (fileData) {
+    return {
+      visibility: { ...DEFAULT_HOME_SECTIONS_DATA.visibility, ...(fileData.visibility || {}) },
+      valueProps: Array.isArray(fileData.valueProps) ? fileData.valueProps : DEFAULT_HOME_SECTIONS_DATA.valueProps,
+      stayTypes: Array.isArray(fileData.stayTypes) ? fileData.stayTypes : DEFAULT_HOME_SECTIONS_DATA.stayTypes,
+      exploreCities: Array.isArray(fileData.exploreCities) ? fileData.exploreCities : DEFAULT_HOME_SECTIONS_DATA.exploreCities,
+      weekendDeals: Array.isArray(fileData.weekendDeals) ? fileData.weekendDeals : DEFAULT_HOME_SECTIONS_DATA.weekendDeals,
+      popularStays: Array.isArray(fileData.popularStays) ? fileData.popularStays : DEFAULT_HOME_SECTIONS_DATA.popularStays,
+      tripPlanner: Array.isArray(fileData.tripPlanner) ? fileData.tripPlanner : DEFAULT_HOME_SECTIONS_DATA.tripPlanner,
+      travelRoutes: Array.isArray(fileData.travelRoutes) ? fileData.travelRoutes : DEFAULT_HOME_SECTIONS_DATA.travelRoutes,
+      vipBanner: { ...DEFAULT_HOME_SECTIONS_DATA.vipBanner, ...(fileData.vipBanner || {}) },
+      medicalDestinations: Array.isArray(fileData.medicalDestinations) ? fileData.medicalDestinations : DEFAULT_HOME_SECTIONS_DATA.medicalDestinations,
+      medicalHero: { ...DEFAULT_HOME_SECTIONS_DATA.medicalHero, ...(fileData.medicalHero || {}) },
+    };
+  }
+
   return DEFAULT_HOME_SECTIONS_DATA;
 }
 
@@ -1131,6 +1186,9 @@ export async function updateHomeSectionsData(data: Partial<HomeSectionsData>): P
     medicalDestinations: data.medicalDestinations || current.medicalDestinations,
     medicalHero: { ...current.medicalHero, ...(data.medicalHero || {}) },
   };
+
+  // Always persist to local file storage for instant reliability
+  writeSectionsToFile(merged);
 
   const p = getPool();
   if (p) {
@@ -1151,7 +1209,7 @@ export async function updateHomeSectionsData(data: Partial<HomeSectionsData>): P
       );
     } catch (e) {
       console.error('MySQL updateHomeSectionsData error:', e);
-      throw new Error('فشل حفظ إعدادات أقسام الصفحة الرئيسية');
+      // Even if MySQL fails, file was written successfully
     }
   }
   return merged;

@@ -262,10 +262,26 @@ export default function MedicalTourismPage() {
       .then((data) => {
         if (data) {
           if (Array.isArray(data.medicalDestinations) && data.medicalDestinations.length > 0) {
-            setDestinations(data.medicalDestinations);
+            // Merge admin updates into the full base 7 destinations so all 7 are preserved
+            const merged = MEDICAL_DESTINATIONS.map((base) => {
+              const found = data.medicalDestinations.find(
+                (d: any) => d.id === base.id || d.name === base.name
+              );
+              return found ? { ...base, ...found } : base;
+            });
+            // Also append any new custom destinations created in admin
+            const extra = data.medicalDestinations.filter(
+              (d: any) => !MEDICAL_DESTINATIONS.some((base) => base.id === d.id || base.name === d.name)
+            );
+            setDestinations([...merged, ...extra]);
           }
           if (data.medicalHero) {
-            setHeroConfig((prev) => ({ ...prev, ...data.medicalHero }));
+            setHeroConfig((prev) => ({
+              ...prev,
+              ...data.medicalHero,
+              // Full page always presents all 7 destinations
+              title: data.medicalHero.title?.replace(/^3\s*وجهات/, '7 وجهات') || prev.title,
+            }));
           }
         }
       })
