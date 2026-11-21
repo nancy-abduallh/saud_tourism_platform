@@ -93,7 +93,7 @@ export default function TrendingDestinations() {
             >
               <Link
                 href={dest.href}
-                className="group relative block aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-white/10 bg-navy-900 shadow-2xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-gold"
+                className="group relative block aspect-[16/8.5] sm:aspect-[16/9] w-full overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-white/10 bg-navy-900 shadow-2xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-gold"
               >
                 <img
                   src={dest.image}
@@ -151,7 +151,7 @@ export default function TrendingDestinations() {
             >
               <Link
                 href={dest.href}
-                className="group relative block aspect-[16/9] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-white/10 bg-navy-900 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-2xl hover:shadow-black active:scale-[0.99]"
+                className="group relative block aspect-[16/7.5] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-white/10 bg-navy-900 shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-2xl hover:shadow-black active:scale-[0.99]"
               >
                 <img
                   src={dest.image}

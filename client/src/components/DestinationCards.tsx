@@ -13,7 +13,7 @@ export default function DestinationCards({ destinations }: { destinations: Desti
             <StaggerItem key={d.id}>
               <Link
                 href={`/packages?destination=${d.slug}`}
-                className="group relative block h-72 overflow-hidden rounded-2xl border-2 border-gold-400 bg-navy-900 shadow-2xl shadow-navy-950/50 transition-all duration-500 hover:-translate-y-2 hover:border-gold-300 hover:shadow-gold"
+                className="group relative block h-56 sm:h-72 overflow-hidden rounded-2xl border-2 border-gold-400 bg-navy-900 shadow-2xl shadow-navy-950/50 transition-all duration-500 hover:-translate-y-2 hover:border-gold-300 hover:shadow-gold"
               >
                 <Img src={d.image} alt={d.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-navy-950/10" />

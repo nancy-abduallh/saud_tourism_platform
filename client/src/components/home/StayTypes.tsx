@@ -107,7 +107,7 @@ export default function StayTypes({ items }: { items?: StayTypeItem[] }) {
                   className="group relative block overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-slate-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-gold-500/60 hover:shadow-2xl"
                 >
                   {/* Image Aspect Box */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-slate-100">
                     <img
                       src={stay.image}
                       alt={stay.title}

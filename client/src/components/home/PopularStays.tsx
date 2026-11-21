@@ -115,7 +115,7 @@ export default function PopularStays({ stays }: { stays?: PopularStayItem[] }) {
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/50 hover:shadow-xl"
               >
                 {/* Image */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-slate-100">
                   <img
                     src={stay.image}
                     alt={stay.name}

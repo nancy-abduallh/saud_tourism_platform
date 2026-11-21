@@ -15,7 +15,7 @@ export default function PackageCard({ pkg, query = '' }: { pkg: PackageSummary; 
       className="group h-full overflow-hidden rounded-2xl border-2 border-gold-400/80 bg-white shadow-lg transition-all hover:border-gold-400 hover:shadow-2xl hover:shadow-gold-500/30"
     >
       <Link href={`/packages/${pkg.slug}${query}`} className="flex h-full flex-col">
-        <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
+        <div className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-navy-900">
           <Img src={pkg.coverImage} alt={pkg.title} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-navy-950/20" />
           <span className="absolute end-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-gold-gradient text-navy-950 shadow-gold"><Award size={22} /></span>
