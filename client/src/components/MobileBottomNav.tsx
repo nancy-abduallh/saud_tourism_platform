@@ -53,7 +53,7 @@ export default function MobileBottomNav({ settings }: Props) {
       aria-label="شريط التنقل السفلي للهاتف"
       className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-navy-950/95 backdrop-blur-2xl border-t border-gold-500/25 shadow-[0_-10px_35px_rgba(0,0,0,0.65)] bottom-nav-safe select-none"
     >
-      <div className="grid grid-cols-5 items-center h-16 px-1">
+      <div className="grid grid-cols-5 items-center h-[68px] px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = item.isActive;
@@ -77,13 +77,13 @@ export default function MobileBottomNav({ settings }: Props) {
             >
               {/* Special Center Elevated Action: Medical Tourism (استشفاء) */}
               {item.isSpecial ? (
-                <div className="relative -top-3 flex flex-col items-center">
+                <div className="relative -top-5 sm:-top-6 flex flex-col items-center">
                   <div
                     className={clsx(
                       'relative grid h-12 w-12 place-items-center rounded-2xl transition-all duration-300 shadow-xl',
                       active
-                        ? 'bg-gradient-to-br from-gold-300 via-gold-400 to-amber-500 text-navy-950 scale-105 ring-4 ring-gold-400/40 shadow-[0_0_25px_rgba(243,211,122,0.6)]'
-                        : 'bg-gradient-to-br from-gold-400 via-amber-500 to-emerald-600 text-navy-950 ring-4 ring-navy-950 shadow-[0_4px_18px_rgba(243,211,122,0.45)] hover:scale-105'
+                        ? 'bg-gradient-to-br from-gold-300 via-gold-400 to-amber-500 text-navy-950 scale-105 ring-4 ring-gold-400/50 shadow-[0_0_25px_rgba(243,211,122,0.65)]'
+                        : 'bg-gradient-to-br from-gold-400 via-amber-500 to-emerald-600 text-navy-950 ring-4 ring-navy-950 shadow-[0_6px_20px_rgba(0,0,0,0.5)] hover:scale-105'
                     )}
                   >
                     <Icon size={22} strokeWidth={2.4} className="animate-pulse" />
@@ -96,12 +96,19 @@ export default function MobileBottomNav({ settings }: Props) {
 
                   <span
                     className={clsx(
-                      'text-[10px] font-black tracking-tight leading-tight mt-0.5 transition-colors',
-                      active ? 'text-gold-300 drop-shadow-[0_0_6px_rgba(243,211,122,0.5)]' : 'text-gold-400 font-extrabold'
+                      'text-xs font-black tracking-normal leading-normal mt-1 whitespace-nowrap transition-colors drop-shadow-md',
+                      active
+                        ? 'text-gold-300 drop-shadow-[0_0_8px_rgba(243,211,122,0.7)]'
+                        : 'text-gold-300 font-black'
                     )}
                   >
                     {item.label}
                   </span>
+
+                  {/* Active Indicator Bar */}
+                  {active && (
+                    <span className="absolute -bottom-1 h-1 w-5 rounded-full bg-gold-gradient shadow-gold" />
+                  )}
                 </div>
               ) : (
                 <>
