@@ -3,10 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Building2, Compass, HeartPulse, Luggage, MessageCircle, Sparkles } from 'lucide-react';
+import { Building2, Compass, HeartPulse, Home, Luggage } from 'lucide-react';
 import clsx from 'clsx';
 import type { SiteSettings } from '@/lib/types';
-import { DEFAULT_SETTINGS } from '@/lib/default-data';
 
 interface Props {
   settings?: SiteSettings;
@@ -14,13 +13,12 @@ interface Props {
 
 export default function MobileBottomNav({ settings }: Props) {
   const pathname = usePathname();
-  const phone = (settings?.phone || DEFAULT_SETTINGS.phone || '+966 57 171 3078').replace(/[^0-9]/g, '');
 
   const navItems = [
     {
       href: '/',
       label: 'الرئيسية',
-      icon: Compass,
+      icon: Home,
       isActive: pathname === '/',
     },
     {
@@ -33,22 +31,20 @@ export default function MobileBottomNav({ settings }: Props) {
       href: '/medical-tourism',
       label: 'استشفاء',
       icon: HeartPulse,
-      badge: '✦',
+      isSpecial: true,
       isActive: pathname.startsWith('/medical-tourism'),
+    },
+    {
+      href: '/#destinations',
+      label: 'الوجهات',
+      icon: Compass,
+      isActive: false,
     },
     {
       href: '/branches',
       label: 'فروعنا',
       icon: Building2,
       isActive: pathname.startsWith('/branches'),
-    },
-    {
-      href: `https://wa.me/${phone}?text=${encodeURIComponent('مرحباً كونسيرج SA للسياحة، أود الاستفسار عن باقات وخدمات السفر الفاخرة.')}`,
-      label: 'تواصل VIP',
-      icon: MessageCircle,
-      isExternal: true,
-      isActive: false,
-      highlight: true,
     },
   ];
 
@@ -62,72 +58,89 @@ export default function MobileBottomNav({ settings }: Props) {
           const Icon = item.icon;
           const active = item.isActive;
 
+          const handleNavClick = (e: React.MouseEvent) => {
+            if (item.href === '/#destinations' && pathname === '/') {
+              const el = document.getElementById('destinations');
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }
+          };
+
           const content = (
             <div
               className={clsx(
-                'relative flex flex-col items-center justify-center h-full w-full py-1 transition-all duration-200 active:scale-90',
+                'relative flex flex-col items-center justify-center h-full w-full py-1 transition-all duration-200 active:scale-95',
                 active ? 'text-gold-300' : 'text-slate-400 hover:text-white'
               )}
             >
-              {/* Highlight background for VIP chat tab */}
-              {item.highlight ? (
-                <div className="relative mb-0.5 grid h-9 w-9 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-navy-950 shadow-md shadow-gold-500/30">
-                  <Icon size={18} strokeWidth={2.4} />
-                  <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              {/* Special Center Elevated Action: Medical Tourism (استشفاء) */}
+              {item.isSpecial ? (
+                <div className="relative -top-3 flex flex-col items-center">
+                  <div
+                    className={clsx(
+                      'relative grid h-12 w-12 place-items-center rounded-2xl transition-all duration-300 shadow-xl',
+                      active
+                        ? 'bg-gradient-to-br from-gold-300 via-gold-400 to-amber-500 text-navy-950 scale-105 ring-4 ring-gold-400/40 shadow-[0_0_25px_rgba(243,211,122,0.6)]'
+                        : 'bg-gradient-to-br from-gold-400 via-amber-500 to-emerald-600 text-navy-950 ring-4 ring-navy-950 shadow-[0_4px_18px_rgba(243,211,122,0.45)] hover:scale-105'
+                    )}
+                  >
+                    <Icon size={22} strokeWidth={2.4} className="animate-pulse" />
+                    {/* Healing Beacon Indicator */}
+                    <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white" />
+                    </span>
+                  </div>
+
+                  <span
+                    className={clsx(
+                      'text-[10px] font-black tracking-tight leading-tight mt-0.5 transition-colors',
+                      active ? 'text-gold-300 drop-shadow-[0_0_6px_rgba(243,211,122,0.5)]' : 'text-gold-400 font-extrabold'
+                    )}
+                  >
+                    {item.label}
                   </span>
                 </div>
               ) : (
-                <div className="relative mb-0.5">
-                  <Icon
-                    size={20}
-                    strokeWidth={active ? 2.4 : 1.8}
+                <>
+                  <div className="relative mb-0.5">
+                    <Icon
+                      size={20}
+                      strokeWidth={active ? 2.4 : 1.8}
+                      className={clsx(
+                        'transition-transform duration-200',
+                        active && 'scale-110 text-gold-300 drop-shadow-[0_0_8px_rgba(243,211,122,0.5)]'
+                      )}
+                    />
+                  </div>
+
+                  <span
                     className={clsx(
-                      'transition-transform duration-200',
-                      active && 'scale-110 text-gold-300 drop-shadow-[0_0_8px_rgba(243,211,122,0.5)]'
+                      'text-[10px] font-bold tracking-tight leading-tight transition-colors',
+                      active ? 'text-gold-300 font-black' : 'text-slate-400'
                     )}
-                  />
-                  {item.badge && (
-                    <span className="absolute -top-1 -right-2 text-[10px] font-black text-gold-400">
-                      {item.badge}
-                    </span>
+                  >
+                    {item.label}
+                  </span>
+
+                  {/* Active Indicator Dot */}
+                  {active && (
+                    <span className="absolute bottom-1 h-1 w-4 rounded-full bg-gold-gradient shadow-gold animate-in fade-in zoom-in duration-300" />
                   )}
-                </div>
-              )}
-
-              <span
-                className={clsx(
-                  'text-[10px] font-bold tracking-tight leading-tight transition-colors',
-                  active ? 'text-gold-300 font-black' : item.highlight ? 'text-gold-400 font-extrabold' : 'text-slate-400'
-                )}
-              >
-                {item.label}
-              </span>
-
-              {/* Active Indicator Dot */}
-              {active && (
-                <span className="absolute bottom-1 h-1 w-4 rounded-full bg-gold-gradient shadow-gold animate-in fade-in zoom-in duration-300" />
+                </>
               )}
             </div>
           );
 
-          if (item.isExternal) {
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-full w-full"
-              >
-                {content}
-              </a>
-            );
-          }
-
           return (
-            <Link key={item.href} href={item.href} className="h-full w-full">
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={handleNavClick}
+              className="h-full w-full"
+            >
               {content}
             </Link>
           );

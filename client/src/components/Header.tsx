@@ -108,10 +108,10 @@ export default function Header() {
     { href: '/contact', label: 'تواصل معنا', icon: Phone },
   ];
 
-  // Links for mobile drawer (excluding items already present in the bottom navigation bar: Home, Packages, Medical Tourism, Branches, Contact)
+  // Links for mobile drawer (excluding items already present in the bottom navigation bar: Home, Packages, Medical Tourism, Destinations, Branches)
   const mobileDrawerLinks = [
-    { href: '/#destinations', label: 'الوجهات السياحية بالمملكة', icon: Compass },
     { href: '/#vip', label: 'خدمات VIP الفاخرة', icon: Sparkles },
+    { href: '/contact', label: 'تواصل واستشارة خاصة', icon: Phone },
     { href: '/#testimonials', label: 'آراء وتجارب الضيوف', icon: Star },
     { href: '/#owner', label: 'رسالة المالك والريادة', icon: Users },
     { href: '/live', label: liveNavLabel, highlight: true, status: liveStatus, icon: Radio },

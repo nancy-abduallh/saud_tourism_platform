@@ -55,7 +55,7 @@ const TRENDING_BOTTOM = [
 
 export default function TrendingDestinations() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-20 text-white">
+    <section id="destinations" className="relative overflow-hidden bg-navy-950 py-16 sm:py-20 text-white scroll-mt-16">
       <div className="container-x relative">
         {/* Header */}
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
