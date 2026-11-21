@@ -50,9 +50,10 @@ export default function BookingValueProps({ items }: { items?: ValuePropItem[] }
   const displayItems = items && items.length > 0 ? items : VALUE_PROPS;
 
   return (
-    <section className="relative overflow-hidden bg-white py-8 sm:py-14 text-navy-950 border-b border-slate-200/80">
+    <section className="relative overflow-hidden bg-white py-6 sm:py-12 text-navy-950 border-b border-slate-200/80">
       <div className="container-x relative">
-        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
+        {/* 4 Cards Grid: 2x2 on Mobile (No Slider) and 4-Column on Desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
           {displayItems.map((item: any, idx: number) => {
             const Icon = typeof item.icon === 'string' ? (ICON_MAP[item.icon] || ShieldCheck) : item.icon;
             return (
@@ -61,31 +62,42 @@ export default function BookingValueProps({ items }: { items?: ValuePropItem[] }
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 sm:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-xl hover:shadow-gold-500/10 min-w-[78vw] sm:min-w-0 max-w-[300px] sm:max-w-none shrink-0 snap-center"
+                transition={{ delay: idx * 0.06 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3 sm:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-xl hover:shadow-gold-500/10 active:scale-[0.99]"
               >
-                {/* Accent Top Line */}
-                <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                {/* Accent Top Line on Hover */}
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 
-                <div className="flex items-start gap-4">
-                  <div
-                    className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl border bg-gradient-to-br ${item.color} shadow-inner transition-transform duration-300 group-hover:scale-110`}
-                  >
-                    <Icon size={24} />
+                <div className="flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-4">
+                  {/* Top Bar on Mobile: Icon + Badge */}
+                  <div className="flex items-center justify-between sm:justify-center sm:shrink-0">
+                    <div
+                      className={`grid h-9 w-9 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-xl sm:rounded-2xl border bg-gradient-to-br ${item.color} shadow-sm transition-transform duration-300 group-hover:scale-105`}
+                    >
+                      <Icon size={18} className="sm:hidden" />
+                      <Icon size={22} className="hidden sm:block" />
+                    </div>
+
+                    {item.badge && (
+                      <span className="sm:hidden shrink-0 rounded-full bg-gold-50 border border-gold-200/70 px-2 py-0.5 text-[9px] font-bold text-gold-800">
+                        {item.badge}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="space-y-1.5 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-sm sm:text-base font-black text-navy-950 group-hover:text-gold-600 transition-colors">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-600">
+                  {/* Text Content */}
+                  <div className="space-y-1 sm:space-y-1.5 flex-1 min-w-0">
+                    <h3 className="font-display text-xs sm:text-base font-black text-navy-950 group-hover:text-gold-700 transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[10.5px] sm:text-xs leading-relaxed text-slate-600 line-clamp-2 sm:line-clamp-none">
                       {item.description}
                     </p>
-                    <span className="inline-block pt-1 text-[10px] font-bold text-gold-700 tracking-wide">
-                      {item.badge} ←
-                    </span>
+                    {item.badge && (
+                      <span className="hidden sm:inline-block pt-1 text-[10.5px] font-bold text-gold-700 tracking-wide">
+                        {item.badge} ←
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.div>
