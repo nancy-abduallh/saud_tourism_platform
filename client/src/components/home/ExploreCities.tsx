@@ -118,7 +118,7 @@ export default function ExploreCities({
               >
                 <Link
                   href={city.href}
-                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-xl active:scale-95"
+                  className="group relative block overflow-hidden rounded-2xl border-2 border-gold-400/70 sm:border sm:border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-xl active:scale-95"
                 >
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 mb-2 sm:mb-3">
                     <img

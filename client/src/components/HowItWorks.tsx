@@ -41,7 +41,7 @@ export default function HowItWorks() {
               </div>
 
               {/* Step Luxury Card */}
-              <div className="flex-1 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition-all duration-300 group-hover:border-gold-500/50 group-hover:shadow-md">
+              <div className="flex-1 rounded-2xl border-2 border-gold-400/70 sm:border sm:border-slate-200/90 bg-white p-3.5 shadow-sm transition-all duration-300 group-hover:border-gold-500/50 group-hover:shadow-md">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display text-sm font-black text-navy-950 group-hover:text-gold-700 transition-colors">
                     {s.title}

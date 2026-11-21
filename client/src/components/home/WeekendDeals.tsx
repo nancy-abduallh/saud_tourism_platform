@@ -119,7 +119,7 @@ export default function WeekendDeals({ deals }: { deals?: WeekendDealItem[] }) {
               transition={{ delay: idx * 0.1 }}
               className="w-[82vw] max-w-[310px] shrink-0 sm:w-auto snap-center"
             >
-              <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/60 hover:shadow-2xl">
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-gold-400/70 sm:border sm:border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/60 hover:shadow-2xl">
                 {/* Image Box */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
                   <img

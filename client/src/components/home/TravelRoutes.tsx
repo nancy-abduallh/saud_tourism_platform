@@ -237,7 +237,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
                 <Link
                   key={idx}
                   href={`/packages?destination=${route.slug}`}
-                  className="group relative flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-md active:scale-95"
+                  className="group relative flex items-center justify-between rounded-2xl border-2 border-gold-400/70 sm:border sm:border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-md active:scale-95"
                 >
                   <div className="flex items-center gap-3.5 flex-1 min-w-0">
                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-50 border border-gold-200/60 text-gold-700 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">

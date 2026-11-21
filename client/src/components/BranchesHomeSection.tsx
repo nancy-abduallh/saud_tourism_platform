@@ -72,10 +72,10 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
             return (
               <div
                 key={branch.id}
-                className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl w-[80vw] max-w-[290px] shrink-0 sm:w-auto snap-center ${
+                className={`group flex flex-col justify-between rounded-2xl border-2 border-gold-400/70 sm:border p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl w-[80vw] max-w-[290px] shrink-0 sm:w-auto snap-center ${
                   branch.isMain
-                    ? 'border-gold-500/50 bg-gradient-to-b from-navy-900 to-navy-950 shadow-gold/10'
-                    : 'border-white/10 bg-navy-900/50 backdrop-blur-md hover:border-gold-500/30'
+                    ? 'sm:border-gold-500/50 bg-gradient-to-b from-navy-900 to-navy-950 shadow-gold/10'
+                    : 'sm:border-white/10 bg-navy-900/50 backdrop-blur-md hover:border-gold-500/30'
                 }`}
               >
                 <div>
