@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BadgeCheck, Gem, HeartHandshake, ShieldCheck } from 'lucide-react';
 import { Img } from './Img';
@@ -14,18 +14,11 @@ const features = [
 
 export default function WhyUs() {
   const ref = useRef<HTMLDivElement>(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y1 = useTransform(scrollYProgress, [0, 1], [70, -70]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 60]);
+  
+  // Symmetrical parallax transforms so both cards move gracefully while keeping their exact geometrical center constant
+  const y1 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-slate-50 py-20 md:py-28">
@@ -50,20 +43,25 @@ export default function WhyUs() {
         </Reveal>
 
         <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-3 sm:gap-5 h-auto lg:h-[520px] items-center my-6 lg:my-0">
+          {/* Card 1: Elevated height with aspect-[4/5], staggered offset, and parallax motion */}
           <motion.div
-            style={isDesktop ? { y: y1 } : undefined}
-            className="aspect-square lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl lg:mt-10"
+            style={{ y: y1 }}
+            className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl mt-6 lg:mt-10"
           >
             <Img src="/images/gallery-1.jpg" alt="تجربة سياحية فاخرة في صحراء المملكة العربية السعودية" className="h-full w-full object-cover" />
           </motion.div>
+
+          {/* Card 2: Elevated height with aspect-[4/5], opposite staggered offset, and opposite parallax motion */}
           <motion.div
-            style={isDesktop ? { y: y2 } : undefined}
-            className="aspect-square lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl lg:mb-10"
+            style={{ y: y2 }}
+            className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl mb-6 lg:mb-10"
           >
             <Img src="/images/gallery-2.jpg" alt="ضيافة سعودية أصيلة في مخيم فاخر" className="h-full w-full object-cover" />
           </motion.div>
+
+          {/* Center Floating Badge: Pinned at the exact middle center of both cards */}
           <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-            <div className="lg:animate-float rounded-xl sm:rounded-2xl border-2 border-gold-400 bg-navy-900/95 px-3.5 py-2 sm:px-6 sm:py-4 text-center shadow-2xl shadow-navy-950/80 backdrop-blur-md">
+            <div className="rounded-xl sm:rounded-2xl border-2 border-gold-400 bg-navy-900/95 px-3.5 py-2 sm:px-6 sm:py-4 text-center shadow-2xl shadow-navy-950/80 backdrop-blur-md">
               <div className="font-display text-xl sm:text-3xl font-black text-gold-gradient" dir="ltr">13</div>
               <div className="mt-0.5 whitespace-nowrap text-[10.5px] sm:text-sm font-bold text-white/95">فرعاً يغطي المملكة</div>
             </div>
