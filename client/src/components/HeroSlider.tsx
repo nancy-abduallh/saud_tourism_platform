@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import clsx from 'clsx';
 import { Img } from './Img';
 import HeroSearch from './HeroSearch';
@@ -171,26 +172,24 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
                 </div>
 
                 {/* Prev / Next Arrow Controls */}
-                <div className="flex items-center gap-2 mr-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 mr-1 sm:mr-2">
                   <button
                     type="button"
                     onClick={prev}
                     aria-label="الشريحة السابقة"
-                    className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-white/20 bg-navy-900/60 text-white/80 backdrop-blur transition hover:border-gold-400 hover:bg-gold-500/20 hover:text-white"
+                    title="الشريحة السابقة"
+                    className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gold-400/50 bg-navy-900/80 text-gold-300 backdrop-blur-md shadow-md transition-all hover:bg-gold-500 hover:text-navy-950 hover:border-gold-300 active:scale-90"
                   >
-                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <ChevronRight size={17} strokeWidth={2.4} />
                   </button>
                   <button
                     type="button"
                     onClick={next}
                     aria-label="الشريحة التالية"
-                    className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-white/20 bg-navy-900/60 text-white/80 backdrop-blur transition hover:border-gold-400 hover:bg-gold-500/20 hover:text-white"
+                    title="الشريحة التالية"
+                    className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gold-400/50 bg-navy-900/80 text-gold-300 backdrop-blur-md shadow-md transition-all hover:bg-gold-500 hover:text-navy-950 hover:border-gold-300 active:scale-90"
                   >
-                    <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <ChevronLeft size={17} strokeWidth={2.4} />
                   </button>
                 </div>
               </motion.div>
