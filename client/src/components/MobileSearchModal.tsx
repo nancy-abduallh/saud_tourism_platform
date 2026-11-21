@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarDays, MapPin, Search, Sparkles, Users, X } from 'lucide-react';
@@ -23,6 +24,11 @@ export default function MobileSearchModal({ open, onClose, destinations }: Props
   const [category, setCategory] = useState('');
   const [date, setDate] = useState('');
   const [guests, setGuests] = useState(2);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Fetch latest destinations if not provided
   useEffect(() => {
@@ -93,10 +99,12 @@ export default function MobileSearchModal({ open, onClose, destinations }: Props
     router.push(`/packages?${p.toString()}`);
   }
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col justify-end">
+        <div className="fixed inset-0 z-[9999] flex flex-col justify-end">
           {/* Dimmed Dark Overlay Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -233,6 +241,7 @@ export default function MobileSearchModal({ open, onClose, destinations }: Props
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

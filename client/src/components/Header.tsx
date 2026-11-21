@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Building2,
@@ -30,7 +31,12 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [liveSettings, setLiveSettings] = useState<LiveStreamSettings | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleOpen = () => setSearchOpen(true);
@@ -108,7 +114,7 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: EASE }}
       className={clsx(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+        'fixed inset-x-0 top-0 z-[9995] transition-all duration-500',
         solid ? 'border-b border-gold-500/20 bg-navy-950/90 shadow-lg shadow-black/20 backdrop-blur-xl' : 'bg-gradient-to-b from-navy-950/80 to-transparent',
       )}
     >
@@ -196,117 +202,121 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Full-Screen Native App Drawer / Sheet for Mobile */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-navy-950/98 backdrop-blur-2xl border-t border-gold-500/20 lg:hidden px-4 py-5 flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              {/* VIP Concierge Live Status Card */}
-              <div className="rounded-2xl border border-gold-500/40 bg-gradient-to-r from-navy-900 to-navy-950 p-4 shadow-xl shadow-black/40">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      {/* Full-Screen Native App Drawer / Sheet for Mobile (Portaled to body to escape parent transforms) */}
+      {mounted && createPortal(
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              key="mobile-app-drawer"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="fixed inset-x-0 top-16 bottom-0 z-[9990] overflow-y-auto bg-navy-950/98 backdrop-blur-2xl border-t border-gold-500/20 lg:hidden px-4 py-5 flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                {/* VIP Concierge Live Status Card */}
+                <div className="rounded-2xl border border-gold-500/40 bg-gradient-to-r from-navy-900 to-navy-950 p-4 shadow-xl shadow-black/40">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                      </span>
+                      <span className="text-xs font-bold text-white">كونسيرج SA الفاخر</span>
+                    </div>
+                    <span className="rounded-full bg-gold-500/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-300 border border-gold-500/30">
+                      متاح 24/7 VIP
                     </span>
-                    <span className="text-xs font-bold text-white">كونسيرج SA الفاخر</span>
                   </div>
-                  <span className="rounded-full bg-gold-500/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-300 border border-gold-500/30">
-                    متاح 24/7 VIP
-                  </span>
+                  <p className="mt-2 text-[11px] text-white/70 leading-relaxed">
+                    فريقنا مستعد لتصميم جدول رحلتك، حجز الطيران، وتجهيز الإقامات الخاصة فوراً.
+                  </p>
+                  <a
+                    href="https://wa.me/966571713078?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D9%88%D9%86%D8%B3%D9%8A%D8%B1%D8%AC%20SA%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gold-gradient py-2 text-xs font-black text-navy-950 shadow-gold"
+                  >
+                    <MessageCircle size={14} />
+                    <span>محادثة فورية مع الكونسيرج</span>
+                  </a>
                 </div>
-                <p className="mt-2 text-[11px] text-white/70 leading-relaxed">
-                  فريقنا مستعد لتصميم جدول رحلتك، حجز الطيران، وتجهيز الإقامات الخاصة فوراً.
-                </p>
-                <a
-                  href="https://wa.me/966571713078?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D9%88%D9%86%D8%B3%D9%8A%D8%B1%D8%AC%20SA%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gold-gradient py-2 text-xs font-black text-navy-950 shadow-gold"
+
+                {/* Quick Search Trigger in Drawer */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="flex w-full items-center justify-between rounded-xl border border-gold-500/30 bg-gold-500/10 px-3.5 py-2.5 text-xs font-bold text-gold-300 transition-all active:scale-[0.98]"
                 >
-                  <MessageCircle size={14} />
-                  <span>محادثة فورية مع الكونسيرج</span>
-                </a>
-              </div>
+                  <div className="flex items-center gap-2.5">
+                    <Search size={16} className="text-gold-400" />
+                    <span>تخصيص وبحث الرحلات (نافذة سريعة)</span>
+                  </div>
+                  <span className="text-[10px] bg-gold-500/20 px-2 py-0.5 rounded-full border border-gold-500/30 text-gold-200">
+                    ابحث الآن
+                  </span>
+                </button>
 
-              {/* Quick Search Trigger in Drawer */}
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setSearchOpen(true);
-                }}
-                className="flex w-full items-center justify-between rounded-xl border border-gold-500/30 bg-gold-500/10 px-3.5 py-2.5 text-xs font-bold text-gold-300 transition-all active:scale-[0.98]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Search size={16} className="text-gold-400" />
-                  <span>تخصيص وبحث الرحلات (نافذة سريعة)</span>
-                </div>
-                <span className="text-[10px] bg-gold-500/20 px-2 py-0.5 rounded-full border border-gold-500/30 text-gold-200">
-                  ابحث الآن
-                </span>
-              </button>
-
-              {/* Navigation Items App List */}
-              <div className="space-y-1.5 pt-1">
-                {links.map((l) => {
-                  const Icon = l.icon || Compass;
-                  const isActive = pathname === l.href;
-                  return (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      onClick={() => setOpen(false)}
-                      className={clsx(
-                        'flex items-center justify-between rounded-xl px-3.5 py-3 text-xs sm:text-sm font-bold transition-all active:scale-[0.98]',
-                        l.highlight && liveStatus === 'LIVE'
-                          ? 'border border-red-500/50 bg-red-600/20 text-red-200'
-                          : l.highlight && liveStatus === 'ENDED'
-                          ? 'border border-blue-500/50 bg-blue-500/20 text-blue-200'
-                          : l.highlight
-                          ? 'border border-gold-500/40 bg-gold-500/15 text-gold-300'
-                          : isActive
-                          ? 'border border-gold-500/30 bg-white/10 text-gold-300'
-                          : 'border border-transparent text-white/85 hover:bg-white/5 hover:text-white'
-                      )}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/5 border border-white/10 text-gold-400">
-                          <Icon size={16} />
+                {/* Navigation Items App List */}
+                <div className="space-y-1.5 pt-1">
+                  {links.map((l) => {
+                    const Icon = l.icon || Compass;
+                    const isActive = pathname === l.href;
+                    return (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setOpen(false)}
+                        className={clsx(
+                          'flex items-center justify-between rounded-xl px-3.5 py-3 text-xs sm:text-sm font-bold transition-all active:scale-[0.98]',
+                          l.highlight && liveStatus === 'LIVE'
+                            ? 'border border-red-500/50 bg-red-600/20 text-red-200'
+                            : l.highlight && liveStatus === 'ENDED'
+                            ? 'border border-blue-500/50 bg-blue-500/20 text-blue-200'
+                            : l.highlight
+                            ? 'border border-gold-500/40 bg-gold-500/15 text-gold-300'
+                            : isActive
+                            ? 'border border-gold-500/30 bg-white/10 text-gold-300'
+                            : 'border border-transparent text-white/85 hover:bg-white/5 hover:text-white'
+                        )}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/5 border border-white/10 text-gold-400">
+                            <Icon size={16} />
+                          </div>
+                          <span>{l.label}</span>
                         </div>
-                        <span>{l.label}</span>
-                      </div>
-                      <span className="text-white/40 text-xs">←</span>
-                    </Link>
-                  );
-                })}
+                        <span className="text-white/40 text-xs">←</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            {/* Bottom Actions inside Drawer */}
-            <div className="mt-6 pt-4 border-t border-white/10 space-y-3 pb-safe">
-              <Link
-                href="/packages"
-                onClick={() => setOpen(false)}
-                className="btn-gold w-full text-center py-3 text-sm font-black"
-              >
-                احجز باقتك الآن
-              </Link>
-              <div className="flex items-center justify-center gap-2 text-center text-[11px] text-white/60">
-                <Phone size={12} className="text-gold-400" />
-                <span dir="ltr" className="font-mono">+966 57 171 3078</span>
-                <span>• خدمة عملاء VIP</span>
+              {/* Bottom Actions inside Drawer */}
+              <div className="mt-6 pt-4 border-t border-white/10 space-y-3 pb-safe">
+                <Link
+                  href="/packages"
+                  onClick={() => setOpen(false)}
+                  className="btn-gold w-full text-center py-3 text-sm font-black"
+                >
+                  احجز باقتك الآن
+                </Link>
+                <div className="flex items-center justify-center gap-2 text-center text-[11px] text-white/60">
+                  <Phone size={12} className="text-gold-400" />
+                  <span dir="ltr" className="font-mono">+966 57 171 3078</span>
+                  <span>• خدمة عملاء VIP</span>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Mobile Search Bottom Sheet Pop Card (Slides from bottom to up) */}
       <MobileSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
