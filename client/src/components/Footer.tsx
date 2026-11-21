@@ -33,9 +33,6 @@ const SnapchatIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const TOURISM_STARS_LINKTREE =
-  'https://linktr.ee/tourism.stars?utm_source=linktree_profile_share&ltsid=d2f8aaeb-a5c1-4f3a-8904-743f411c23b0';
-
 export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: SiteSettings }) {
   const currentSettings = settings || DEFAULT_SETTINGS;
   const [quickOpen, setQuickOpen] = useState(false);
@@ -64,29 +61,27 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
           {/* Column 1: Brand, Association, and Direct Contacts (Col 4) */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex flex-col gap-3">
-              {/* SA Tourism & Tourism Stars Association Branding */}
+              {/* SA Tourism Branding */}
               <div className="flex items-center gap-3">
-                <a
-                  href={TOURISM_STARS_LINKTREE}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="جمعية نجوم السياحة (Linktree)"
+                <Link
+                  href="/"
+                  title="SA للسياحة"
                   className="group inline-flex items-center gap-3 transition-transform hover:opacity-95"
                 >
                   <img
-                    src="/footer-logo.png"
-                    alt="جمعية نجوم السياحة"
+                    src="/logo.png"
+                    alt="SA للسياحة"
                     className="h-14 w-14 rounded-full object-contain ring-2 ring-gold-400/60 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-105 bg-navy-900"
                   />
                   <div className="flex flex-col text-start leading-tight">
                     <span className="font-display text-xl font-black text-white transition-colors group-hover:text-gold-300">
-                      SA للسياحة الفاخرة
+                      SA للسياحة
                     </span>
                     <span className="font-display text-[11px] font-semibold tracking-wider text-gold-400">
-                      جمعية نجوم السياحة • TOURISM STARS
+                      SA TOURISM • تجارب وباقات سياحية فاخرة
                     </span>
                   </div>
-                </a>
+                </Link>
               </div>
 
               <p className="text-xs sm:text-sm leading-relaxed text-white/70 pt-1">
@@ -294,14 +289,12 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
               فروع المملكة
             </Link>
             <span>•</span>
-            <a
-              href={TOURISM_STARS_LINKTREE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold-400/80 hover:text-gold-300 transition-colors"
+            <Link
+              href="/"
+              className="text-gold-400/90 hover:text-gold-300 transition-colors font-bold"
             >
-              جمعية نجوم السياحة
-            </a>
+              SA للسياحة
+            </Link>
           </div>
         </div>
       </div>
