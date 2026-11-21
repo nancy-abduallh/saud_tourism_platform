@@ -122,29 +122,19 @@ export default function MedicalTourismSection({
 
       <div className="container-x relative">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-800 shadow-sm">
-              <Sun size={15} className="text-emerald-600" />
-              <span>{badgeText}</span>
-            </div>
-
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950 leading-tight">
-              {titleText}
-            </h2>
-
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-              {subtitleText}
-            </p>
+        <div className="mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-800 shadow-sm">
+            <Sun size={15} className="text-emerald-600" />
+            <span>{badgeText}</span>
           </div>
 
-          <Link
-            href="/medical-tourism"
-            className="inline-flex items-center gap-2 rounded-2xl bg-gold-gradient px-5 py-2.5 text-xs font-black text-navy-950 shadow-gold transition-transform hover:scale-105 self-start sm:self-auto shrink-0"
-          >
-            <span>استعراض كافة الوجهات ({totalCount} وجهات) وكيفية الحجز</span>
-            <span>←</span>
-          </Link>
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-black text-navy-950 leading-tight">
+            {titleText}
+          </h2>
+
+          <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
+            {subtitleText}
+          </p>
         </div>
 
         {/* Destination Cards Grid (Swipeable snap cards on mobile) */}
