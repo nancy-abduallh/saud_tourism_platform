@@ -40,17 +40,23 @@ export default function WhyUs() {
           </Stagger>
         </Reveal>
 
-        <div className="relative mx-auto grid h-[520px] w-full max-w-lg grid-cols-2 gap-5">
-          <motion.div style={{ y: y1 }} className="mt-10 overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
+        <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-3 sm:gap-5 h-auto lg:h-[520px] items-center my-4 lg:my-0">
+          <motion.div
+            style={{ y: y1 }}
+            className="aspect-square lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl lg:mt-10"
+          >
             <Img src="/images/gallery-1.jpg" alt="تجربة سياحية فاخرة في صحراء المملكة العربية السعودية" className="h-full w-full object-cover" />
           </motion.div>
-          <motion.div style={{ y: y2 }} className="mb-10 overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
+          <motion.div
+            style={{ y: y2 }}
+            className="aspect-square lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-gold-400/80 sm:border-white shadow-xl sm:shadow-2xl lg:mb-10"
+          >
             <Img src="/images/gallery-2.jpg" alt="ضيافة سعودية أصيلة في مخيم فاخر" className="h-full w-full object-cover" />
           </motion.div>
           <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-            <div className="animate-float rounded-2xl border-2 border-gold-400 bg-navy-900 px-6 py-4 text-center shadow-2xl shadow-navy-950/80">
-              <div className="font-display text-3xl font-black text-gold-gradient" dir="ltr">13</div>
-              <div className="mt-1 whitespace-nowrap text-sm font-medium text-white/90">فرعاً يغطي المملكة</div>
+            <div className="animate-float rounded-xl sm:rounded-2xl border-2 border-gold-400 bg-navy-900/95 px-3.5 py-2 sm:px-6 sm:py-4 text-center shadow-2xl shadow-navy-950/80 backdrop-blur-md">
+              <div className="font-display text-xl sm:text-3xl font-black text-gold-gradient" dir="ltr">13</div>
+              <div className="mt-0.5 whitespace-nowrap text-[11px] sm:text-sm font-bold text-white/95">فرعاً يغطي المملكة</div>
             </div>
           </div>
         </div>
