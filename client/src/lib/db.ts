@@ -183,22 +183,28 @@ export async function getPackages(filter?: { destination?: string; featuredOnly?
 
       const [rows] = await p.query<any[]>(query, params);
       if (Array.isArray(rows)) {
-        return rows.map((r) => ({
-          id: r.id,
-          slug: r.slug,
-          title: r.title,
-          titleEn: r.title_en,
-          summary: r.summary,
-          priceSar: r.price_sar,
-          days: r.days,
-          nights: r.nights,
-          rating: Number(r.rating) || 5,
-          coverImage: r.cover_image,
-          badges: r.badges,
-          category: r.category,
-          isFeatured: Boolean(r.is_featured),
-          destination: { name: r.dest_name, slug: r.dest_slug },
-        }));
+        return rows.map((r) => {
+          const defaultPkg = DEFAULT_PACKAGES.find((pkg) => pkg.slug === r.slug || pkg.id === r.id);
+          const coverImage = (defaultPkg && (r.cover_image?.includes('gallery-') || r.cover_image?.includes('pkg-') || r.cover_image !== defaultPkg.coverImage))
+            ? defaultPkg.coverImage
+            : (r.cover_image || defaultPkg?.coverImage || '/images/tuwaiq-edge.jpg');
+          return {
+            id: r.id,
+            slug: r.slug,
+            title: r.title,
+            titleEn: r.title_en,
+            summary: r.summary,
+            priceSar: r.price_sar,
+            days: r.days,
+            nights: r.nights,
+            rating: Number(r.rating) || 5,
+            coverImage,
+            badges: r.badges,
+            category: r.category,
+            isFeatured: Boolean(r.is_featured),
+            destination: { name: r.dest_name, slug: r.dest_slug },
+          };
+        });
       }
     } catch (e) {
       console.warn('MySQL getPackages error, using fallback:', e);
@@ -229,6 +235,7 @@ export async function getPackages(filter?: { destination?: string; featuredOnly?
 }
 
 export async function getPackageBySlug(slug: string): Promise<PackageDetail | null> {
+  const defaultPkg = DEFAULT_PACKAGES.find((pkg) => pkg.slug === slug);
   const p = getPool();
   if (p) {
     try {
@@ -247,6 +254,41 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
         const [inclusions] = await p.query<any[]>('SELECT id, text FROM package_inclusions WHERE package_id = ? ORDER BY sort_order ASC', [r.id]);
         const [itinerary] = await p.query<any[]>('SELECT id, day_number, title, description FROM itinerary_days WHERE package_id = ? ORDER BY day_number ASC', [r.id]);
 
+        // Validate if DB images are dummy/placeholder gallery-*.jpg or pkg-*.jpg or outdated
+        const isDummyGallery =
+          !images ||
+          images.length === 0 ||
+          images.some((img: any) =>
+            img.url.includes('gallery-') ||
+            img.url.includes('/images/pkg-') ||
+            (r.slug !== 'tuwaiq-edge-adventure' && img.url.includes('/images/tuwaiq-edge.jpg'))
+          );
+
+        let finalImages = images || [];
+        if (isDummyGallery && defaultPkg && defaultPkg.images.length > 0) {
+          finalImages = defaultPkg.images;
+          // Synchronize with database in background to permanently clean out dummy records
+          p.query('DELETE FROM package_images WHERE package_id = ?', [r.id])
+            .then(() => {
+              const insertPromises = defaultPkg.images.map((img, idx) =>
+                p.query('INSERT INTO package_images (package_id, url, sort_order) VALUES (?, ?, ?)', [
+                  r.id,
+                  img.url,
+                  idx,
+                ])
+              );
+              return Promise.all(insertPromises);
+            })
+            .catch((err) => console.warn('Auto-sync package_images error:', err));
+        }
+
+        // Validate cover image: if DB has outdated/dummy coverImage, use curated defaultPkg.coverImage
+        let coverImage = r.cover_image;
+        if ((!coverImage || coverImage.includes('gallery-') || coverImage.includes('pkg-') || (defaultPkg && coverImage !== defaultPkg.coverImage)) && defaultPkg) {
+          coverImage = defaultPkg.coverImage;
+          p.query('UPDATE packages SET cover_image = ? WHERE id = ?', [coverImage, r.id]).catch(() => {});
+        }
+
         return {
           id: r.id,
           slug: r.slug,
@@ -259,14 +301,14 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
           nights: r.nights,
           rating: Number(r.rating) || 5,
           maxGuests: r.max_guests,
-          coverImage: r.cover_image,
+          coverImage,
           badges: r.badges,
           category: r.category,
           isFeatured: Boolean(r.is_featured),
           destination: { name: r.dest_name, slug: r.dest_slug },
-          images: images || [],
-          inclusions: inclusions || [],
-          itinerary: itinerary.map((it) => ({ id: it.id, dayNumber: it.day_number, title: it.title, description: it.description })) || [],
+          images: finalImages,
+          inclusions: (inclusions && inclusions.length > 0) ? inclusions : (defaultPkg?.inclusions || []),
+          itinerary: (itinerary && itinerary.length > 0) ? itinerary.map((it) => ({ id: it.id, dayNumber: it.day_number, title: it.title, description: it.description })) : (defaultPkg?.itinerary || []),
         };
       }
     } catch (e) {
@@ -274,7 +316,7 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
     }
   }
 
-  return DEFAULT_PACKAGES.find((pkg) => pkg.slug === slug) ?? null;
+  return defaultPkg ?? null;
 }
 
 export async function getPublicStats(): Promise<PublicStats> {

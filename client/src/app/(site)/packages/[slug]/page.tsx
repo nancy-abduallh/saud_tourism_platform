@@ -8,6 +8,7 @@ import PackageBooking from '@/components/PackageBooking';
 import PackageCard from '@/components/PackageCard';
 import { Stars } from '@/components/Stars';
 import { serverFetch } from '@/lib/api';
+import { DEFAULT_PACKAGES } from '@/lib/default-data';
 import { splitBadges } from '@/lib/format';
 import type { PackageDetail, PackageSummary } from '@/lib/types';
 
@@ -88,7 +89,29 @@ export default async function PackagePage({
     `/packages?destination=${pkg.destination.slug}&limit=3&exclude=${pkg.id}`,
     []
   );
-  const gallery = Array.from(new Set([pkg.coverImage, ...pkg.images.map((i) => i.url)].filter(Boolean)));
+
+  const defaultPkg = DEFAULT_PACKAGES.find((p) => p.slug === pkg.slug || p.id === pkg.id);
+  const isDummyImages =
+    !pkg.images ||
+    pkg.images.length === 0 ||
+    pkg.images.some(
+      (i) =>
+        i.url.includes('gallery-') ||
+        i.url.includes('/images/pkg-') ||
+        (pkg.slug !== 'tuwaiq-edge-adventure' && i.url.includes('/images/tuwaiq-edge.jpg'))
+    );
+  const activeImages =
+    isDummyImages && defaultPkg && defaultPkg.images.length > 0
+      ? defaultPkg.images
+      : pkg.images;
+  const activeCover =
+    (pkg.coverImage.includes('gallery-') || pkg.coverImage.includes('/images/pkg-') || (defaultPkg && pkg.coverImage !== defaultPkg.coverImage)) && defaultPkg
+      ? defaultPkg.coverImage
+      : pkg.coverImage;
+
+  const gallery = Array.from(
+    new Set([activeCover, ...activeImages.map((i) => i.url)].filter(Boolean))
+  );
   const badges = [`${pkg.days} أيام / ${pkg.nights} ليالٍ`, ...splitBadges(pkg.badges)];
 
   const pageUrl = `${BASE_URL}/packages/${slug}`;
