@@ -66,7 +66,7 @@ export default function BranchesBrowser({ initialBranches, packages = [] }: Prop
       <div className="rounded-3xl border border-white/10 bg-navy-900/60 p-4 backdrop-blur-xl md:p-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           {/* Region Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-2 px-2 sm:mx-0 sm:px-0 pb-1 touch-scroll">
             {BRANCH_REGIONS.map((r) => {
               const active = selectedRegion === r;
               const count = regionCounts[r] || 0;
@@ -74,7 +74,7 @@ export default function BranchesBrowser({ initialBranches, packages = [] }: Prop
                 <button
                   key={r}
                   onClick={() => setSelectedRegion(r)}
-                  className={`group relative flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
+                  className={`group relative shrink-0 flex items-center gap-2 rounded-2xl px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-bold transition-all sm:text-sm active:scale-95 ${
                     active
                       ? 'bg-gold-gradient text-navy-950 shadow-gold shadow-lg'
                       : 'border border-white/10 bg-white/5 text-white/80 hover:border-gold-500/40 hover:bg-white/10 hover:text-white'

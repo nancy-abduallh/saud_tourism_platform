@@ -15,7 +15,7 @@ export default function FloatingActions({ settings }: { settings?: SiteSettings 
   }, []);
 
   return (
-    <div className="fixed bottom-6 start-6 z-40 flex flex-col gap-3">
+    <div className="fixed bottom-24 start-4 md:bottom-6 md:start-6 z-40 flex flex-col gap-3">
       <AnimatePresence>
         {show && (
           <motion.button

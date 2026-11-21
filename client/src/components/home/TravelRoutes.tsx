@@ -198,7 +198,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
 
         {/* Departure City Pills */}
         <div
-          className="mb-8 flex gap-2.5 overflow-x-auto pb-2 scrollbar-none"
+          className="mb-6 sm:mb-8 flex gap-2 sm:gap-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 touch-scroll"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {displayDepartures.map((dep) => {
@@ -208,7 +208,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
                 key={dep.city}
                 type="button"
                 onClick={() => setSelectedCity(dep.city)}
-                className={`flex shrink-0 items-center gap-2 rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex shrink-0 items-center gap-2 rounded-2xl px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer active:scale-95 ${
                   isActive
                     ? 'bg-gold-gradient text-navy-950 shadow-md font-black scale-105'
                     : 'border border-slate-200 bg-white text-slate-700 hover:border-gold-500/40 hover:bg-slate-100 hover:text-navy-950 shadow-sm'
@@ -229,7 +229,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {currentDeparture?.routes?.map((route: any, idx: number) => {
               const Icon = typeof route.icon === 'string' ? (ICON_MAP[route.icon] || Plane) : route.icon;
@@ -237,7 +237,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
                 <Link
                   key={idx}
                   href={`/packages?destination=${route.slug}`}
-                  className="group relative flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-md"
+                  className="group relative flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-md active:scale-95"
                 >
                   <div className="flex items-center gap-3.5 flex-1 min-w-0">
                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-50 border border-gold-200/60 text-gold-700 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">

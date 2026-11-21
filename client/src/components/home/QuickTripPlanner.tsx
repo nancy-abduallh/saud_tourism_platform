@@ -299,9 +299,9 @@ export default function QuickTripPlanner({ categories }: { categories?: TripPlan
           </Link>
         </div>
 
-        {/* Professional Filter Tabs (No Icons, Luxury Minimalist Design) */}
+        {/* Professional Filter Tabs (No Icons, Single Horizontal Scroll on Mobile) */}
         <div
-          className="mb-8 flex flex-wrap items-center gap-2.5 sm:gap-3 overflow-x-auto pb-1 scrollbar-none"
+          className="mb-6 sm:mb-8 flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 touch-scroll"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {displayCategories.map((cat) => {
@@ -311,7 +311,7 @@ export default function QuickTripPlanner({ categories }: { categories?: TripPlan
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveTab(cat.id)}
-                className={`shrink-0 rounded-2xl px-6 py-3 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer select-none ${
+                className={`shrink-0 rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer select-none active:scale-95 ${
                   isActive
                     ? 'bg-gold-gradient text-navy-950 font-black shadow-lg shadow-gold-500/25 border border-gold-400 scale-[1.02]'
                     : 'border border-slate-200/90 bg-slate-50/80 text-slate-700 hover:border-gold-400/80 hover:bg-white hover:text-navy-950 hover:shadow-sm'
@@ -323,7 +323,7 @@ export default function QuickTripPlanner({ categories }: { categories?: TripPlan
           })}
         </div>
 
-        {/* Dynamic Cards Grid */}
+        {/* Dynamic Cards Grid (Swipeable snap cards on mobile) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -331,13 +331,13 @@ export default function QuickTripPlanner({ categories }: { categories?: TripPlan
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+            className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 touch-scroll"
           >
             {activeCategory.items.map((item) => (
               <Link
                 key={item.id}
                 href={getItemHref(item)}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-xl"
+                className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-xl w-[80vw] max-w-[300px] shrink-0 sm:w-auto snap-center"
               >
                 {/* Image */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">

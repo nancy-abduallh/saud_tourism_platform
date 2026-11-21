@@ -16,12 +16,30 @@
   font-style: normal;
 }
 
-html { scroll-behavior: smooth; }
+html { 
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   font-family: 'Tajawal', 'Cairo', 'Noto Sans Arabic', Arial, sans-serif;
   @apply bg-white text-navy-900 antialiased;
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
 }
 ::selection { background: #c9a24b; color: #0a1631; }
+
+/* Safe Area Insets for iOS & Android Mobile Apps */
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+.bottom-nav-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Touch Momentum Scrolling */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+}
 
 /* Luxury Slim Global Scrollbar */
 ::-webkit-scrollbar {

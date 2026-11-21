@@ -55,7 +55,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
 
   return (
     <motion.section
-      className="relative z-10 min-h-[820px] w-full bg-navy-950 lg:min-h-[880px]"
+      className="relative z-10 min-h-[700px] sm:min-h-[780px] lg:min-h-[880px] w-full bg-navy-950 overflow-hidden"
       style={{ touchAction: 'pan-y' }}
       onPanEnd={(_, info) => {
         if (info.offset.x < -80) next();
@@ -94,21 +94,21 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
       </div>
 
       {/* Content */}
-      <div className="container-x relative z-40 grid min-h-[820px] items-center gap-8 pb-48 pt-28 lg:min-h-[880px] lg:grid-cols-[1fr_auto]">
+      <div className="container-x relative z-40 grid min-h-[700px] sm:min-h-[780px] lg:min-h-[880px] items-center gap-8 pb-16 pt-24 sm:pb-36 sm:pt-28 lg:grid-cols-[1fr_auto]">
         <AnimatePresence mode="wait">
           <motion.div key={index} variants={group} initial="hidden" animate="show" exit="exit" className="max-w-2xl xl:max-w-3xl">
             {slide.titleEn && (
-              <motion.div variants={fade} className="mb-4 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.3em] text-gold-300" dir="ltr">
-                <span className="h-px w-10 bg-gold-gradient" /> {slide.titleEn}
+              <motion.div variants={fade} className="mb-3 sm:mb-4 inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-gold-300" dir="ltr">
+                <span className="h-px w-8 sm:w-10 bg-gold-gradient" /> {slide.titleEn}
               </motion.div>
             )}
             <motion.h1
               variants={fade}
-              className="font-display text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl drop-shadow-lg"
+              className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-black leading-tight text-white drop-shadow-lg"
             >
               {slide.title.includes('..') ? (
                 <>
-                  <span className="text-gold-gradient inline-block pt-8 pb-2 -mt-8 mb-2 leading-[1.35] overflow-visible">
+                  <span className="text-gold-gradient inline-block pt-6 sm:pt-8 pb-2 -mt-6 sm:-mt-8 mb-2 leading-[1.35] overflow-visible">
                     {slide.title.split('..')[0]}
                   </span>
                   <span className="text-white block leading-snug">
@@ -118,29 +118,29 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
               ) : slide.title.includes('بفخامة') ? (
                 <>
                   <span>{slide.title.split('بفخامة')[0]}</span>
-                  <span className="text-gold-gradient inline-block pt-6 pb-2 -mt-6 -mb-2 overflow-visible">بفخامة</span>
+                  <span className="text-gold-gradient inline-block pt-4 sm:pt-6 pb-2 -mt-4 sm:-mt-6 -mb-2 overflow-visible">بفخامة</span>
                   <span>{slide.title.split('بفخامة')[1]}</span>
                 </>
               ) : (
-                <span className="inline-block pt-6 pb-2 -mt-6 overflow-visible">{slide.title}</span>
+                <span className="inline-block pt-4 sm:pt-6 pb-2 -mt-4 sm:-mt-6 overflow-visible">{slide.title}</span>
               )}
             </motion.h1>
-            {slide.subtitle && <motion.p variants={fade} className="mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{slide.subtitle}</motion.p>}
-            <motion.div variants={fade} className="mt-7 flex flex-wrap items-center gap-4">
-              <Link href={slide.ctaLink} className="btn-gold px-8 text-lg">{slide.ctaText}</Link>
-              <Link href="/contact" className="btn-outline px-8 text-lg">استشارة خاصة</Link>
+            {slide.subtitle && <motion.p variants={fade} className="mt-3 sm:mt-5 max-w-xl text-sm leading-6 text-white/80 sm:text-lg sm:leading-8">{slide.subtitle}</motion.p>}
+            <motion.div variants={fade} className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <Link href={slide.ctaLink} className="btn-gold px-6 sm:px-8 py-3 text-base sm:text-lg text-center justify-center">{slide.ctaText}</Link>
+              <Link href="/contact" className="btn-outline px-6 sm:px-8 py-3 text-base sm:text-lg text-center justify-center">استشارة خاصة</Link>
             </motion.div>
 
             {/* Slider Switcher Controls */}
             {count > 1 && (
               <motion.div
                 variants={fade}
-                className="mt-8 flex flex-wrap items-center gap-4"
+                className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
                 onMouseEnter={() => setPaused(true)}
                 onMouseLeave={() => setPaused(false)}
               >
                 {/* Counter */}
-                <div className="font-display text-2xl font-bold text-white tracking-wider" dir="ltr">
+                <div className="font-display text-xl sm:text-2xl font-bold text-white tracking-wider" dir="ltr">
                   <span className="text-gold-300">{String(index + 1).padStart(2, '0')}</span>
                   <span className="text-white/40"> / {String(count).padStart(2, '0')}</span>
                 </div>
@@ -154,7 +154,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
                       aria-label={`الانتقال إلى الشريحة ${i + 1}`}
                       className={clsx(
                         'relative h-2 overflow-hidden rounded-full transition-all duration-500 focus:outline-none',
-                        i === index ? 'w-16 bg-white/20' : 'w-4 bg-white/30 hover:bg-white/60'
+                        i === index ? 'w-12 sm:w-16 bg-white/20' : 'w-3 sm:w-4 bg-white/30 hover:bg-white/60'
                       )}
                     >
                       {i === index && (
@@ -198,7 +198,7 @@ export default function HeroSlider({ slides, destinations }: { slides: HeroSlide
           </motion.div>
         </AnimatePresence>
 
-        <div className="hidden w-[460px] lg:w-[480px] xl:w-[520px] justify-self-end lg:block relative z-50">
+        <div className="w-full max-w-xl mx-auto lg:mx-0 lg:w-[480px] xl:w-[520px] justify-self-end relative z-40 mt-4 lg:mt-0">
           <HeroSearch destinations={destinations} />
         </div>
       </div>

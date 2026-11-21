@@ -94,8 +94,8 @@ export default function ExploreCities({
           </Link>
         </div>
 
-        {/* 6 Responsive Grid Cards */}
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        {/* 6 Responsive Grid Cards (2 columns on mobile app) */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 sm:gap-4">
           {displayCities.map((city, idx) => {
             const hasRealPackages = packages && packages.length > 0;
             const realCount = hasRealPackages
@@ -118,9 +118,9 @@ export default function ExploreCities({
               >
                 <Link
                   href={city.href}
-                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-xl"
+                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/60 hover:shadow-xl active:scale-95"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 mb-3">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 mb-2 sm:mb-3">
                     <img
                       src={city.image}
                       alt={city.name}
@@ -129,19 +129,19 @@ export default function ExploreCities({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                     {/* Badge */}
-                    <span className="absolute bottom-2 right-2 rounded-md bg-navy-950/90 border border-gold-500/30 px-2 py-0.5 text-[9px] font-bold text-gold-300">
+                    <span className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 rounded-md bg-navy-950/90 border border-gold-500/30 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] font-bold text-gold-300">
                       {city.badge}
                     </span>
                   </div>
 
                   <div className="space-y-0.5 text-start">
-                    <h4 className="font-display text-sm font-black text-navy-950 group-hover:text-gold-700 transition-colors">
+                    <h4 className="font-display text-xs sm:text-sm font-black text-navy-950 group-hover:text-gold-700 transition-colors truncate">
                       {city.name}
                     </h4>
-                    <p className="text-[11px] text-slate-500 line-clamp-1">
+                    <p className="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">
                       {city.title}
                     </p>
-                    <span className="block pt-1 text-[10px] font-bold text-gold-700">
+                    <span className="block pt-0.5 sm:pt-1 text-[9px] sm:text-[10px] font-bold text-gold-700">
                       {displayCount}
                     </span>
                   </div>

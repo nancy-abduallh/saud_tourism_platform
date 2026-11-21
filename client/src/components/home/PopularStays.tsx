@@ -91,8 +91,8 @@ export default function PopularStays({ stays }: { stays?: PopularStayItem[] }) {
           </Link>
         </div>
 
-        {/* 4 Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4 Cards (Swipeable snap cards on mobile) */}
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {displayStays.map((stay, idx) => (
             <motion.div
               key={stay.id}
@@ -100,6 +100,7 @@ export default function PopularStays({ stays }: { stays?: PopularStayItem[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
+              className="w-[82vw] max-w-[310px] shrink-0 sm:w-auto snap-center"
             >
               <Link
                 href={

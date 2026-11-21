@@ -147,8 +147,8 @@ export default function MedicalTourismSection({
           </Link>
         </div>
 
-        {/* Destination Cards Grid (Only 3 on Homepage) */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Destination Cards Grid (Swipeable snap cards on mobile) */}
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 touch-scroll">
           {displayItems.map((dest, idx) => (
             <motion.div
               key={dest.id}
@@ -156,6 +156,7 @@ export default function MedicalTourismSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08 }}
+              className="w-[85vw] max-w-[320px] shrink-0 sm:w-auto snap-center"
             >
               <Link
                 href={`/medical-tourism#dest-${dest.id}`}
@@ -204,10 +205,10 @@ export default function MedicalTourismSection({
         </div>
 
         {/* View All Destinations Button */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <Link
             href="/medical-tourism"
-            className="inline-flex items-center gap-2 rounded-2xl bg-gold-gradient px-8 py-3 text-xs font-black text-navy-950 shadow-gold transition-all hover:scale-105 group"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold-gradient px-8 py-3.5 text-xs font-black text-navy-950 shadow-gold transition-all hover:scale-105 active:scale-95 group text-center"
           >
             <span>استعراض كافة وجهات الاستشفاء الـ {totalCount} بالتفصيل</span>
             <span className="transition-transform group-hover:-translate-x-1">←</span>
@@ -215,14 +216,14 @@ export default function MedicalTourismSection({
 
           <Link
             href="/medical-tourism#booking-form-section"
-            className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3 text-xs font-bold text-slate-800 transition-all hover:scale-105 shadow-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3.5 text-xs font-bold text-slate-800 transition-all hover:scale-105 active:scale-95 shadow-sm text-center"
           >
             <span>طلب برنامج استشفائي خاص</span>
           </Link>
         </div>
 
         {/* Quick Booking Callout */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-5 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-right">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-300 mb-2">
               <Heart size={14} className="text-gold-400 fill-gold-400" />
@@ -236,10 +237,10 @@ export default function MedicalTourismSection({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full md:w-auto shrink-0">
             <Link
               href="/medical-tourism#booking-form-section"
-              className="btn-gold !py-3 !px-6 text-xs font-black shadow-gold"
+              className="btn-gold !py-3 !px-6 text-xs font-black shadow-gold text-center justify-center"
             >
               احجز رحلتك العلاجية الآن
             </Link>
@@ -249,7 +250,7 @@ export default function MedicalTourismSection({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-3 text-xs font-bold text-white transition-all backdrop-blur-md"
+              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-3 text-xs font-bold text-white transition-all backdrop-blur-md active:scale-95 text-center"
             >
               <MessageCircle size={15} />
               <span>واتساب كونسيرج العافية</span>

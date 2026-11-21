@@ -50,9 +50,9 @@ export default function BookingValueProps({ items }: { items?: ValuePropItem[] }
   const displayItems = items && items.length > 0 ? items : VALUE_PROPS;
 
   return (
-    <section className="relative overflow-hidden bg-white py-10 sm:py-14 text-navy-950 border-b border-slate-200/80">
+    <section className="relative overflow-hidden bg-white py-8 sm:py-14 text-navy-950 border-b border-slate-200/80">
       <div className="container-x relative">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {displayItems.map((item: any, idx: number) => {
             const Icon = typeof item.icon === 'string' ? (ICON_MAP[item.icon] || ShieldCheck) : item.icon;
             return (
@@ -62,7 +62,7 @@ export default function BookingValueProps({ items }: { items?: ValuePropItem[] }
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-xl hover:shadow-gold-500/10"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 sm:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:bg-white hover:shadow-xl hover:shadow-gold-500/10 min-w-[78vw] sm:min-w-0 max-w-[300px] sm:max-w-none shrink-0 snap-center"
               >
                 {/* Accent Top Line */}
                 <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />

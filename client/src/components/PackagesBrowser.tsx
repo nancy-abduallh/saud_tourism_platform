@@ -134,15 +134,15 @@ export default function PackagesBrowser({ packages, destinations, initial }: Pro
   const query = `?guests=${guests}${date ? `&date=${date}` : ''}`;
 
   return (
-    <div className="container-x py-12">
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
+    <div className="container-x py-8 sm:py-12">
+      <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1.5 touch-scroll">
           {chips.map((c) => (
             <button
               key={c.key}
               onClick={() => setActive(c.key)}
               className={clsx(
-                'relative rounded-full border px-5 py-2 text-sm font-bold transition cursor-pointer',
+                'relative shrink-0 rounded-full border px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition cursor-pointer select-none active:scale-95',
                 active === c.key
                   ? 'border-transparent text-navy-950 font-black'
                   : 'border-gold-500/50 text-navy-900 bg-white hover:bg-gold-50/70 hover:border-gold-500'
@@ -158,7 +158,7 @@ export default function PackagesBrowser({ packages, destinations, initial }: Pro
             </button>
           ))}
         </div>
-        <div className="w-56">
+        <div className="w-full sm:w-56 shrink-0">
           <CustomSelect
             value={sort}
             onChange={(val) => setSort(String(val))}

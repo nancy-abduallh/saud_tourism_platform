@@ -46,13 +46,13 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
         </div>
 
         {/* 13 Cities Badges Bar */}
-        <div className="mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-navy-900/40 p-3.5 backdrop-blur-md">
-          <span className="me-2 text-xs font-bold text-gold-400">مدن الفروع:</span>
+        <div className="mt-8 sm:mt-10 flex flex-nowrap sm:flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-navy-900/40 p-3 sm:p-3.5 backdrop-blur-md overflow-x-auto no-scrollbar touch-scroll -mx-4 sm:mx-0 px-4 sm:px-3.5">
+          <span className="me-2 text-xs font-bold text-gold-400 shrink-0">مدن الفروع:</span>
           {branches.map((b) => (
             <Link
               key={b.id}
               href={`/branches#branch-${b.id}`}
-              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                 b.isMain
                   ? 'bg-gold-500/20 text-gold-300 border border-gold-500/40 hover:bg-gold-500 hover:text-navy-950'
                   : 'bg-white/5 text-white/80 border border-white/10 hover:border-gold-500/30 hover:bg-white/10 hover:text-white'
@@ -63,8 +63,8 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
           ))}
         </div>
 
-        {/* Featured Branch Cards Grid */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Featured Branch Cards Grid (Swipeable on mobile) */}
+        <div className="mt-6 sm:mt-8 flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {displayBranches.map((branch) => {
             const branchPhone = branch.phone || '+966 57 171 3078';
             const cleanPhone = branchPhone.replace(/[^0-9+]/g, '');
@@ -72,7 +72,7 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
             return (
               <div
                 key={branch.id}
-                className={`group flex flex-col justify-between rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl w-[80vw] max-w-[290px] shrink-0 sm:w-auto snap-center ${
                   branch.isMain
                     ? 'border-gold-500/50 bg-gradient-to-b from-navy-900 to-navy-950 shadow-gold/10'
                     : 'border-white/10 bg-navy-900/50 backdrop-blur-md hover:border-gold-500/30'

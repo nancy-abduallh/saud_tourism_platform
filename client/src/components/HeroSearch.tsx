@@ -51,8 +51,10 @@ export default function HeroSearch({ destinations }: { destinations: Destination
   return (
     <motion.form
       onSubmit={submit}
-      initial={{ opacity: 0, x: -70 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, duration: 1, ease: EASE }}
-      className="glass w-full rounded-3xl border-2 border-gold-400/70 p-7 text-white shadow-2xl shadow-navy-950/80 backdrop-blur-xl"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.5, duration: 0.8, ease: EASE }}
+      className="glass w-full rounded-2xl sm:rounded-3xl border border-gold-400/60 sm:border-2 sm:border-gold-400/70 p-4 sm:p-7 text-white shadow-2xl shadow-navy-950/80 backdrop-blur-xl"
     >
       <div className="mb-5 flex items-center gap-2 text-gold-300">
         <Sparkles size={18} />

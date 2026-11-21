@@ -122,14 +122,14 @@ export default function TrendingDestinations() {
                 </div>
 
                 {/* Bottom Content */}
-                <div className="absolute bottom-0 right-0 left-0 p-6 sm:p-8">
-                  <span className="inline-block rounded-xl bg-gold-500/20 border border-gold-500/40 px-3 py-1 text-[11px] font-bold text-gold-300 mb-2">
+                <div className="absolute bottom-0 right-0 left-0 p-4 sm:p-8">
+                  <span className="inline-block rounded-xl bg-gold-500/20 border border-gold-500/40 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold text-gold-300 mb-1.5 sm:mb-2">
                     {dest.tag}
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-black text-white group-hover:text-gold-300 transition-colors">
+                  <h3 className="font-display text-xl sm:text-3xl font-black text-white group-hover:text-gold-300 transition-colors">
                     {dest.name}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-white/80 line-clamp-2 max-w-lg leading-relaxed">
+                  <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-white/80 line-clamp-2 max-w-lg leading-relaxed">
                     {dest.subtitle}
                   </p>
                 </div>
@@ -139,7 +139,7 @@ export default function TrendingDestinations() {
         </div>
 
         {/* Bottom Grid: 3 Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 touch-scroll">
           {TRENDING_BOTTOM.map((dest, idx) => (
             <motion.div
               key={idx}
@@ -147,6 +147,7 @@ export default function TrendingDestinations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 + idx * 0.1 }}
+              className="w-[80vw] max-w-[300px] shrink-0 sm:w-auto snap-center"
             >
               <Link
                 href={dest.href}

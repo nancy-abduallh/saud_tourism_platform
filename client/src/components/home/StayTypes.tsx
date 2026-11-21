@@ -90,7 +90,7 @@ export default function StayTypes({ items }: { items?: StayTypeItem[] }) {
         </div>
 
         {/* 4 Responsive Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {displayItems.map((stay: any, idx: number) => {
             const Icon = typeof stay.icon === 'string' ? (ICON_MAP[stay.icon] || Castle) : stay.icon;
             return (
@@ -100,6 +100,7 @@ export default function StayTypes({ items }: { items?: StayTypeItem[] }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
+                className="w-[78vw] max-w-[280px] shrink-0 sm:w-auto snap-center"
               >
                 <Link
                   href={stay.href}

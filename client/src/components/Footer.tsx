@@ -56,7 +56,7 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
       <div className="absolute inset-0 bg-pattern opacity-30 pointer-events-none" />
       <div className="h-1 bg-gold-gradient" />
 
-      <div className="container-x relative py-16 sm:py-20">
+      <div className="container-x relative py-12 sm:py-20 pb-28 sm:pb-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 items-start">
           {/* Column 1: Brand, Association, and Direct Contacts (Col 4) */}
           <div className="lg:col-span-4 space-y-5">

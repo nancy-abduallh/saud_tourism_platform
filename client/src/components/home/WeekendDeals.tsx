@@ -108,8 +108,8 @@ export default function WeekendDeals({ deals }: { deals?: WeekendDealItem[] }) {
           </Link>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4 Cards Grid (Swipeable snap cards on mobile) */}
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {displayDeals.map((deal, idx) => (
             <motion.div
               key={deal.id}
@@ -117,6 +117,7 @@ export default function WeekendDeals({ deals }: { deals?: WeekendDealItem[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
+              className="w-[82vw] max-w-[310px] shrink-0 sm:w-auto snap-center"
             >
               <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/60 hover:shadow-2xl">
                 {/* Image Box */}
