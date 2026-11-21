@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Award, Compass, Feather, MapPin, Quote, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, Compass, Feather, Quote, ShieldCheck, Sparkles } from 'lucide-react';
 import type { SiteSettings } from '@/lib/types';
 import { DEFAULT_SETTINGS } from '@/lib/default-data';
 
@@ -294,19 +294,12 @@ export default function OwnerMessage({ settings }: OwnerMessageProps) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div>
                   <Link
                     href="/packages"
-                    className="btn-gold !py-2.5 !px-5 text-xs font-black shadow-gold hover:scale-105"
+                    className="btn-gold !py-2.5 !px-6 text-xs font-black shadow-gold hover:scale-105"
                   >
                     استكشف تجاربنا الفاخرة
-                  </Link>
-                  <Link
-                    href="/branches"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-2.5 text-xs font-bold text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-colors"
-                  >
-                    <MapPin size={13} />
-                    <span>فروعنا الـ 13</span>
                   </Link>
                 </div>
               </div>

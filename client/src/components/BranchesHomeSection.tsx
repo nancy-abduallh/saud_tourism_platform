@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Building2, MapPin, MessageCircle, Phone, Sparkles, Star } from 'lucide-react';
+import { Building2, MapPin, MessageCircle, Phone, Sparkles, Star } from 'lucide-react';
 import type { Branch, PackageDetail, PackageSummary } from '@/lib/types';
 import { countPackagesForLocation, formatPackageCountArabic } from '@/lib/package-counts';
 
@@ -22,7 +22,7 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
 
       <div className="container-x relative">
         {/* Section Header */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div>
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3.5 py-1 text-xs font-bold text-gold-300">
               <Building2 size={14} /> شبكة فروع SA الميدانية (مختلفة عن الوجهات)
@@ -35,14 +35,6 @@ export default function BranchesHomeSection({ branches, packages = [] }: Props) 
               المملكة لتقديم أرقى خدمات الاستقبال، الدعم اللوجستي، ورعاية الضيوف على مدار الساعة.
             </p>
           </div>
-
-          <Link
-            href="/branches"
-            className="btn-outline group flex shrink-0 items-center gap-2 !py-3 !text-sm"
-          >
-            <span>استكشف كافة الفروع (13 فرعاً)</span>
-            <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" />
-          </Link>
         </div>
 
         {/* 13 Cities Badges Bar */}

@@ -173,7 +173,7 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
     <section className="relative overflow-hidden bg-slate-50/80 py-16 sm:py-20 text-navy-950 border-t border-slate-200">
       <div className="container-x relative">
         {/* Header */}
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="mb-8">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-50 px-3.5 py-1 text-xs font-bold text-gold-800">
               <Navigation size={13} className="text-gold-600" />
@@ -186,14 +186,6 @@ export default function TravelRoutes({ departures }: { departures?: TravelRouteD
               تصفح أشهر مسارات التنقل السياحية بين فروع ومناطق المملكة مع متوسط أوقات الرحلات وأفضل الأسعار.
             </p>
           </div>
-
-          <Link
-            href="/branches"
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-bold text-gold-700 hover:text-gold-800 transition-colors group"
-          >
-            <span>استعراض فروع المملكة الـ 13</span>
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
-          </Link>
         </div>
 
         {/* Departure City Pills */}
