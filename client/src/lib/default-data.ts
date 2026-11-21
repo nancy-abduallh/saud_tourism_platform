@@ -236,10 +236,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'حافة العالم', slug: 'tuwaiq' },
     images: [
-      { id: 1, url: '/images/tuwaiq-edge.jpg' },
-      { id: 2, url: '/images/tuwaiq-safari.jpg' },
-      { id: 3, url: '/images/gallery-1.jpg' },
-      { id: 4, url: '/images/gallery-2.jpg' },
+      { id: 1, url: '/images/tuwaiq-safari.jpg' },
+      { id: 2, url: '/images/tuwaiq-range-rover.jpg' },
+      { id: 3, url: '/images/tuwaiq-night-camp.jpg' },
+      { id: 4, url: '/images/medical-rub-al-khali.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -266,10 +266,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'العلا', slug: 'alula' },
     images: [
-      { id: 1, url: '/images/alula.jpg' },
-      { id: 2, url: '/images/pkg-1.jpg' },
-      { id: 3, url: '/images/gallery-2.jpg' },
-      { id: 4, url: '/images/gallery-3.jpg' },
+      { id: 1, url: '/images/alula-hegra-tomb.jpg' },
+      { id: 2, url: '/images/alula-balloons.jpg' },
+      { id: 3, url: '/images/alula-resort-pool.jpg' },
+      { id: 4, url: '/images/alula-heritage-canyon.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -298,10 +298,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'البحر الأحمر', slug: 'red-sea' },
     images: [
-      { id: 1, url: '/images/red-sea.jpg' },
-      { id: 2, url: '/images/pkg-2.jpg' },
-      { id: 3, url: '/images/gallery-1.jpg' },
-      { id: 4, url: '/images/gallery-4.jpg' },
+      { id: 1, url: '/images/red-sea-overwater-villas.jpg' },
+      { id: 2, url: '/images/red-sea-yacht-cruise.jpg' },
+      { id: 3, url: '/images/red-sea-aerial-islands.jpg' },
+      { id: 4, url: '/images/medical-redsea-jeddah.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -317,7 +317,7 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     id: 4,
     slug: 'diriyah-kings-route',
     title: 'الدرعية والرياض: مسار الملوك',
-    titleEn: "Diriyah & Riyadh: The Kings' Route",
+    titleEn: 'Diriyah & Riyadh: The Kings Route',
     summary: 'جولة في حي الطريف التاريخي وتجارب طعام راقية وسط الرياض.',
     description: 'جولة في حي الطريف التاريخي وتجارب طعام راقية وسط الرياض مع إقامة في أرقى الفنادق الملكية.',
     priceSar: 8900,
@@ -331,8 +331,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'الدرعية', slug: 'diriyah' },
     images: [
-      { id: 1, url: '/images/diriyah.jpg' },
-      { id: 2, url: '/images/pkg-3.jpg' },
+      { id: 1, url: '/images/diriyah-atturaif.jpg' },
+      { id: 2, url: '/images/diriyah-bujairi-terrace.jpg' },
+      { id: 3, url: '/images/diriyah-night-palace.jpg' },
+      { id: 4, url: '/images/medical-salam-park.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -360,9 +362,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'عسير', slug: 'asir' },
     images: [
-      { id: 1, url: '/images/asir.jpg' },
-      { id: 2, url: '/images/rijal-almaa.jpg' },
-      { id: 3, url: '/images/pkg-4.jpg' },
+      { id: 1, url: '/images/asir-cable-car.jpg' },
+      { id: 2, url: '/images/asir-mountains-clouds.jpg' },
+      { id: 3, url: '/images/rijal-almaa.jpg' },
+      { id: 4, url: '/images/medical-abha.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -390,8 +393,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'مكة والمدينة', slug: 'makkah' },
     images: [
-      { id: 1, url: '/images/makkah.jpg' },
-      { id: 2, url: '/images/madinah.jpg' },
+      { id: 1, url: '/images/makkah-royal-kaaba-suite.jpg' },
+      { id: 2, url: '/images/madinah-umbrellas.jpg' },
+      { id: 3, url: '/images/madinah.jpg' },
+      { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -420,8 +425,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'حائل', slug: 'hail' },
     images: [
-      { id: 1, url: '/images/hail.jpg' },
-      { id: 2, url: '/images/tuwaiq-safari.jpg' },
+      { id: 1, url: '/images/hail-jubbah-rock-art.jpg' },
+      { id: 2, url: '/images/tuwaiq-night-camp.jpg' },
+      { id: 3, url: '/images/medical-rub-al-khali.jpg' },
+      { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -448,8 +455,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'تبوك', slug: 'tabuk' },
     images: [
-      { id: 1, url: '/images/tabuk-disah.jpg' },
-      { id: 2, url: '/images/haql-shipwreck.jpg' },
+      { id: 1, url: '/images/haql-shipwreck.jpg' },
+      { id: 2, url: '/images/tuwaiq-safari.jpg' },
+      { id: 3, url: '/images/red-sea-aerial-islands.jpg' },
+      { id: 4, url: '/images/alula-heritage-canyon.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -477,8 +486,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'الطائف', slug: 'taif' },
     images: [
-      { id: 1, url: '/images/taif.jpg' },
-      { id: 2, url: '/images/pkg-4.jpg' },
+      { id: 1, url: '/images/taif-rose-farms.jpg' },
+      { id: 2, url: '/images/asir-cable-car.jpg' },
+      { id: 3, url: '/images/medical-taif.jpg' },
+      { id: 4, url: '/images/asir-mountains-clouds.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -505,8 +516,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'القصيم', slug: 'qassim' },
     images: [
-      { id: 1, url: '/images/qassim.jpg' },
-      { id: 2, url: '/images/diriyah.jpg' },
+      { id: 1, url: '/images/qassim-souq-musawkaf.jpg' },
+      { id: 2, url: '/images/diriyah-atturaif.jpg' },
+      { id: 3, url: '/images/medical-ahsa.jpg' },
+      { id: 4, url: '/images/diriyah-night-palace.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -533,8 +546,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: false,
     destination: { name: 'الخرج', slug: 'kharj' },
     images: [
-      { id: 1, url: '/images/kharj-springs.jpg' },
-      { id: 2, url: '/images/tuwaiq-safari.jpg' },
+      { id: 1, url: '/images/kharj-palace-abdulaziz.jpg' },
+      { id: 2, url: '/images/qassim.jpg' },
+      { id: 3, url: '/images/medical-salam-park.jpg' },
+      { id: 4, url: '/images/tuwaiq-range-rover.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -559,8 +574,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'جازان', slug: 'jazan' },
     images: [
-      { id: 1, url: '/images/jazan-farasan.jpg' },
-      { id: 2, url: '/images/red-sea.jpg' },
+      { id: 1, url: '/images/farasan-mangrove.jpg' },
+      { id: 2, url: '/images/red-sea-aerial-islands.jpg' },
+      { id: 3, url: '/images/red-sea-yacht-cruise.jpg' },
+      { id: 4, url: '/images/medical-redsea-jeddah.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -588,8 +605,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'جدة', slug: 'jeddah' },
     images: [
-      { id: 1, url: '/images/jeddah.jpg' },
-      { id: 2, url: '/images/pkg-2.jpg' },
+      { id: 1, url: '/images/jeddah-marina-yacht.jpg' },
+      { id: 2, url: '/images/jeddah-chalets.jpg' },
+      { id: 3, url: '/images/red-sea-yacht-cruise.jpg' },
+      { id: 4, url: '/images/medical-redsea-jeddah.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -616,8 +635,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'مكة والمدينة', slug: 'makkah' },
     images: [
-      { id: 1, url: '/images/madinah.jpg' },
-      { id: 2, url: '/images/makkah.jpg' },
+      { id: 1, url: '/images/madinah-umbrellas.jpg' },
+      { id: 2, url: '/images/makkah-royal-kaaba-suite.jpg' },
+      { id: 3, url: '/images/tuwaiq-range-rover.jpg' },
+      { id: 4, url: '/images/medical-salam-park.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [
@@ -645,8 +666,10 @@ export const DEFAULT_PACKAGES: PackageDetail[] = [
     isFeatured: true,
     destination: { name: 'عسير', slug: 'asir' },
     images: [
-      { id: 1, url: '/images/rijal-almaa.jpg' },
-      { id: 2, url: '/images/asir.jpg' },
+      { id: 1, url: '/images/asir-cable-car.jpg' },
+      { id: 2, url: '/images/asir-mountains-clouds.jpg' },
+      { id: 3, url: '/images/asir.jpg' },
+      { id: 4, url: '/images/medical-abha.jpg' },
     ],
     inclusions: STANDARD_INCLUSIONS,
     itinerary: [

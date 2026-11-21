@@ -88,7 +88,7 @@ export default async function PackagePage({
     `/packages?destination=${pkg.destination.slug}&limit=3&exclude=${pkg.id}`,
     []
   );
-  const gallery = [pkg.coverImage, ...pkg.images.map((i) => i.url)];
+  const gallery = Array.from(new Set([pkg.coverImage, ...pkg.images.map((i) => i.url)].filter(Boolean)));
   const badges = [`${pkg.days} أيام / ${pkg.nights} ليالٍ`, ...splitBadges(pkg.badges)];
 
   const pageUrl = `${BASE_URL}/packages/${slug}`;
