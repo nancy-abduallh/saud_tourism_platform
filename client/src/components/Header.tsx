@@ -108,6 +108,15 @@ export default function Header() {
     { href: '/contact', label: 'تواصل معنا', icon: Phone },
   ];
 
+  // Links for mobile drawer (excluding items already present in the bottom navigation bar: Home, Packages, Medical Tourism, Branches, Contact)
+  const mobileDrawerLinks = [
+    { href: '/#destinations', label: 'الوجهات السياحية بالمملكة', icon: Compass },
+    { href: '/#vip', label: 'خدمات VIP الفاخرة', icon: Sparkles },
+    { href: '/#testimonials', label: 'آراء وتجارب الضيوف', icon: Star },
+    { href: '/#owner', label: 'رسالة المالك والريادة', icon: Users },
+    { href: '/live', label: liveNavLabel, highlight: true, status: liveStatus, icon: Radio },
+  ];
+
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
@@ -261,9 +270,9 @@ export default function Header() {
                   </span>
                 </button>
 
-                {/* Navigation Items App List */}
+                {/* Navigation Items App List (Filtered for Mobile Drawer) */}
                 <div className="space-y-1.5 pt-1">
-                  {links.map((l) => {
+                  {mobileDrawerLinks.map((l) => {
                     const Icon = l.icon || Compass;
                     const isActive = pathname === l.href;
                     return (
