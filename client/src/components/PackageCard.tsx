@@ -25,17 +25,25 @@ export default function PackageCard({ pkg, query = '' }: { pkg: PackageSummary; 
             <span className="flex items-center gap-1.5"><MapPin size={13} /> {pkg.destination.name}</span>
           </div>
         </div>
-        <div className="flex flex-1 flex-col p-5">
-          <h3 className="font-display text-lg font-extrabold leading-snug text-navy-900">{pkg.title}</h3>
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-navy-900/60">{pkg.summary}</p>
-          <div className="mt-4 flex items-center justify-between">
-            <div>
-              <div className="text-xs text-navy-900/50">ابتداءً من</div>
-              <div className="font-display text-xl font-black text-navy-900">{formatPrice(pkg.priceSar)}</div>
-            </div>
-            <Stars rating={pkg.rating} />
+        <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+          <div>
+            <h3 className="font-display text-base lg:text-lg font-extrabold leading-snug text-navy-900 group-hover:text-gold-700 transition-colors line-clamp-1">
+              {pkg.title}
+            </h3>
+            <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm leading-relaxed text-navy-900/65">
+              {pkg.summary}
+            </p>
           </div>
-          <span className="btn-gold mt-5 w-full">احجز الآن</span>
+          <div className="mt-4 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-[10px] sm:text-xs text-navy-900/50">ابتداءً من</div>
+                <div className="font-display text-lg sm:text-xl font-black text-navy-900">{formatPrice(pkg.priceSar)}</div>
+              </div>
+              <Stars rating={pkg.rating} />
+            </div>
+            <span className="btn-gold mt-3 sm:mt-4 w-full !py-2 text-xs sm:text-sm font-black shadow-sm">احجز الآن</span>
+          </div>
         </div>
       </Link>
     </motion.article>

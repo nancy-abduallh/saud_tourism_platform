@@ -10,7 +10,7 @@ export default function FeaturedPackages({ packages }: { packages: PackageSummar
     <section className="bg-slate-50 py-14 md:py-28">
       <div className="container-x">
         <SectionTitle eyebrow="CURATED LUXURY PACKAGES" title="باقات وتجارب سياحية استثنائية" subtitle="رحلات مصممة بعناية لتلبي تطلعات النخبة في أرجاء المملكة" />
-        <Stagger className="flex md:grid overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 md:mx-0 md:px-0 gap-4 md:gap-7 md:grid-cols-2 lg:grid-cols-3 touch-scroll">
+        <Stagger className="flex md:grid overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 md:mx-0 md:px-0 gap-4 md:gap-5 lg:gap-6 md:grid-cols-2 lg:grid-cols-4 touch-scroll">
           {packages.map((p) => (
             <StaggerItem key={p.id} className="w-[84vw] max-w-[320px] shrink-0 md:w-auto snap-center">
               <PackageCard pkg={p} />

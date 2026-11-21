@@ -76,7 +76,7 @@ export default async function HomePage() {
   const [slides, destinations, featuredPackages, allPackages, services, reviews, stats, branches, settings, sectionsData] = await Promise.all([
     serverFetch<HeroSlide[]>('/hero', []),
     serverFetch<Destination[]>('/destinations', []),
-    serverFetch<PackageSummary[]>('/packages?featured=1&limit=6', []),
+    serverFetch<PackageSummary[]>('/packages?featured=1&limit=8', []),
     getPackages(),
     serverFetch<VipService[]>('/services', []),
     serverFetch<Review[]>('/reviews', []),
@@ -114,7 +114,7 @@ export default async function HomePage() {
       {vis.quickTripPlanner !== false && <QuickTripPlanner categories={sectionsData.tripPlanner} />}
       {vis.weekendDeals !== false && <WeekendDeals deals={sectionsData.weekendDeals} />}
       {vis.featuredPackages !== false && (
-        <FeaturedPackages packages={featuredPackages.length > 0 ? featuredPackages : allPackages.slice(0, 6)} />
+        <FeaturedPackages packages={featuredPackages.length > 0 ? featuredPackages : allPackages.slice(0, 8)} />
       )}
       {vis.popularStays !== false && <PopularStays stays={sectionsData.popularStays} />}
       {vis.vipClubBanner !== false && <VipClubBanner config={sectionsData.vipBanner} />}

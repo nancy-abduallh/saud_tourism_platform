@@ -74,9 +74,9 @@ export default function Header() {
   const links = [
     { href: '/', label: 'الرئيسية', icon: Compass },
     { href: '/packages', label: 'الباقات الفاخرة', icon: Luggage },
-    { href: '/medical-tourism', label: 'السياحة العلاجية ✦', icon: HeartPulse },
-    { href: '/branches', label: 'فروعنا (13 فرعاً)', icon: Building2 },
-    { href: '/#destinations', label: 'الوجهات السياحية', icon: Compass },
+    { href: '/medical-tourism', label: 'السياحة العلاجية', icon: HeartPulse },
+    { href: '/branches', label: 'فروعنا (13)', icon: Building2 },
+    { href: '/#destinations', label: 'الوجهات', icon: Compass },
     { href: '/#vip', label: 'خدمات VIP', icon: Sparkles },
     { href: '/#testimonials', label: 'آراء الضيوف', icon: Star },
     { href: '/live', label: liveNavLabel, highlight: true, status: liveStatus, icon: Radio },
@@ -94,8 +94,8 @@ export default function Header() {
       )}
     >
       <LiveBanner settings={liveSettings} />
-      <div className="container-x flex h-16 md:h-20 items-center justify-between gap-4 sm:gap-6">
-        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
+      <div className="container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
+        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
           <img src="/logo.png" alt="SA للسياحة" className="h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col text-start leading-none">
             <span
@@ -111,8 +111,8 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold">
+        {/* Desktop Navigation Links (Single Line, No Awkward Stacking) */}
+        <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 text-xs xl:text-sm font-bold whitespace-nowrap">
           {links
             .filter((l) => l.href !== '/contact')
             .map((l) => (
@@ -120,10 +120,10 @@ export default function Header() {
                 key={l.href}
                 href={l.href}
                 className={clsx(
-                  'relative py-2 transition-colors',
+                  'relative py-2 transition-colors whitespace-nowrap shrink-0',
                   l.highlight
                     ? clsx(
-                        'flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black shadow-md transition-all',
+                        'flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black shadow-md transition-all whitespace-nowrap shrink-0',
                         liveStatus === 'LIVE'
                           ? 'border border-red-500/60 bg-red-600/25 text-red-200 hover:bg-red-600 hover:text-white ring-2 ring-red-500/30'
                           : liveStatus === 'ENDED'
@@ -135,15 +135,15 @@ export default function Header() {
               >
                 {l.label}
                 {!l.highlight && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-px origin-center scale-x-0 bg-gold-gradient transition-transform duration-300 group-hover:scale-x-100" />
+                  <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-center scale-x-0 bg-gold-gradient transition-transform duration-300 group-hover:scale-x-100" />
                 )}
               </Link>
             ))}
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="/packages" className="btn-gold hidden !py-2.5 text-sm sm:inline-flex">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <Link href="/packages" className="btn-gold hidden !py-2 !px-4 xl:!py-2.5 xl:!px-5 text-xs xl:text-sm font-black whitespace-nowrap shrink-0 sm:inline-flex">
             احجز الآن
           </Link>
 
