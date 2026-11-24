@@ -30,7 +30,7 @@ import {
   Wind,
 } from 'lucide-react';
 import PackageCard from '@/components/PackageCard';
-import { DEFAULT_PACKAGES, MEDICAL_PACKAGE_SLUG_BY_DEST } from '@/lib/default-data';
+import { DEFAULT_PACKAGES, MEDICAL_PACKAGE_SLUGS_BY_DEST } from '@/lib/default-data';
 import { formatPrice } from '@/lib/format';
 import type { PackageSummary } from '@/lib/types';
 
@@ -259,6 +259,7 @@ export default function MedicalTourismPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [pkgFilterDest, setPkgFilterDest] = useState<string>('all');
   const [wellnessPackages, setWellnessPackages] = useState<PackageSummary[]>(
     () => DEFAULT_PACKAGES.filter((p) => p.category === 'WELLNESS'),
   );
@@ -478,10 +479,12 @@ export default function MedicalTourismPage() {
           <div className="space-y-16">
             {destinations.map((dest, idx) => {
               const isEven = idx % 2 === 0;
-              const mappedSlug = MEDICAL_PACKAGE_SLUG_BY_DEST[dest.id];
-              const linkedPkg =
-                wellnessPackages.find((p) => p.slug === mappedSlug) ||
-                wellnessPackages.find((p) => p.destination.slug === dest.id);
+              const mappedSlugs = MEDICAL_PACKAGE_SLUGS_BY_DEST[dest.id] || [];
+              const linkedPkgs = mappedSlugs.length
+                ? mappedSlugs
+                    .map((slug) => wellnessPackages.find((p) => p.slug === slug))
+                    .filter((p): p is PackageSummary => Boolean(p))
+                : wellnessPackages.filter((p) => p.destination.slug === dest.id);
               return (
                 <motion.div
                   key={dest.id}
@@ -548,27 +551,37 @@ export default function MedicalTourismPage() {
                       ))}
                     </div>
 
-                    {/* Linked Wellness Package Box */}
-                    {linkedPkg && (
-                      <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-gold-400/50 bg-navy-950 p-4 text-white shadow-md">
-                        <div>
-                          <div className="flex items-center gap-2 text-[11px] font-bold text-gold-300">
-                            <Sparkles size={12} />
-                            <span>الباقة المعتمدة لهذه الوجهة • {linkedPkg.days} أيام / {linkedPkg.nights} ليالٍ</span>
-                          </div>
-                          <div className="mt-1 font-display text-sm font-extrabold text-white">
-                            {linkedPkg.title}
-                          </div>
-                          <div className="mt-0.5 text-xs text-white/70">
-                            ابتداءً من <strong className="text-gold-300">{formatPrice(linkedPkg.priceSar)}</strong> للشخص
-                          </div>
+                    {/* Linked Wellness Packages Stack */}
+                    {linkedPkgs.length > 0 && (
+                      <div className="mt-5 space-y-2.5">
+                        <div className="flex items-center gap-1.5 text-xs font-extrabold text-navy-900">
+                          <Sparkles size={13} className="text-gold-600" />
+                          <span>الباقات المعتمدة لهذه الوجهة ({linkedPkgs.length} باقات متاحة للحجز الفوري):</span>
                         </div>
-                        <Link
-                          href={`/packages/${linkedPkg.slug}`}
-                          className="btn-gold !py-2.5 !px-4 text-xs font-black shrink-0 whitespace-nowrap"
-                        >
-                          تفاصيل الباقة والدفع الفوري ←
-                        </Link>
+                        <div className="grid gap-2.5">
+                          {linkedPkgs.map((pkgItem) => (
+                            <div
+                              key={pkgItem.id}
+                              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-gold-400/50 bg-navy-950 p-3.5 text-white shadow-md"
+                            >
+                              <div>
+                                <div className="text-[11px] font-bold text-gold-300">
+                                  {pkgItem.days} أيام / {pkgItem.nights} ليالٍ • ابتداءً من{' '}
+                                  <strong className="text-white">{formatPrice(pkgItem.priceSar)}</strong>
+                                </div>
+                                <div className="mt-0.5 font-display text-sm font-extrabold text-white">
+                                  {pkgItem.title}
+                                </div>
+                              </div>
+                              <Link
+                                href={`/packages/${pkgItem.slug}`}
+                                className="btn-gold !py-2 !px-3.5 text-[11px] font-black shrink-0 whitespace-nowrap"
+                              >
+                                تفاصيل الباقة والدفع ←
+                              </Link>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
 
@@ -605,14 +618,14 @@ export default function MedicalTourismPage() {
       {/* Curated Wellness & Medical Packages Showcase */}
       <section id="wellness-packages" className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200">
         <div className="container-x">
-          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
                 <Heart size={13} className="text-emerald-600" />
                 <span>باقات استشفائية جاهزة للحجز والدفع الإلكتروني</span>
               </div>
               <h2 className="mt-3 font-display text-2xl sm:text-4xl font-black text-navy-950">
-                باقات السياحة العلاجية والاستشفاء المعتمدة
+                باقات السياحة العلاجية والاستشفاء المعتمدة ({wellnessPackages.length} باقات)
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl">
                 اختر الباقة المناسبة لوجهتك العلاجية واستعرض البرنامج اليومي والمشتملات مع إمكانية الحجز والدفع الإلكتروني الفوري عبر مدى وApple Pay.
@@ -626,8 +639,43 @@ export default function MedicalTourismPage() {
             </Link>
           </div>
 
+          {/* Destination Filter Tabs */}
+          <div className="mb-8 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPkgFilterDest('all')}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+                pkgFilterDest === 'all'
+                  ? 'bg-navy-950 text-gold-300 shadow-sm'
+                  : 'border border-slate-300 bg-white text-slate-700 hover:border-gold-400'
+              }`}
+            >
+              الكل ({wellnessPackages.length})
+            </button>
+            {destinations.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setPkgFilterDest(d.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  pkgFilterDest === d.id
+                    ? 'bg-gold-gradient text-navy-950 font-black shadow-sm'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:border-gold-400'
+                }`}
+              >
+                {d.name}
+              </button>
+            ))}
+          </div>
+
           <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 touch-scroll">
-            {wellnessPackages.map((pkg) => (
+            {(pkgFilterDest === 'all'
+              ? wellnessPackages
+              : wellnessPackages.filter((pkg) => {
+                  const mapped = MEDICAL_PACKAGE_SLUGS_BY_DEST[pkgFilterDest] || [];
+                  return mapped.includes(pkg.slug) || pkg.destination.slug === pkgFilterDest;
+                })
+            ).map((pkg) => (
               <div key={pkg.id} className="w-[85vw] max-w-[320px] shrink-0 sm:w-auto sm:max-w-none snap-center">
                 <PackageCard pkg={pkg} />
               </div>
