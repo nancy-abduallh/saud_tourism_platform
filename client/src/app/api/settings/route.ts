@@ -5,7 +5,8 @@ export const revalidate = 0;
 
 export async function GET() {
   const settings = await getSiteSettings();
-  return NextResponse.json(settings, {
+  const { moyasarSecretKey: _secret, ...publicSettings } = settings;
+  return NextResponse.json(publicSettings, {
     headers: {
       'Cache-Control': 'no-store, max-age=0',
     },

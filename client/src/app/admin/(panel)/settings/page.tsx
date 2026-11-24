@@ -25,6 +25,10 @@ import {
   Quote,
   User,
   Image as ImageIcon,
+  CreditCard,
+  KeyRound,
+  ShieldCheck,
+  Lock,
 } from 'lucide-react';
 import { api } from '@/lib/client-api';
 import { DEFAULT_SETTINGS } from '@/lib/default-data';
@@ -64,6 +68,12 @@ export default function SettingsPage() {
           ownerTitle: data.ownerTitle ?? DEFAULT_SETTINGS.ownerTitle,
           ownerMessage: data.ownerMessage ?? DEFAULT_SETTINGS.ownerMessage,
           ownerImage: data.ownerImage ?? DEFAULT_SETTINGS.ownerImage,
+          paymentEnabled: data.paymentEnabled ?? DEFAULT_SETTINGS.paymentEnabled,
+          paymentMode: data.paymentMode ?? DEFAULT_SETTINGS.paymentMode,
+          moyasarPublishableKey: data.moyasarPublishableKey ?? DEFAULT_SETTINGS.moyasarPublishableKey,
+          moyasarSecretKey: data.moyasarSecretKey ?? '',
+          hasMoyasarSecretKey: Boolean(data.hasMoyasarSecretKey),
+          allowPayLater: data.allowPayLater ?? DEFAULT_SETTINGS.allowPayLater,
         });
       }
     } catch (err: any) {
@@ -78,7 +88,7 @@ export default function SettingsPage() {
     setTimeout(() => setToast(null), 4500);
   }
 
-  function handleChange(field: keyof SiteSettings, value: string) {
+  function handleChange(field: keyof SiteSettings, value: string | boolean) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
@@ -295,6 +305,150 @@ export default function SettingsPage() {
               <p className="mt-3 text-[11px] text-center text-white/60">
                 {form.ownerImage ? '✓ تم ضبط صورة المالك' : 'سيظهر الختم القيادي حتى رفع الصورة'}
               </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section: Payment Gateway (Moyasar) */}
+        <div className="rounded-2xl border-2 border-emerald-500/30 bg-white p-6 shadow-sm">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+                <CreditCard size={22} />
+              </span>
+              <div>
+                <h2 className="font-display text-lg font-bold text-navy-900 flex items-center gap-2">
+                  بوابة الدفع الإلكتروني (Moyasar - ميسر)
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                      form.moyasarPublishableKey && (form.hasMoyasarSecretKey || (form.moyasarSecretKey && !form.moyasarSecretKey.startsWith('••••')))
+                        ? form.paymentMode === 'live'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-sky-100 text-sky-800'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {form.moyasarPublishableKey && (form.hasMoyasarSecretKey || (form.moyasarSecretKey && !form.moyasarSecretKey.startsWith('••••')))
+                      ? form.paymentMode === 'live'
+                        ? 'مفعل (الحساب الحي Live)'
+                        : 'مفعل (البيئة التجريبية Test)'
+                      : 'وضع المحاكاة (بانتظار المفاتيح)'}
+                  </span>
+                </h2>
+                <p className="text-xs text-slate-500">
+                  ربط مدى وApple Pay والبطاقات الائتمانية مع السجل التجاري والآيبان البنكي عبر ميسر
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://dashboard.moyasar.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-navy-900 transition hover:bg-slate-100"
+            >
+              لوحة تحكم Moyasar <ExternalLink size={13} />
+            </a>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {/* Enable Online Payments Toggle */}
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 p-4 hover:bg-slate-50/70">
+              <div>
+                <div className="text-xs font-bold text-navy-900">تفعيل الدفع الإلكتروني في الحجوزات</div>
+                <div className="mt-0.5 text-[11px] text-slate-500">إتاحة الدفع الفوري عبر مدى وApple Pay وفيزا</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={form.paymentEnabled !== false}
+                onChange={(e) => handleChange('paymentEnabled', e.target.checked)}
+                className="h-5 w-5 accent-emerald-600"
+              />
+            </label>
+
+            {/* Allow Pay Later / Concierge Toggle */}
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 p-4 hover:bg-slate-50/70">
+              <div>
+                <div className="text-xs font-bold text-navy-900">إتاحة الحجز المبدئي عبر الكونسيرج</div>
+                <div className="mt-0.5 text-[11px] text-slate-500">السماح للعميل بطلب الحجز والتنسيق الهاتفي بدون دفع فوري</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={form.allowPayLater !== false}
+                onChange={(e) => handleChange('allowPayLater', e.target.checked)}
+                className="h-5 w-5 accent-[#c9a24b]"
+              />
+            </label>
+
+            {/* Mode Selector */}
+            <div className="md:col-span-2">
+              <label className="mb-2 block text-xs font-bold text-navy-900">وضع التشغيل (Environment Mode)</label>
+              <div className="grid grid-cols-2 gap-3 max-w-md">
+                <button
+                  type="button"
+                  onClick={() => handleChange('paymentMode', 'test')}
+                  className={`rounded-xl border px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+                    form.paymentMode !== 'live'
+                      ? 'border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-400/20'
+                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  تجريبي (Test / Sandbox)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleChange('paymentMode', 'live')}
+                  className={`rounded-xl border px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+                    form.paymentMode === 'live'
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  حقيقي مباشر (Live)
+                </button>
+              </div>
+            </div>
+
+            {/* Publishable Key */}
+            <div>
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold text-navy-900">
+                <KeyRound size={14} className="text-gold-600" /> Publishable Key (المفتاح العام)
+              </label>
+              <input
+                type="text"
+                dir="ltr"
+                value={form.moyasarPublishableKey ?? ''}
+                onChange={(e) => handleChange('moyasarPublishableKey', e.target.value)}
+                placeholder="pk_test_... أو pk_live_..."
+                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-800 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20"
+              />
+              <p className="mt-1 text-[11px] text-slate-500">يستخدم لعرض نموذج الدفع الآمن من ميسر.</p>
+            </div>
+
+            {/* Secret Key */}
+            <div>
+              <label className="mb-2 flex items-center gap-1.5 text-xs font-bold text-navy-900">
+                <Lock size={14} className="text-emerald-600" /> Secret Key (المفتاح السري للتحقق)
+              </label>
+              <input
+                type="password"
+                dir="ltr"
+                value={form.moyasarSecretKey ?? ''}
+                onChange={(e) => handleChange('moyasarSecretKey', e.target.value)}
+                placeholder="sk_test_... أو sk_live_..."
+                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-800 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20"
+              />
+              <p className="mt-1 text-[11px] text-slate-500">يُحفظ بأمان على الخادم للتحقق من نجاح المدفوعات (لا يظهر للزوار).</p>
+            </div>
+
+            {/* Webhook Info */}
+            <div className="md:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+              <div className="flex items-center gap-1.5 font-bold text-navy-900">
+                <ShieldCheck size={15} className="text-emerald-600" /> رابط الـ Webhook لإعدادات ميسر:
+              </div>
+              <code className="mt-1.5 block rounded-lg bg-white px-3 py-2 font-mono text-[11px] text-slate-700 border border-slate-200" dir="ltr">
+                https://saudtourism.ksaplatforms.com/api/payments/webhook
+              </code>
             </div>
           </div>
         </div>

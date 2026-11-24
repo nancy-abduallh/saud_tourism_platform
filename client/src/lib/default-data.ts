@@ -713,6 +713,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 والسلام عليكم ورحمة الله وبركاته`,
   ownerImage: '',
+  paymentEnabled: true,
+  paymentMode: 'test',
+  moyasarPublishableKey: '',
+  moyasarSecretKey: '',
+  hasMoyasarSecretKey: false,
+  allowPayLater: true,
 };
 
 export const DEFAULT_BRANCHES: Branch[] = [

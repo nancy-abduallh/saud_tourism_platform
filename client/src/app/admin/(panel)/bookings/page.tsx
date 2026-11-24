@@ -5,6 +5,8 @@ import { formatPrice } from '@/lib/format';
 
 const STATUS_LABEL: Record<string, string> = { PENDING: 'قيد المراجعة', CONFIRMED: 'مؤكد', CANCELLED: 'ملغي', COMPLETED: 'مكتمل' };
 const COLOR: Record<string, string> = { PENDING: 'bg-amber-100 text-amber-800', CONFIRMED: 'bg-green-100 text-green-800', CANCELLED: 'bg-red-100 text-red-800', COMPLETED: 'bg-blue-100 text-blue-800' };
+const PAY_LABEL: Record<string, string> = { PAID: 'مدفوع', PENDING: 'بانتظار الدفع', FAILED: 'فشل الدفع', REFUNDED: 'مسترجع', UNPAID: 'عبر الكونسيرج' };
+const PAY_COLOR: Record<string, string> = { PAID: 'bg-emerald-100 text-emerald-800 border-emerald-200', PENDING: 'bg-amber-50 text-amber-700 border-amber-200', FAILED: 'bg-rose-100 text-rose-700 border-rose-200', REFUNDED: 'bg-purple-100 text-purple-700 border-purple-200', UNPAID: 'bg-slate-100 text-slate-600 border-slate-200' };
 
 export default function AdminBookings() {
   const [rows, setRows] = useState<any[]>([]);
@@ -36,7 +38,7 @@ export default function AdminBookings() {
         <table className="w-full text-sm">
           <thead className="bg-navy-900 text-gold-300">
             <tr>
-              {['المرجع', 'العميل', 'التواصل', 'الباقة / الخدمة', 'التاريخ', 'ضيوف', 'ملاحظات وتفاصيل', 'الإجمالي', 'الحالة'].map((h) => (
+              {['المرجع', 'العميل', 'التواصل', 'الباقة / الخدمة', 'التاريخ', 'ضيوف', 'ملاحظات وتفاصيل', 'الإجمالي', 'الدفع', 'الحالة'].map((h) => (
                 <th key={h} className="px-4 py-3 text-start whitespace-nowrap">{h}</th>
               ))}
             </tr>
@@ -81,6 +83,19 @@ export default function AdminBookings() {
                 <td className="px-4 py-3 font-bold whitespace-nowrap">
                   {b.totalSar ? formatPrice(b.totalSar) : <span className="text-xs text-slate-500 font-normal">استفسار / مخصص</span>}
                 </td>
+                <td className="px-4 py-3 whitespace-nowrap">
+                  <span
+                    className={`inline-block rounded-lg border px-2 py-1 text-[11px] font-bold ${PAY_COLOR[b.paymentStatus || 'UNPAID'] || PAY_COLOR.UNPAID}`}
+                    title={b.paymentId ? `Moyasar ID: ${b.paymentId}` : undefined}
+                  >
+                    {PAY_LABEL[b.paymentStatus || 'UNPAID'] || 'عبر الكونسيرج'}
+                  </span>
+                  {b.paymentMethod && (
+                    <div className="mt-1 text-[10px] font-semibold uppercase text-slate-500" dir="ltr">
+                      {b.paymentMethod} {b.cardLast4 ? `••${b.cardLast4}` : ''}
+                    </div>
+                  )}
+                </td>
                 <td className="px-4 py-3">
                   <select
                     value={b.status}
@@ -96,7 +111,7 @@ export default function AdminBookings() {
             ))}
             {!rows.length && (
               <tr>
-                <td colSpan={9} className="p-8 text-center text-navy-900/50">
+                <td colSpan={10} className="p-8 text-center text-navy-900/50">
                   لا توجد حجوزات مسجلة حالياً
                 </td>
               </tr>

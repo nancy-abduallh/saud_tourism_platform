@@ -40,6 +40,12 @@ CREATE TABLE `bookings` (
   `notes` text DEFAULT NULL,
   `total_sar` int(11) NOT NULL,
   `status` enum('PENDING','CONFIRMED','CANCELLED','COMPLETED') NOT NULL DEFAULT 'PENDING',
+  `payment_status` varchar(30) NOT NULL DEFAULT 'UNPAID',
+  `payment_gateway` varchar(40) DEFAULT NULL,
+  `payment_id` varchar(120) DEFAULT NULL,
+  `payment_method` varchar(60) DEFAULT NULL,
+  `card_last4` varchar(10) DEFAULT NULL,
+  `paid_at` datetime(3) DEFAULT NULL,
   `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

@@ -759,15 +759,262 @@ export async function deletePackageAdmin(id: number) {
   return { ok: true };
 }
 
+// --- Bookings & Payments Helpers ---
+let bookingColumnsChecked = false;
+
+export interface BookingRecord {
+  id: number;
+  reference: string;
+  packageId: number;
+  packageTitle?: string;
+  packageSlug?: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  startDate: string;
+  guests: number;
+  vipAddon: boolean;
+  notes?: string | null;
+  totalSar: number;
+  status: string;
+  paymentStatus: string;
+  paymentGateway?: string | null;
+  paymentId?: string | null;
+  paymentMethod?: string | null;
+  cardLast4?: string | null;
+  paidAt?: string | null;
+  createdAt: string;
+}
+
+const MEMORY_BOOKINGS: BookingRecord[] = [];
+const MEMORY_SECRETS: { moyasarSecretKey?: string } = {};
+
+export async function ensureBookingPaymentColumns(p: mysql.Pool) {
+  if (bookingColumnsChecked) return;
+  const alterStatements = [
+    "ALTER TABLE bookings ADD COLUMN payment_status VARCHAR(30) NOT NULL DEFAULT 'UNPAID'",
+    'ALTER TABLE bookings ADD COLUMN payment_gateway VARCHAR(40) DEFAULT NULL',
+    'ALTER TABLE bookings ADD COLUMN payment_id VARCHAR(120) DEFAULT NULL',
+    'ALTER TABLE bookings ADD COLUMN payment_method VARCHAR(60) DEFAULT NULL',
+    'ALTER TABLE bookings ADD COLUMN card_last4 VARCHAR(10) DEFAULT NULL',
+    'ALTER TABLE bookings ADD COLUMN paid_at DATETIME(3) DEFAULT NULL',
+  ];
+  for (const sql of alterStatements) {
+    try {
+      await p.query(sql);
+    } catch {
+      // Column already exists
+    }
+  }
+  bookingColumnsChecked = true;
+}
+
+export async function createBookingRecord(input: {
+  reference: string;
+  packageId: number;
+  packageTitle?: string;
+  packageSlug?: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  startDate: string;
+  guests: number;
+  vipAddon: boolean;
+  notes?: string | null;
+  totalSar: number;
+  paymentGateway?: string | null;
+  paymentStatus?: string;
+}): Promise<BookingRecord> {
+  const p = getPool();
+  const nowIso = new Date().toISOString();
+  const paymentStatus = input.paymentStatus || 'UNPAID';
+
+  if (p) {
+    try {
+      await ensureBookingPaymentColumns(p);
+      const [res]: any = await p.query(
+        `INSERT INTO bookings (reference, package_id, full_name, email, phone, start_date, guests, vip_addon, notes, total_sar, status, payment_status, payment_gateway)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)`,
+        [
+          input.reference,
+          input.packageId || 1,
+          input.fullName,
+          input.email,
+          input.phone,
+          input.startDate ? new Date(input.startDate) : new Date(),
+          input.guests || 1,
+          input.vipAddon ? 1 : 0,
+          input.notes || null,
+          input.totalSar || 0,
+          paymentStatus,
+          input.paymentGateway || null,
+        ],
+      );
+      return {
+        id: Number(res?.insertId) || Date.now(),
+        reference: input.reference,
+        packageId: input.packageId,
+        packageTitle: input.packageTitle,
+        packageSlug: input.packageSlug,
+        fullName: input.fullName,
+        email: input.email,
+        phone: input.phone,
+        startDate: input.startDate || nowIso.split('T')[0],
+        guests: input.guests,
+        vipAddon: input.vipAddon,
+        notes: input.notes || null,
+        totalSar: input.totalSar,
+        status: 'PENDING',
+        paymentStatus,
+        paymentGateway: input.paymentGateway || null,
+        createdAt: nowIso,
+      };
+    } catch (e) {
+      console.warn('Could not insert booking to MySQL, saving in memory:', e);
+    }
+  }
+
+  const record: BookingRecord = {
+    id: Date.now(),
+    reference: input.reference,
+    packageId: input.packageId,
+    packageTitle: input.packageTitle,
+    packageSlug: input.packageSlug,
+    fullName: input.fullName,
+    email: input.email,
+    phone: input.phone,
+    startDate: input.startDate || nowIso.split('T')[0],
+    guests: input.guests,
+    vipAddon: input.vipAddon,
+    notes: input.notes || null,
+    totalSar: input.totalSar,
+    status: 'PENDING',
+    paymentStatus,
+    paymentGateway: input.paymentGateway || null,
+    createdAt: nowIso,
+  };
+  MEMORY_BOOKINGS.unshift(record);
+  return record;
+}
+
+export async function getBookingByReference(reference: string): Promise<BookingRecord | null> {
+  const p = getPool();
+  if (p) {
+    try {
+      await ensureBookingPaymentColumns(p);
+      const [rows] = await p.query<any[]>(
+        `SELECT b.id, b.reference, b.package_id as packageId, b.full_name as fullName, b.email, b.phone,
+                b.start_date as startDate, b.guests, b.vip_addon as vipAddon, b.notes, b.total_sar as totalSar,
+                b.status, b.payment_status as paymentStatus, b.payment_gateway as paymentGateway,
+                b.payment_id as paymentId, b.payment_method as paymentMethod, b.card_last4 as cardLast4,
+                b.paid_at as paidAt, b.created_at as createdAt,
+                p.title as packageTitle, p.slug as packageSlug
+         FROM bookings b
+         LEFT JOIN packages p ON b.package_id = p.id
+         WHERE b.reference = ?
+         LIMIT 1`,
+        [reference],
+      );
+      if (rows && rows.length > 0) {
+        const b = rows[0];
+        const fallbackPkg = DEFAULT_PACKAGES.find((pk) => pk.id === Number(b.packageId));
+        return {
+          ...b,
+          vipAddon: Boolean(b.vipAddon),
+          paymentStatus: b.paymentStatus || 'UNPAID',
+          packageTitle: b.packageTitle || fallbackPkg?.title || 'باقة سياحية فاخرة',
+          packageSlug: b.packageSlug || fallbackPkg?.slug,
+        };
+      }
+    } catch (e) {
+      console.warn('getBookingByReference error:', e);
+    }
+  }
+  return MEMORY_BOOKINGS.find((b) => b.reference === reference) || null;
+}
+
+export async function markBookingPaid(
+  reference: string,
+  payment: {
+    paymentId: string;
+    paymentGateway: string;
+    paymentMethod?: string | null;
+    cardLast4?: string | null;
+  },
+): Promise<BookingRecord | null> {
+  const nowIso = new Date().toISOString();
+  const mem = MEMORY_BOOKINGS.find((b) => b.reference === reference);
+  if (mem) {
+    mem.status = 'CONFIRMED';
+    mem.paymentStatus = 'PAID';
+    mem.paymentId = payment.paymentId;
+    mem.paymentGateway = payment.paymentGateway;
+    mem.paymentMethod = payment.paymentMethod || null;
+    mem.cardLast4 = payment.cardLast4 || null;
+    mem.paidAt = nowIso;
+  }
+
+  const p = getPool();
+  if (p) {
+    try {
+      await ensureBookingPaymentColumns(p);
+      await p.query(
+        `UPDATE bookings
+         SET status = 'CONFIRMED',
+             payment_status = 'PAID',
+             payment_gateway = ?,
+             payment_id = ?,
+             payment_method = ?,
+             card_last4 = ?,
+             paid_at = NOW(3)
+         WHERE reference = ?`,
+        [
+          payment.paymentGateway,
+          payment.paymentId,
+          payment.paymentMethod || null,
+          payment.cardLast4 || null,
+          reference,
+        ],
+      );
+    } catch (e) {
+      console.error('markBookingPaid error:', e);
+    }
+  }
+  return getBookingByReference(reference);
+}
+
+export async function markBookingPaymentFailed(reference: string, paymentId?: string | null) {
+  const mem = MEMORY_BOOKINGS.find((b) => b.reference === reference);
+  if (mem) {
+    mem.paymentStatus = 'FAILED';
+    if (paymentId) mem.paymentId = paymentId;
+  }
+  const p = getPool();
+  if (p) {
+    try {
+      await ensureBookingPaymentColumns(p);
+      await p.query(
+        `UPDATE bookings SET payment_status = 'FAILED', payment_id = COALESCE(?, payment_id) WHERE reference = ?`,
+        [paymentId || null, reference],
+      );
+    } catch (e) {
+      console.warn('markBookingPaymentFailed error:', e);
+    }
+  }
+}
+
 // --- Bookings Admin ---
 export async function getAllBookingsAdmin() {
   const p = getPool();
   if (p) {
     try {
+      await ensureBookingPaymentColumns(p);
       const [rows] = await p.query<any[]>(`
         SELECT b.id, b.reference, b.package_id as packageId, b.full_name as fullName, b.email, b.phone,
                b.start_date as startDate, b.guests, b.vip_addon as vipAddon, b.notes, b.total_sar as totalSar,
-               b.status, b.created_at as createdAt,
+               b.status, b.payment_status as paymentStatus, b.payment_gateway as paymentGateway,
+               b.payment_id as paymentId, b.payment_method as paymentMethod, b.card_last4 as cardLast4,
+               b.paid_at as paidAt, b.created_at as createdAt,
                COALESCE(p.title, 'باقة خاصة') as packageTitle
         FROM bookings b
         LEFT JOIN packages p ON b.package_id = p.id
@@ -777,6 +1024,7 @@ export async function getAllBookingsAdmin() {
         return rows.map((b) => ({
           ...b,
           vipAddon: Boolean(b.vipAddon),
+          paymentStatus: b.paymentStatus || 'UNPAID',
           package: { title: b.packageTitle },
         }));
       }
@@ -784,7 +1032,10 @@ export async function getAllBookingsAdmin() {
       console.error('getAllBookingsAdmin error:', e);
     }
   }
-  return [];
+  return MEMORY_BOOKINGS.map((b) => ({
+    ...b,
+    package: { title: b.packageTitle || 'باقة سياحية فاخرة' },
+  }));
 }
 
 export async function updateBookingStatus(id: number, status: string) {
@@ -1037,6 +1288,21 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           ).catch(() => {});
         }
 
+        const rawSecret =
+          map.moyasar_secret_key ||
+          MEMORY_SECRETS.moyasarSecretKey ||
+          process.env.MOYASAR_SECRET_KEY ||
+          '';
+        const publishableKey =
+          map.moyasar_publishable_key ||
+          DEFAULT_SETTINGS.moyasarPublishableKey ||
+          process.env.NEXT_PUBLIC_MOYASAR_PUBLISHABLE_KEY ||
+          '';
+        const paymentMode =
+          map.payment_mode === 'live' || publishableKey.startsWith('pk_live_')
+            ? 'live'
+            : (map.payment_mode === 'test' ? 'test' : DEFAULT_SETTINGS.paymentMode || 'test');
+
         return {
           instagramUrl: map.instagram_url ?? DEFAULT_SETTINGS.instagramUrl,
           twitterUrl: map.twitter_url ?? DEFAULT_SETTINGS.twitterUrl,
@@ -1056,16 +1322,70 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           ownerTitle: map.owner_title ?? DEFAULT_SETTINGS.ownerTitle,
           ownerMessage,
           ownerImage: map.owner_image ?? DEFAULT_SETTINGS.ownerImage,
+          paymentEnabled: map.payment_enabled !== undefined ? map.payment_enabled === '1' || map.payment_enabled === 'true' : true,
+          paymentMode,
+          moyasarPublishableKey: publishableKey,
+          moyasarSecretKey: rawSecret ? `••••••••${rawSecret.slice(-4)}` : '',
+          hasMoyasarSecretKey: Boolean(rawSecret),
+          allowPayLater: map.allow_pay_later !== undefined ? map.allow_pay_later === '1' || map.allow_pay_later === 'true' : true,
         };
       }
     } catch (e) {
       console.warn('MySQL getSiteSettings error, using fallback:', e);
     }
   }
-  return DEFAULT_SETTINGS;
+
+  const envPublishable = DEFAULT_SETTINGS.moyasarPublishableKey || process.env.NEXT_PUBLIC_MOYASAR_PUBLISHABLE_KEY || '';
+  const envSecret = MEMORY_SECRETS.moyasarSecretKey || process.env.MOYASAR_SECRET_KEY || '';
+  return {
+    ...DEFAULT_SETTINGS,
+    moyasarPublishableKey: envPublishable,
+    moyasarSecretKey: envSecret ? `••••••••${envSecret.slice(-4)}` : '',
+    hasMoyasarSecretKey: Boolean(envSecret),
+  };
+}
+
+export async function getMoyasarServerConfig(): Promise<{
+  paymentEnabled: boolean;
+  paymentMode: 'test' | 'live';
+  publishableKey: string;
+  secretKey: string;
+  allowPayLater: boolean;
+}> {
+  const settings = await getSiteSettings();
+  let dbSecret = '';
+  const p = getPool();
+  if (p) {
+    try {
+      const [[row]]: any = await p.query(
+        "SELECT setting_value FROM site_settings WHERE setting_key = 'moyasar_secret_key' LIMIT 1"
+      );
+      if (row?.setting_value) dbSecret = String(row.setting_value).trim();
+    } catch {
+      // Ignore if table not ready
+    }
+  }
+  const secretKey = dbSecret || MEMORY_SECRETS.moyasarSecretKey || process.env.MOYASAR_SECRET_KEY || '';
+  const publishableKey = settings.moyasarPublishableKey || process.env.NEXT_PUBLIC_MOYASAR_PUBLISHABLE_KEY || '';
+  const paymentMode: 'test' | 'live' =
+    publishableKey.startsWith('pk_live_') || settings.paymentMode === 'live' ? 'live' : 'test';
+  return {
+    paymentEnabled: settings.paymentEnabled !== false,
+    paymentMode,
+    publishableKey,
+    secretKey,
+    allowPayLater: settings.allowPayLater !== false,
+  };
 }
 
 export async function updateSiteSettings(settings: Partial<SiteSettings>): Promise<SiteSettings> {
+  // Always sync non-secret fields to in-memory fallback
+  const { moyasarSecretKey, hasMoyasarSecretKey: _ignored, ...rest } = settings;
+  Object.assign(DEFAULT_SETTINGS, rest);
+  if (moyasarSecretKey && !moyasarSecretKey.startsWith('••••') && !moyasarSecretKey.startsWith('****')) {
+    MEMORY_SECRETS.moyasarSecretKey = moyasarSecretKey.trim();
+  }
+
   const p = getPool();
   if (p) {
     try {
@@ -1077,7 +1397,7 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
       `);
 
-      const keyMap: Record<keyof SiteSettings, string> = {
+      const keyMap: Partial<Record<keyof SiteSettings, string>> = {
         instagramUrl: 'instagram_url',
         twitterUrl: 'twitter_url',
         youtubeUrl: 'youtube_url',
@@ -1096,16 +1416,28 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
         ownerTitle: 'owner_title',
         ownerMessage: 'owner_message',
         ownerImage: 'owner_image',
+        paymentEnabled: 'payment_enabled',
+        paymentMode: 'payment_mode',
+        moyasarPublishableKey: 'moyasar_publishable_key',
+        moyasarSecretKey: 'moyasar_secret_key',
+        allowPayLater: 'allow_pay_later',
       };
 
       for (const [prop, val] of Object.entries(settings)) {
+        if (prop === 'hasMoyasarSecretKey') continue;
+        if (prop === 'moyasarSecretKey') {
+          const sVal = String(val ?? '').trim();
+          // Skip overwriting if empty/masked so existing secret stays intact
+          if (!sVal || sVal.startsWith('••••') || sVal.startsWith('****')) continue;
+        }
         const dbKey = keyMap[prop as keyof SiteSettings];
         if (dbKey) {
+          const serialized = typeof val === 'boolean' ? (val ? '1' : '0') : String(val ?? '');
           await p.query(
             `INSERT INTO site_settings (setting_key, setting_value)
              VALUES (?, ?)
              ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
-            [dbKey, val ?? '']
+            [dbKey, serialized]
           );
         }
       }

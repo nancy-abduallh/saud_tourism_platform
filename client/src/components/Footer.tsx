@@ -277,11 +277,15 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-white/50">
-            <Link href="/packages" className="hover:text-gold-300 transition-colors">
+            <Link href="/policies#terms" className="hover:text-gold-300 transition-colors">
               شروط الحجز
             </Link>
             <span>•</span>
-            <Link href="/contact" className="hover:text-gold-300 transition-colors">
+            <Link href="/policies#refund" className="hover:text-gold-300 transition-colors">
+              سياسة الاسترجاع
+            </Link>
+            <span>•</span>
+            <Link href="/policies#privacy" className="hover:text-gold-300 transition-colors">
               سياسة الخصوصية
             </Link>
             <span>•</span>

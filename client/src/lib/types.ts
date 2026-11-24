@@ -29,6 +29,8 @@ export interface PublicStats {
   vipConcierge: string;
 }
 
+export type PaymentStatus = 'UNPAID' | 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+
 export interface SiteSettings {
   instagramUrl: string;
   twitterUrl: string;
@@ -48,6 +50,13 @@ export interface SiteSettings {
   ownerTitle?: string;
   ownerMessage?: string;
   ownerImage?: string;
+  // Payment Gateway Settings (Moyasar)
+  paymentEnabled?: boolean;
+  paymentMode?: 'test' | 'live';
+  moyasarPublishableKey?: string;
+  moyasarSecretKey?: string;
+  hasMoyasarSecretKey?: boolean;
+  allowPayLater?: boolean;
 }
 
 export interface Branch {
