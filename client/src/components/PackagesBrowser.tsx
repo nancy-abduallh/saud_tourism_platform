@@ -41,7 +41,7 @@ export default function PackagesBrowser({ packages, destinations, initial }: Pro
   const chips = [
     { key: 'all', label: 'الكل' },
     ...destinations.map((d) => ({ key: `d:${d.slug}`, label: d.name })),
-    ...(['VIP', 'LUXURY', 'UMRAH', 'DESERT'] as const).map((c) => ({
+    ...(['VIP', 'LUXURY', 'UMRAH', 'DESERT', 'WELLNESS'] as const).map((c) => ({
       key: `c:${c}`,
       label: CATEGORY_LABEL[c] || c,
     })),

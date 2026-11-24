@@ -157,10 +157,140 @@ export async function getReviews(): Promise<Review[]> {
   return DEFAULT_REVIEWS;
 }
 
+let wellnessPackagesSynced = false;
+
+const WELLNESS_DESTINATION_FALLBACKS: Record<
+  string,
+  { name: string; nameEn: string; tagline: string; description: string; image: string }
+> = {
+  ahsa: {
+    name: 'الأحساء',
+    nameEn: 'Al-Ahsa',
+    tagline: 'ينابيع الهفوف الساخنة وواحة النخيل العالمية',
+    description: 'أكبر واحة نخيل في العالم ومدرجة باليونسكو، تشتهر بالينابيع الكبريتية العلاجية وجبل القارة.',
+    image: '/images/medical-ahsa.jpg',
+  },
+  'rub-al-khali': {
+    name: 'الربع الخالي',
+    nameEn: 'Rub al-Khali',
+    tagline: 'سكينة الصحراء العربية وتأمل النجوم',
+    description: 'أكبر صحراء رملية متصلة في العالم لتجارب الديتوكس الرقمي واليوغا الصحراوية.',
+    image: '/images/medical-rub-al-khali.jpg',
+  },
+  riyadh: {
+    name: 'الرياض',
+    nameEn: 'Riyadh',
+    tagline: 'منتجعات العافية بالحي الدبلوماسي وحديقة السلام',
+    description: 'العاصمة السعودية وما تحتضنه من منتجعات صحية تنفيذية وواحات خضراء.',
+    image: '/images/medical-salam-park.jpg',
+  },
+};
+
+export async function ensureWellnessPackagesSynced(p: mysql.Pool) {
+  if (wellnessPackagesSynced) return;
+  try {
+    // Allow WELLNESS category cleanly in existing MySQL enums
+    try {
+      await p.query("ALTER TABLE packages MODIFY COLUMN category VARCHAR(32) NOT NULL DEFAULT 'LUXURY'");
+    } catch {
+      // Ignore if already altered or lacking permission
+    }
+
+    const wellnessPackages = DEFAULT_PACKAGES.filter((pkg) => pkg.category === 'WELLNESS');
+    for (const pkg of wellnessPackages) {
+      const [[existing]]: any = await p.query('SELECT id FROM packages WHERE slug = ? LIMIT 1', [pkg.slug]);
+      if (existing) continue;
+
+      // Resolve destination_id by slug (create destination row if missing)
+      let [[destRow]]: any = await p.query('SELECT id FROM destinations WHERE slug = ? LIMIT 1', [
+        pkg.destination.slug,
+      ]);
+      if (!destRow) {
+        const defaultDest = DEFAULT_DESTINATIONS.find((d) => d.slug === pkg.destination.slug);
+        const extraDest = WELLNESS_DESTINATION_FALLBACKS[pkg.destination.slug];
+        const destData = defaultDest
+          ? { ...defaultDest, isActive: 1 }
+          : extraDest
+            ? { ...extraDest, isActive: 0 }
+            : {
+                name: pkg.destination.name,
+                nameEn: pkg.destination.name,
+                tagline: pkg.destination.name,
+                description: pkg.summary,
+                image: pkg.coverImage,
+                isActive: 0,
+              };
+        const [insDest]: any = await p.query(
+          `INSERT INTO destinations (slug, name, name_en, tagline, description, image, sort_order, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, 99, ?)`,
+          [
+            pkg.destination.slug,
+            destData.name,
+            destData.nameEn || destData.name,
+            destData.tagline,
+            destData.description,
+            destData.image,
+            destData.isActive,
+          ],
+        );
+        destRow = { id: insDest.insertId };
+      }
+
+      const [insPkg]: any = await p.query(
+        `INSERT INTO packages (slug, title, title_en, summary, description, destination_id, category, price_sar, days, nights, rating, max_guests, cover_image, badges, is_featured, is_active, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, NOW(3), NOW(3))`,
+        [
+          pkg.slug,
+          pkg.title,
+          pkg.titleEn || null,
+          pkg.summary,
+          pkg.description,
+          destRow.id,
+          pkg.category,
+          pkg.priceSar,
+          pkg.days,
+          pkg.nights,
+          pkg.rating,
+          pkg.maxGuests,
+          pkg.coverImage,
+          pkg.badges || null,
+          pkg.isFeatured ? 1 : 0,
+        ],
+      );
+      const newPkgId = insPkg.insertId;
+
+      for (let i = 0; i < pkg.images.length; i++) {
+        await p.query('INSERT INTO package_images (package_id, url, sort_order) VALUES (?, ?, ?)', [
+          newPkgId,
+          pkg.images[i].url,
+          i,
+        ]);
+      }
+      for (let i = 0; i < pkg.inclusions.length; i++) {
+        await p.query('INSERT INTO package_inclusions (package_id, text, sort_order) VALUES (?, ?, ?)', [
+          newPkgId,
+          pkg.inclusions[i].text,
+          i,
+        ]);
+      }
+      for (const day of pkg.itinerary) {
+        await p.query(
+          'INSERT INTO itinerary_days (package_id, day_number, title, description) VALUES (?, ?, ?, ?)',
+          [newPkgId, day.dayNumber, day.title, day.description],
+        );
+      }
+    }
+    wellnessPackagesSynced = true;
+  } catch (err) {
+    console.warn('ensureWellnessPackagesSynced warning:', err);
+  }
+}
+
 export async function getPackages(filter?: { destination?: string; featuredOnly?: boolean; limit?: number }): Promise<PackageSummary[]> {
   const p = getPool();
   if (p) {
     try {
+      await ensureWellnessPackagesSynced(p);
       let query = `
         SELECT p.id, p.slug, p.title, p.title_en, p.summary, p.price_sar, p.days, p.nights, p.rating, p.cover_image, p.badges, p.category, p.is_featured,
                d.name as dest_name, d.slug as dest_slug
@@ -170,8 +300,12 @@ export async function getPackages(filter?: { destination?: string; featuredOnly?
       `;
       const params: any[] = [];
       if (filter?.destination) {
-        query += ' AND d.slug = ?';
-        params.push(filter.destination);
+        if (filter.destination === 'riyadh') {
+          query += " AND d.slug IN ('riyadh', 'tuwaiq', 'diriyah')";
+        } else {
+          query += ' AND d.slug = ?';
+          params.push(filter.destination);
+        }
       }
       if (filter?.featuredOnly) {
         query += ' AND p.is_featured = 1';
@@ -239,6 +373,7 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
   const p = getPool();
   if (p) {
     try {
+      await ensureWellnessPackagesSynced(p);
       const [rows] = await p.query<any[]>(
         `SELECT p.*, d.name as dest_name, d.slug as dest_slug
          FROM packages p

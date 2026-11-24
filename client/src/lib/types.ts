@@ -1,10 +1,11 @@
-export type Category = 'LUXURY' | 'VIP' | 'UMRAH' | 'DESERT';
+export type Category = 'LUXURY' | 'VIP' | 'UMRAH' | 'DESERT' | 'WELLNESS';
 
 export const CATEGORY_LABEL: Record<Category, string> = {
   LUXURY: 'فاخر',
   VIP: 'كبار الشخصيات',
   UMRAH: 'عمرة ملكية',
   DESERT: 'تخييم فاخر',
+  WELLNESS: 'سياحة علاجية واستشفاء',
 };
 
 export interface Destination { id: number; slug: string; name: string; nameEn?: string | null; tagline: string; description: string; image: string }

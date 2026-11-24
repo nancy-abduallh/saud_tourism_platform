@@ -195,13 +195,20 @@ export default function MedicalTourismSection({
         </div>
 
         {/* View All Destinations Button */}
-        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
           <Link
-            href="/medical-tourism"
+            href="/packages?category=WELLNESS"
             className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold-gradient px-8 py-3.5 text-xs font-black text-navy-950 shadow-gold transition-all hover:scale-105 active:scale-95 group text-center"
           >
-            <span>استعراض كافة وجهات الاستشفاء الـ {totalCount} بالتفصيل</span>
+            <span>استعراض باقات السياحة العلاجية والحجز الفوري</span>
             <span className="transition-transform group-hover:-translate-x-1">←</span>
+          </Link>
+
+          <Link
+            href="/medical-tourism"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-navy-900/20 bg-navy-900 hover:bg-navy-800 px-6 py-3.5 text-xs font-bold text-gold-300 transition-all hover:scale-105 active:scale-95 shadow-sm text-center"
+          >
+            <span>تفاصيل وجهات الاستشفاء الـ {totalCount}</span>
           </Link>
 
           <Link
