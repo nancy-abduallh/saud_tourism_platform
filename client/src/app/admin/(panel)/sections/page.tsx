@@ -168,6 +168,7 @@ export default function AdminSectionsPage() {
     { key: 'travelRoutes', title: 'مسارات رائجة للمسافرين داخل المملكة', desc: 'أشهر خطوط التنقل من الرياض وجدة والدمام', icon: Navigation },
     { key: 'whyUs', title: 'لماذا تختار منصة SA للسياحة؟', desc: 'نقاط القوة الأربعة والتميز المؤسسي', icon: CheckCircle2 },
     { key: 'howItWorks', title: 'كيف تحجز رحلتك (3 خطوات)', desc: 'خطوات استكشاف وحجز وتجربة الرحلات', icon: Clock },
+    { key: 'paymentPartners', title: 'شركاء الدفع والتقسيط (تمارا / تابي / MISpay)', desc: 'شركاء التقسيط وحاسبة الـ 4 دفعات وبوابة ميسر', icon: Award },
     { key: 'testimonials', title: 'آراء وشهادات الضيوف', desc: 'تقييمات وتعليقات العملاء لكبار الشخصيات', icon: Star },
     { key: 'ctaBanner', title: 'بانر الحجز والدعوة للتواصل', desc: 'البانر الختامي للاتصال المباشر والواتساب', icon: CalendarCheck },
   ];
@@ -226,7 +227,7 @@ export default function AdminSectionsPage() {
       {/* Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
         {[
-          { id: 'visibility', label: 'إظهار / إخفاء الأقسام (21 قسماً)', icon: Eye },
+          { id: 'visibility', label: 'إظهار / إخفاء الأقسام (22 قسماً)', icon: Eye },
           { id: 'medicalTourism', label: 'السياحة العلاجية والاستشفاء (7 وجهات) 🌿', icon: HeartPulse },
           { id: 'valueProps', label: 'شريط المزايا (4)', icon: ShieldCheck },
           { id: 'stayTypes', label: 'أنواع الإقامة (4)', icon: Castle },

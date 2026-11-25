@@ -74,6 +74,18 @@ export default function SettingsPage() {
           moyasarSecretKey: data.moyasarSecretKey ?? '',
           hasMoyasarSecretKey: Boolean(data.hasMoyasarSecretKey),
           allowPayLater: data.allowPayLater ?? DEFAULT_SETTINGS.allowPayLater,
+          tamaraEnabled: data.tamaraEnabled ?? DEFAULT_SETTINGS.tamaraEnabled,
+          tamaraApiToken: data.tamaraApiToken ?? '',
+          hasTamaraApiToken: Boolean(data.hasTamaraApiToken),
+          tabbyEnabled: data.tabbyEnabled ?? DEFAULT_SETTINGS.tabbyEnabled,
+          tabbyPublicKey: data.tabbyPublicKey ?? DEFAULT_SETTINGS.tabbyPublicKey,
+          tabbySecretKey: data.tabbySecretKey ?? '',
+          hasTabbySecretKey: Boolean(data.hasTabbySecretKey),
+          tabbyMerchantCode: data.tabbyMerchantCode ?? DEFAULT_SETTINGS.tabbyMerchantCode,
+          mispayEnabled: data.mispayEnabled ?? DEFAULT_SETTINGS.mispayEnabled,
+          mispayAppId: data.mispayAppId ?? DEFAULT_SETTINGS.mispayAppId,
+          mispayAppSecret: data.mispayAppSecret ?? '',
+          hasMispayAppSecret: Boolean(data.hasMispayAppSecret),
         });
       }
     } catch (err: any) {
@@ -449,6 +461,139 @@ export default function SettingsPage() {
               <code className="mt-1.5 block rounded-lg bg-white px-3 py-2 font-mono text-[11px] text-slate-700 border border-slate-200" dir="ltr">
                 https://saudtourism.ksaplatforms.com/api/payments/webhook
               </code>
+            </div>
+          </div>
+
+          {/* Installment Partners (Tamara, Tabby, MISpay) */}
+          <div className="mt-8 border-t border-slate-100 pt-6 space-y-5">
+            <div>
+              <h3 className="font-display text-base font-extrabold text-navy-900 flex items-center gap-2">
+                <span>بوابات التقسيط والشراء الآن والدفع لاحقاً (تمارا • تابي • MISpay)</span>
+                <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-[10px] font-bold text-gold-800">
+                  4 دفعات بدون فوائد
+                </span>
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500">
+                تظهر الشركاء بالصفحة الرئيسية وخيارات الحجز؛ وعند إضافة مفاتيح التاجر المباشرة يتم التحويل تلقائياً لبوابة كل شريك.
+              </p>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              {/* Tamara */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img src="/images/partners/tamara.jpg" alt="تمارا" className="h-7 w-auto rounded bg-white px-1.5 py-0.5 object-contain border border-slate-200" />
+                    <span className="text-xs font-black text-navy-900">تمارا (Tamara)</span>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={form.tamaraEnabled !== false}
+                    onChange={(e) => handleChange('tamaraEnabled', e.target.checked)}
+                    className="h-4 w-4 accent-emerald-600"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-700">Tamara API Token</label>
+                  <input
+                    type="password"
+                    dir="ltr"
+                    value={form.tamaraApiToken ?? ''}
+                    onChange={(e) => handleChange('tamaraApiToken', e.target.value)}
+                    placeholder="Bearer API Token من لوحة تمارا"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-[11px]"
+                  />
+                </div>
+              </div>
+
+              {/* Tabby */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img src="/images/partners/tabby.jpg" alt="تابي" className="h-7 w-auto rounded bg-white px-1.5 py-0.5 object-contain border border-slate-200" />
+                    <span className="text-xs font-black text-navy-900">تابي (Tabby)</span>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={form.tabbyEnabled !== false}
+                    onChange={(e) => handleChange('tabbyEnabled', e.target.checked)}
+                    className="h-4 w-4 accent-emerald-600"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold text-slate-700">Public Key</label>
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={form.tabbyPublicKey ?? ''}
+                      onChange={(e) => handleChange('tabbyPublicKey', e.target.value)}
+                      placeholder="pk_..."
+                      className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold text-slate-700">Merchant Code</label>
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={form.tabbyMerchantCode ?? ''}
+                      onChange={(e) => handleChange('tabbyMerchantCode', e.target.value)}
+                      placeholder="SA_TOURISM"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-700">Secret Key</label>
+                  <input
+                    type="password"
+                    dir="ltr"
+                    value={form.tabbySecretKey ?? ''}
+                    onChange={(e) => handleChange('tabbySecretKey', e.target.value)}
+                    placeholder="sk_..."
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-[11px]"
+                  />
+                </div>
+              </div>
+
+              {/* MISpay */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img src="/images/partners/mispay.png" alt="MISpay" className="h-7 w-7 rounded bg-[#6328EE] p-0.5 object-contain" />
+                    <span className="text-xs font-black text-navy-900">MISpay</span>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={form.mispayEnabled !== false}
+                    onChange={(e) => handleChange('mispayEnabled', e.target.checked)}
+                    className="h-4 w-4 accent-emerald-600"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-700">App ID</label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={form.mispayAppId ?? ''}
+                    onChange={(e) => handleChange('mispayAppId', e.target.value)}
+                    placeholder="MISpay App ID"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold text-slate-700">App Secret</label>
+                  <input
+                    type="password"
+                    dir="ltr"
+                    value={form.mispayAppSecret ?? ''}
+                    onChange={(e) => handleChange('mispayAppSecret', e.target.value)}
+                    placeholder="MISpay App Secret"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px]"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

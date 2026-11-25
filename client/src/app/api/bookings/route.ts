@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createBookingRecord, getMoyasarServerConfig, getPackages } from '@/lib/db';
+import {
+  createBookingRecord,
+  getBnplServerConfig,
+  getMoyasarServerConfig,
+  getPackages,
+} from '@/lib/db';
 import { DEFAULT_PACKAGES } from '@/lib/default-data';
 import { VIP_ADDON_PRICE } from '@/lib/format';
+import { BNPL_PARTNERS, type BnplProviderId } from '@/lib/payment-partners';
 
 const CLUB_MEMBERSHIP_PRICE_SAR = 100;
 
@@ -67,9 +73,51 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const paymentConfig = await getMoyasarServerConfig();
+    const [paymentConfig, bnplConfig] = await Promise.all([
+      getMoyasarServerConfig(),
+      getBnplServerConfig(),
+    ]);
+
+    const isBnplOption =
+      !isMedicalInquiry &&
+      computedTotal > 0 &&
+      (paymentOption === 'tamara' || paymentOption === 'tabby' || paymentOption === 'mispay');
+
+    const bnplProvider = isBnplOption ? (paymentOption as BnplProviderId) : null;
+    const isBnplEnabled =
+      bnplProvider === 'tamara'
+        ? bnplConfig.tamaraEnabled
+        : bnplProvider === 'tabby'
+          ? bnplConfig.tabbyEnabled
+          : bnplProvider === 'mispay'
+            ? bnplConfig.mispayEnabled
+            : false;
+
     const isOnlinePayment =
-      !isMedicalInquiry && paymentOption === 'online' && paymentConfig.paymentEnabled && computedTotal > 0;
+      !isMedicalInquiry &&
+      paymentOption === 'online' &&
+      paymentConfig.paymentEnabled &&
+      computedTotal > 0;
+
+    const effectiveGateway =
+      bnplProvider && isBnplEnabled
+        ? bnplProvider
+        : isOnlinePayment
+          ? 'moyasar'
+          : 'concierge';
+
+    const effectivePaymentStatus =
+      effectiveGateway === 'concierge' ? 'UNPAID' : 'PENDING';
+
+    const effectiveMethod =
+      bnplProvider && isBnplEnabled
+        ? `${BNPL_PARTNERS[bnplProvider].nameAr} (4 دفعات)`
+        : null;
+
+    if (bnplProvider && isBnplEnabled) {
+      const bnplTag = `[خيار التقسيط: ${BNPL_PARTNERS[bnplProvider].nameAr} (${BNPL_PARTNERS[bnplProvider].nameEn}) - 4 دفعات]`;
+      finalNotes = finalNotes ? `${bnplTag} | ${finalNotes}` : bnplTag;
+    }
 
     const record = await createBookingRecord({
       reference,
@@ -84,8 +132,9 @@ export async function POST(req: NextRequest) {
       vipAddon: Boolean(vipAddon),
       notes: finalNotes,
       totalSar: computedTotal,
-      paymentGateway: isOnlinePayment ? 'moyasar' : 'concierge',
-      paymentStatus: isOnlinePayment ? 'PENDING' : 'UNPAID',
+      paymentGateway: effectiveGateway,
+      paymentMethod: effectiveMethod,
+      paymentStatus: effectivePaymentStatus,
     });
 
     return NextResponse.json({
@@ -94,16 +143,25 @@ export async function POST(req: NextRequest) {
       total: record.totalSar,
       amountHalalas: record.totalSar * 100,
       packageTitle,
+      paymentGateway: effectiveGateway,
       paymentConfig: {
         enabled: paymentConfig.paymentEnabled,
         mode: paymentConfig.paymentMode,
         publishableKey: paymentConfig.publishableKey,
         configured: Boolean(paymentConfig.publishableKey && paymentConfig.secretKey),
         allowPayLater: paymentConfig.allowPayLater,
+        bnpl: {
+          tamara: { enabled: bnplConfig.tamaraEnabled, configured: Boolean(bnplConfig.tamaraApiToken) },
+          tabby: { enabled: bnplConfig.tabbyEnabled, configured: Boolean(bnplConfig.tabbyPublicKey && bnplConfig.tabbySecretKey) },
+          mispay: { enabled: bnplConfig.mispayEnabled, configured: Boolean(bnplConfig.mispayAppId && bnplConfig.mispayAppSecret) },
+        },
       },
-      message: isOnlinePayment
-        ? 'تم تسجيل الحجز المبدئي، يرجى إتمام عملية الدفع لتأكيد الحجز فورياً.'
-        : 'تم استلام طلب الحجز بنجاح، سيتواصل معك فريق الكونسيرج قريباً.',
+      message:
+        bnplProvider && isBnplEnabled
+          ? `تم تسجيل الطلب المبدئي، يرجى استكمال تأكيد التقسيط عبر ${BNPL_PARTNERS[bnplProvider].nameAr}.`
+          : isOnlinePayment
+            ? 'تم تسجيل الحجز المبدئي، يرجى إتمام عملية الدفع لتأكيد الحجز فورياً.'
+            : 'تم استلام طلب الحجز بنجاح، سيتواصل معك فريق الكونسيرج قريباً.',
     });
   } catch (err: any) {
     return NextResponse.json(

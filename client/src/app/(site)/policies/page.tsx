@@ -67,7 +67,7 @@ export default function PoliciesPage() {
             </div>
             <ul className="list-disc space-y-2.5 pr-5 text-sm leading-7 text-navy-900/80">
               <li>تلتزم منصة SA للسياحة بحماية بيانات العملاء وعدم مشاركتها مع أي أطراف خارجية غير مرتبطة بتنفيذ الخدمات السياحية المحجوزة.</li>
-              <li>لا تقوم المنصة بتخزين بيانات البطاقات البنكية نهائياً؛ تتم معالجة كافة المدفوعات مباشرة عبر بوابة <strong>Moyasar (ميسر)</strong> المرخصة من البنك المركزي السعودي (ساما) ووفق معايير الأمان العالمية <strong>PCI-DSS</strong> وتشفير <strong>SSL/TLS</strong>.</li>
+              <li>لا تقوم المنصة بتخزين بيانات البطاقات البنكية نهائياً؛ تتم معالجة المدفوعات الفورية عبر بوابة <strong>Moyasar (ميسر)</strong> وبوابات التقسيط المعتمدة <strong>تمارا (Tamara)</strong> و<strong>تابي (Tabby)</strong> و<strong>MISpay</strong> المرخصة من البنك المركزي السعودي (ساما) ووفق معايير الأمان العالمية <strong>PCI-DSS</strong> وتشفير <strong>SSL/TLS</strong>.</li>
               <li>لأي استفسارات تتعلق بالحجوزات أو طلبات الاسترداد، يمكنكم التواصل معنا على مدار الساعة عبر <Link href="/contact" className="font-bold text-gold-700 underline">صفحة التواصل</Link>.</li>
             </ul>
           </section>

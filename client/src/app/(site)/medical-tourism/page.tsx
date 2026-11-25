@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  CreditCard,
   FileText,
   Heart,
   HeartHandshake,
@@ -34,6 +35,7 @@ import MedicalDirectorySection, { type SelectedProcedureBooking } from '@/compon
 import { DEFAULT_PACKAGES, MEDICAL_PACKAGE_SLUGS_BY_DEST } from '@/lib/default-data';
 import { MEDICAL_FACILITIES, FACILITY_TYPE_LABEL } from '@/lib/medical-directory';
 import { formatPrice } from '@/lib/format';
+import { BNPL_PARTNERS_LIST, splitIntoInstallments } from '@/lib/payment-partners';
 import type { PackageSummary } from '@/lib/types';
 
 interface MedicalDestination {
@@ -254,6 +256,7 @@ export default function MedicalTourismPage() {
     date: '',
     destination: 'abha',
     experienceType: 'طبيعة واسترخاء عام',
+    paymentPreference: 'تقسيط تمارا (4 دفعات بدون فوائد)',
     notes: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -366,7 +369,7 @@ export default function MedicalTourismPage() {
           startDate: formData.date || new Date().toISOString().split('T')[0],
           guests: Number(formData.guests) || 2,
           vipAddon: true,
-          notes: `[طلب سياحة علاجية واستشفاء] الوجهة: ${currentDest.name} (${currentDest.title}) | الدولة: ${formData.country} | نوع البرنامج: ${formData.experienceType} | ملاحظات إضافية: ${formData.notes || 'لا توجد'}`,
+          notes: `[طلب سياحة علاجية واستشفاء] الوجهة: ${currentDest.name} (${currentDest.title}) | الدولة: ${formData.country} | نوع البرنامج: ${formData.experienceType} | وسيلة الدفع المفضلة: ${formData.paymentPreference} | ملاحظات إضافية: ${formData.notes || 'لا توجد'}`,
           totalSar: 0,
         }),
       });
@@ -1071,6 +1074,65 @@ export default function MedicalTourismPage() {
                         <option value="ديتوكس رقمي ويوغا في سكون الصحراء (الربع الخالي)">ديتوكس رقمي ويوغا في سكون الصحراء (الربع الخالي)</option>
                         <option value="أنشطة الهواء الطلق ومرافق العافية الحديثة (الرياض)">أنشطة الهواء الطلق ومرافق العافية الحديثة (الرياض)</option>
                       </select>
+                    </div>
+
+                    {/* Preferred Payment / Installment Option */}
+                    <div>
+                      <label className="label flex items-center justify-between gap-2">
+                        <span>وسيلة الدفع أو التقسيط المفضلة</span>
+                        {selectedMedicalProc && (
+                          <span className="text-[11px] font-bold text-gold-700">
+                            أو {formatPrice(splitIntoInstallments(selectedMedicalProc.priceSar, 4)[0]?.amountSar || 0)} × 4 دفعات
+                          </span>
+                        )}
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {BNPL_PARTNERS_LIST.map((partner) => {
+                          const label = `تقسيط ${partner.nameAr} (4 دفعات بدون فوائد)`;
+                          const active = formData.paymentPreference === label;
+                          return (
+                            <button
+                              key={partner.id}
+                              type="button"
+                              onClick={() => setFormData({ ...formData, paymentPreference: label })}
+                              className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-right transition cursor-pointer ${
+                                active
+                                  ? 'border-gold-500 bg-gold-50 ring-1 ring-gold-400 text-navy-950 font-black'
+                                  : 'border-slate-200 bg-white text-slate-700 hover:border-gold-300'
+                              }`}
+                            >
+                              <span className={`flex h-7 w-12 shrink-0 items-center justify-center rounded-md px-1 ${partner.logoBgClass}`}>
+                                <img src={partner.logo} alt={partner.nameAr} className="max-h-5 w-full object-contain" />
+                              </span>
+                              <span className="text-[11px] leading-tight">{partner.nameAr} (4 دفعات)</span>
+                            </button>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, paymentPreference: 'دفع فوري (مدى / Apple Pay / بطاقة)' })}
+                          className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-right transition cursor-pointer ${
+                            formData.paymentPreference.includes('مدى')
+                              ? 'border-gold-500 bg-gold-50 ring-1 ring-gold-400 text-navy-950 font-black'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-gold-300'
+                          }`}
+                        >
+                          <CreditCard size={15} className="text-gold-600 shrink-0" />
+                          <span className="text-[11px]">مدى / Apple Pay / فيزا</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, paymentPreference: 'السداد عند اعتماد الخطة العلاجية' })}
+                          className={`col-span-2 sm:col-span-1 flex items-center gap-2 rounded-xl border px-3 py-2 text-right transition cursor-pointer ${
+                            formData.paymentPreference.includes('اعتماد الخطة')
+                              ? 'border-gold-500 bg-gold-50 ring-1 ring-gold-400 text-navy-950 font-black'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-gold-300'
+                          }`}
+                        >
+                          <ShieldCheck size={15} className="text-emerald-600 shrink-0" />
+                          <span className="text-[11px]">عند اعتماد الخطة</span>
+                        </button>
+                      </div>
                     </div>
 
                     {/* Notes */}

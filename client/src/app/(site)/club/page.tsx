@@ -12,27 +12,27 @@ import {
   Gift,
   Headphones,
   Loader2,
+  MessageCircle,
   Minus,
   Plus,
   Printer,
   ShieldCheck,
   Sparkles,
-  Star,
   Users,
 } from 'lucide-react';
 import { api } from '@/lib/client-api';
 import { formatPrice } from '@/lib/format';
+import {
+  BNPL_PARTNERS,
+  type BnplProviderId,
+  type PaymentConfigResponse,
+  type PaymentOption,
+} from '@/lib/payment-partners';
+import BnplCheckout from '@/components/BnplCheckout';
 import MoyasarCheckout from '@/components/MoyasarCheckout';
+import PaymentMethodSelector from '@/components/PaymentMethodSelector';
 
 const MEMBERSHIP_PRICE = 100;
-
-interface PaymentConfigResponse {
-  enabled: boolean;
-  mode: 'test' | 'live';
-  publishableKey: string;
-  configured: boolean;
-  allowPayLater: boolean;
-}
 
 const BENEFITS = [
   {
@@ -66,21 +66,27 @@ export default function ClubSubscriptionPage() {
     guests: 1,
     companions: '',
   });
-  const [paymentOption, setPaymentOption] = useState<'online' | 'concierge'>('online');
+  const [paymentOption, setPaymentOption] = useState<PaymentOption>('online');
   const [paymentCfg, setPaymentCfg] = useState<PaymentConfigResponse>({
     enabled: true,
     mode: 'test',
     publishableKey: '',
     configured: false,
     allowPayLater: true,
+    bnpl: {
+      tamara: { enabled: true, configured: false },
+      tabby: { enabled: true, configured: false },
+      mispay: { enabled: true, configured: false },
+    },
   });
-  const [state, setState] = useState<'idle' | 'loading' | 'checkout' | 'done'>('idle');
+  const [state, setState] = useState<'idle' | 'loading' | 'checkout' | 'bnpl' | 'done'>('idle');
   const [error, setError] = useState('');
   const [result, setResult] = useState<{
     reference: string;
     total: number;
     paid?: boolean;
     paymentId?: string;
+    paymentGateway?: string;
     paymentMethod?: string;
     cardLast4?: string;
     paymentConfig?: PaymentConfigResponse;
@@ -116,6 +122,7 @@ export default function ClubSubscriptionPage() {
         ok: boolean;
         reference: string;
         total: number;
+        paymentGateway?: string;
         paymentConfig?: PaymentConfigResponse;
       }>('/bookings', {
         method: 'POST',
@@ -128,19 +135,23 @@ export default function ClubSubscriptionPage() {
           guests: form.guests,
           vipAddon: false,
           notes,
-          paymentOption: paymentCfg.enabled ? paymentOption : 'concierge',
+          paymentOption,
         }),
       });
 
       const activeCfg = res.paymentConfig || paymentCfg;
+      const chosenGateway = res.paymentGateway || paymentOption;
       setResult({
         reference: res.reference,
         total: res.total ?? totalSar,
         paid: false,
+        paymentGateway: chosenGateway,
         paymentConfig: activeCfg,
       });
 
-      if (paymentCfg.enabled && paymentOption === 'online') {
+      if (chosenGateway === 'tamara' || chosenGateway === 'tabby' || chosenGateway === 'mispay') {
+        setState('bnpl');
+      } else if (activeCfg.enabled && chosenGateway === 'moyasar') {
         setState('checkout');
       } else {
         setState('done');
@@ -272,8 +283,41 @@ export default function ClubSubscriptionPage() {
                           total: booking.totalSar ?? result.total,
                           paid: true,
                           paymentId: booking.paymentId,
+                          paymentGateway: booking.paymentGateway || 'moyasar',
                           paymentMethod: booking.paymentMethod,
                           cardLast4: booking.cardLast4,
+                        });
+                        setState('done');
+                      }}
+                    />
+                  </motion.div>
+                ) : state === 'bnpl' &&
+                  result &&
+                  (paymentOption === 'tamara' || paymentOption === 'tabby' || paymentOption === 'mispay') ? (
+                  <motion.div
+                    key="bnpl"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <BnplCheckout
+                      provider={paymentOption as BnplProviderId}
+                      reference={result.reference}
+                      amountSar={result.total}
+                      packageTitle={`اشتراك عضوية نادي SA السياحي (${form.guests} ${form.guests === 1 ? 'شخص' : 'أشخاص'})`}
+                      configured={Boolean(
+                        (result.paymentConfig?.bnpl || paymentCfg.bnpl)?.[paymentOption as BnplProviderId]
+                          ?.configured,
+                      )}
+                      onCancel={() => setState('idle')}
+                      onSwitchToMoyasar={() => setState('checkout')}
+                      onConfirmedPending={(booking) => {
+                        setResult({
+                          reference: booking.reference || result.reference,
+                          total: booking.totalSar ?? result.total,
+                          paid: false,
+                          paymentGateway: booking.paymentGateway || paymentOption,
+                          paymentMethod: booking.paymentMethod,
                         });
                         setState('done');
                       }}
@@ -331,6 +375,24 @@ export default function ClubSubscriptionPage() {
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-3 pt-2">
+                      {!result.paid &&
+                        (result.paymentGateway === 'tamara' ||
+                          result.paymentGateway === 'tabby' ||
+                          result.paymentGateway === 'mispay') && (
+                          <a
+                            href={`https://wa.me/966571713078?text=${encodeURIComponent(
+                              `مرحباً، قمت بتسجيل اشتراك نادي SA السياحي رقم ${result.reference} بإجمالي ${result.total} ر.س وأرغب برابط الدفع بالتقسيط عبر ${
+                                BNPL_PARTNERS[result.paymentGateway as BnplProviderId]?.nameAr ||
+                                result.paymentGateway
+                              }.`,
+                            )}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-extrabold text-white shadow hover:bg-emerald-700"
+                          >
+                            <MessageCircle size={15} /> متابعة رابط التقسيط عبر الواتساب
+                          </a>
+                        )}
                       {result.paid ? (
                         <button
                           type="button"
@@ -346,7 +408,7 @@ export default function ClubSubscriptionPage() {
                             onClick={() => setState('checkout')}
                             className="btn-gold px-6 py-2.5 text-xs font-black cursor-pointer"
                           >
-                            <CreditCard size={15} /> سداد 100 ر.س وتفعيل البطاقة الآن
+                            <CreditCard size={15} /> سداد {formatPrice(result.total)} وتفعيل البطاقة الآن
                           </button>
                         )
                       )}
@@ -470,44 +532,17 @@ export default function ClubSubscriptionPage() {
                     )}
 
                     {/* Payment Method Choice */}
-                    {paymentCfg.enabled && (
-                      <div className="space-y-2 rounded-2xl border border-white/15 bg-navy-950/50 p-3.5">
-                        <div className="text-xs font-bold text-gold-300">طريقة سداد قيمة العضوية</div>
-                        <div className={`grid gap-2.5 ${paymentCfg.allowPayLater ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                          <button
-                            type="button"
-                            onClick={() => setPaymentOption('online')}
-                            className={`flex flex-col items-start rounded-xl border p-3 text-right transition cursor-pointer ${
-                              paymentOption === 'online'
-                                ? 'border-gold-400 bg-gold-500/15 text-white'
-                                : 'border-white/10 text-white/65 hover:border-white/25'
-                            }`}
-                          >
-                            <span className="flex items-center gap-1.5 text-xs font-extrabold">
-                              <CreditCard size={14} className="text-gold-300" /> دفع إلكتروني وتفعيل فوري
-                            </span>
-                            <span className="mt-1 text-[10px] text-white/60">مدى • Apple Pay • Visa / MC</span>
-                          </button>
-
-                          {paymentCfg.allowPayLater && (
-                            <button
-                              type="button"
-                              onClick={() => setPaymentOption('concierge')}
-                              className={`flex flex-col items-start rounded-xl border p-3 text-right transition cursor-pointer ${
-                                paymentOption === 'concierge'
-                                  ? 'border-gold-400 bg-gold-500/15 text-white'
-                                  : 'border-white/10 text-white/65 hover:border-white/25'
-                              }`}
-                            >
-                              <span className="flex items-center gap-1.5 text-xs font-extrabold">
-                                <Star size={14} className="text-gold-300" /> تسجيل عبر خدمة العملاء
-                              </span>
-                              <span className="mt-1 text-[10px] text-white/60">تفعيل وتنسيق عبر الواتساب</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    )}
+                    <PaymentMethodSelector
+                      value={paymentOption}
+                      onChange={setPaymentOption}
+                      totalSar={totalSar}
+                      config={paymentCfg}
+                      title="طريقة سداد قيمة العضوية"
+                      onlineLabel="دفع إلكتروني وتفعيل فوري"
+                      onlineSubtitle="مدى • Apple Pay • Visa / MC"
+                      conciergeLabel="تسجيل عبر خدمة العملاء"
+                      conciergeSubtitle="تفعيل وتنسيق عبر الواتساب"
+                    />
 
                     <div className="flex items-center justify-between border-t border-white/10 pt-4">
                       <span className="text-sm text-white/75">إجمالي رسوم العضوية ({form.guests} {form.guests === 1 ? 'شخص' : 'أشخاص'})</span>
@@ -525,6 +560,10 @@ export default function ClubSubscriptionPage() {
                     >
                       {state === 'loading' ? (
                         <Loader2 className="animate-spin" />
+                      ) : paymentOption === 'tamara' ||
+                        paymentOption === 'tabby' ||
+                        paymentOption === 'mispay' ? (
+                        `المتابعة لتقسيط ${formatPrice(totalSar)} عبر ${BNPL_PARTNERS[paymentOption].nameAr} (4 دفعات)`
                       ) : paymentCfg.enabled && paymentOption === 'online' ? (
                         `ادفع ${formatPrice(totalSar)} وفعّل عضوية النادي الآن`
                       ) : (

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
+  getBnplServerConfig,
   getBookingByReference,
   getMoyasarServerConfig,
   markBookingPaid,
@@ -9,7 +10,7 @@ import {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { paymentId, reference, sandboxConfirm, paymentMethod, cardLast4 } = body;
+    const { paymentId, reference, sandboxConfirm, paymentMethod, cardLast4, gateway } = body;
 
     if (!reference) {
       return NextResponse.json({ message: 'رقم مرجع الحجز مطلوب' }, { status: 400 });
@@ -28,6 +29,54 @@ export async function POST(req: NextRequest) {
         booking,
         message: 'تم تأكيد الدفع مسبقاً لهذا الحجز.',
       });
+    }
+
+    const activeGateway = gateway || booking.paymentGateway || 'moyasar';
+
+    // Handle BNPL provider return verification (Tabby / Tamara / MISpay) when configured
+    if (activeGateway === 'tabby' || activeGateway === 'tamara' || activeGateway === 'mispay') {
+      const bnplCfg = await getBnplServerConfig();
+
+      if (activeGateway === 'tabby' && bnplCfg.tabbySecretKey && paymentId) {
+        const res = await fetch(`https://api.tabby.ai/api/v2/payments/${encodeURIComponent(String(paymentId))}`, {
+          headers: { Authorization: `Bearer ${bnplCfg.tabbySecretKey}` },
+          cache: 'no-store',
+        });
+        const tabbyPay = await res.json().catch(() => null);
+        if (res.ok && (tabbyPay?.status === 'AUTHORIZED' || tabbyPay?.status === 'CLOSED')) {
+          const updated = await markBookingPaid(booking.reference, {
+            paymentId: tabbyPay.id || String(paymentId),
+            paymentGateway: 'tabby',
+            paymentMethod: 'تابي (4 دفعات)',
+          });
+          return NextResponse.json({ ok: true, booking: updated, message: 'تم تأكيد الدفع عبر تابي بنجاح.' });
+        }
+        return NextResponse.json({ message: 'تعذر التحقق من اكتمال دفعة تابي.' }, { status: 402 });
+      }
+
+      if (activeGateway === 'tamara' && bnplCfg.tamaraApiToken && paymentId) {
+        const tamaraBase = bnplCfg.mode === 'live' ? 'https://api.tamara.co' : 'https://api-sandbox.tamara.co';
+        const res = await fetch(`${tamaraBase}/orders/${encodeURIComponent(String(paymentId))}/authorise`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${bnplCfg.tamaraApiToken}`, 'Content-Type': 'application/json' },
+          cache: 'no-store',
+        });
+        const tamaraData = await res.json().catch(() => null);
+        if (res.ok && tamaraData?.status) {
+          const updated = await markBookingPaid(booking.reference, {
+            paymentId: tamaraData.order_id || String(paymentId),
+            paymentGateway: 'tamara',
+            paymentMethod: 'تمارا (4 دفعات)',
+          });
+          return NextResponse.json({ ok: true, booking: updated, message: 'تم تأكيد التقسيط عبر تمارا بنجاح.' });
+        }
+        return NextResponse.json({ message: 'تعذر اعتماد طلب تمارا.' }, { status: 402 });
+      }
+
+      return NextResponse.json(
+        { message: 'لم تكتمل بيانات التحقق لدى بوابة التقسيط أو مفاتيح التاجر غير مفعلة.' },
+        { status: 400 },
+      );
     }
 
     const cfg = await getMoyasarServerConfig();

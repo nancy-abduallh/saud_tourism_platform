@@ -9,8 +9,14 @@ import { formatPrice } from '@/lib/format';
 
 function CallbackContent() {
   const searchParams = useSearchParams();
-  const paymentId = searchParams.get('id') || '';
-  const statusParam = searchParams.get('status') || '';
+  const gatewayParam = searchParams.get('gateway') || '';
+  const paymentId =
+    searchParams.get('id') ||
+    searchParams.get('payment_id') ||
+    searchParams.get('orderId') ||
+    searchParams.get('checkoutId') ||
+    '';
+  const statusParam = searchParams.get('status') || searchParams.get('paymentStatus') || '';
   const messageParam = searchParams.get('message') || '';
   const reference = searchParams.get('ref') || '';
 
@@ -26,9 +32,9 @@ function CallbackContent() {
         return;
       }
 
-      if (statusParam && statusParam !== 'paid') {
+      if (statusParam && !['paid', 'approved', 'authorised', 'success'].includes(statusParam.toLowerCase())) {
         setState('failed');
-        setErrorMsg(messageParam || 'لم تكتمل عملية الدفع بنجاح لدى البنك.');
+        setErrorMsg(messageParam || 'لم تكتمل عملية الدفع بنجاح لدى البنك أو بوابة التقسيط.');
         return;
       }
 
@@ -38,6 +44,7 @@ function CallbackContent() {
           body: JSON.stringify({
             paymentId,
             reference,
+            gateway: gatewayParam || undefined,
           }),
         });
         if (res.ok && res.booking) {

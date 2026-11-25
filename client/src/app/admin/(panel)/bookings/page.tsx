@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/client-api';
 import { formatPrice } from '@/lib/format';
+import { PAYMENT_GATEWAY_LABEL } from '@/lib/payment-partners';
 
 const STATUS_LABEL: Record<string, string> = { PENDING: 'قيد المراجعة', CONFIRMED: 'مؤكد', CANCELLED: 'ملغي', COMPLETED: 'مكتمل' };
 const COLOR: Record<string, string> = { PENDING: 'bg-amber-100 text-amber-800', CONFIRMED: 'bg-green-100 text-green-800', CANCELLED: 'bg-red-100 text-red-800', COMPLETED: 'bg-blue-100 text-blue-800' };
@@ -86,12 +87,17 @@ export default function AdminBookings() {
                 <td className="px-4 py-3 whitespace-nowrap">
                   <span
                     className={`inline-block rounded-lg border px-2 py-1 text-[11px] font-bold ${PAY_COLOR[b.paymentStatus || 'UNPAID'] || PAY_COLOR.UNPAID}`}
-                    title={b.paymentId ? `Moyasar ID: ${b.paymentId}` : undefined}
+                    title={b.paymentId ? `Gateway Ref: ${b.paymentId}` : undefined}
                   >
                     {PAY_LABEL[b.paymentStatus || 'UNPAID'] || 'عبر الكونسيرج'}
                   </span>
+                  {b.paymentGateway && (
+                    <div className="mt-1 text-[10px] font-bold text-navy-900/75">
+                      {PAYMENT_GATEWAY_LABEL[b.paymentGateway] || b.paymentGateway}
+                    </div>
+                  )}
                   {b.paymentMethod && (
-                    <div className="mt-1 text-[10px] font-semibold uppercase text-slate-500" dir="ltr">
+                    <div className="mt-0.5 text-[10px] font-semibold uppercase text-slate-500" dir="ltr">
                       {b.paymentMethod} {b.cardLast4 ? `••${b.cardLast4}` : ''}
                     </div>
                   )}

@@ -1197,6 +1197,18 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   moyasarSecretKey: '',
   hasMoyasarSecretKey: false,
   allowPayLater: true,
+  tamaraEnabled: true,
+  tamaraApiToken: '',
+  hasTamaraApiToken: false,
+  tabbyEnabled: true,
+  tabbyPublicKey: '',
+  tabbySecretKey: '',
+  hasTabbySecretKey: false,
+  tabbyMerchantCode: '',
+  mispayEnabled: true,
+  mispayAppId: '',
+  mispayAppSecret: '',
+  hasMispayAppSecret: false,
 };
 
 export const DEFAULT_BRANCHES: Branch[] = [
@@ -1682,6 +1694,7 @@ export const DEFAULT_HOME_SECTIONS_DATA: HomeSectionsData = {
     travelRoutes: true,
     whyUs: true,
     howItWorks: true,
+    paymentPartners: true,
     testimonials: true,
     ctaBanner: true,
   },

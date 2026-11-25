@@ -20,6 +20,7 @@ import WeekendDeals from '@/components/home/WeekendDeals';
 import PopularStays from '@/components/home/PopularStays';
 import VipClubBanner from '@/components/home/VipClubBanner';
 import MedicalTourismSection from '@/components/home/MedicalTourismSection';
+import PaymentPartners from '@/components/home/PaymentPartners';
 import TravelRoutes from '@/components/home/TravelRoutes';
 import { serverFetch } from '@/lib/api';
 import { getBranches, getHomeSectionsData, getPackages, getSiteSettings } from '@/lib/db';
@@ -129,6 +130,7 @@ export default async function HomePage() {
       {vis.ownerMessage !== false && <OwnerMessage settings={settings} />}
       {vis.branches !== false && <BranchesHomeSection branches={branches} packages={allPackages} />}
       {vis.travelRoutes !== false && <TravelRoutes departures={sectionsData.travelRoutes} />}
+      {vis.paymentPartners !== false && <PaymentPartners />}
       {vis.whyUs !== false && <WhyUs />}
       {vis.howItWorks !== false && <HowItWorks />}
       {vis.testimonials !== false && <Testimonials reviews={reviews} />}

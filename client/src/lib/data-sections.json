@@ -19,6 +19,7 @@
     "travelRoutes": true,
     "whyUs": true,
     "howItWorks": true,
+    "paymentPartners": true,
     "testimonials": true,
     "ctaBanner": true
   },

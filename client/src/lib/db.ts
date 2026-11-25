@@ -922,7 +922,12 @@ export interface BookingRecord {
 }
 
 const MEMORY_BOOKINGS: BookingRecord[] = [];
-const MEMORY_SECRETS: { moyasarSecretKey?: string } = {};
+const MEMORY_SECRETS: {
+  moyasarSecretKey?: string;
+  tamaraApiToken?: string;
+  tabbySecretKey?: string;
+  mispayAppSecret?: string;
+} = {};
 
 export async function ensureBookingPaymentColumns(p: mysql.Pool) {
   if (bookingColumnsChecked) return;
@@ -958,6 +963,7 @@ export async function createBookingRecord(input: {
   notes?: string | null;
   totalSar: number;
   paymentGateway?: string | null;
+  paymentMethod?: string | null;
   paymentStatus?: string;
 }): Promise<BookingRecord> {
   const p = getPool();
@@ -968,8 +974,8 @@ export async function createBookingRecord(input: {
     try {
       await ensureBookingPaymentColumns(p);
       const [res]: any = await p.query(
-        `INSERT INTO bookings (reference, package_id, full_name, email, phone, start_date, guests, vip_addon, notes, total_sar, status, payment_status, payment_gateway)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)`,
+        `INSERT INTO bookings (reference, package_id, full_name, email, phone, start_date, guests, vip_addon, notes, total_sar, status, payment_status, payment_gateway, payment_method)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?, ?)`,
         [
           input.reference,
           input.packageId || 1,
@@ -983,6 +989,7 @@ export async function createBookingRecord(input: {
           input.totalSar || 0,
           paymentStatus,
           input.paymentGateway || null,
+          input.paymentMethod || null,
         ],
       );
       return {
@@ -1002,6 +1009,7 @@ export async function createBookingRecord(input: {
         status: 'PENDING',
         paymentStatus,
         paymentGateway: input.paymentGateway || null,
+        paymentMethod: input.paymentMethod || null,
         createdAt: nowIso,
       };
     } catch (e) {
@@ -1026,10 +1034,54 @@ export async function createBookingRecord(input: {
     status: 'PENDING',
     paymentStatus,
     paymentGateway: input.paymentGateway || null,
+    paymentMethod: input.paymentMethod || null,
     createdAt: nowIso,
   };
   MEMORY_BOOKINGS.unshift(record);
   return record;
+}
+
+export async function updateBookingPaymentSelection(
+  reference: string,
+  selection: {
+    paymentGateway: string;
+    paymentMethod?: string | null;
+    paymentStatus?: string;
+    paymentId?: string | null;
+  },
+): Promise<BookingRecord | null> {
+  const mem = MEMORY_BOOKINGS.find((b) => b.reference === reference);
+  if (mem) {
+    mem.paymentGateway = selection.paymentGateway;
+    if (selection.paymentMethod !== undefined) mem.paymentMethod = selection.paymentMethod;
+    if (selection.paymentStatus) mem.paymentStatus = selection.paymentStatus;
+    if (selection.paymentId !== undefined) mem.paymentId = selection.paymentId;
+  }
+
+  const p = getPool();
+  if (p) {
+    try {
+      await ensureBookingPaymentColumns(p);
+      await p.query(
+        `UPDATE bookings
+         SET payment_gateway = ?,
+             payment_method = COALESCE(?, payment_method),
+             payment_status = COALESCE(?, payment_status),
+             payment_id = COALESCE(?, payment_id)
+         WHERE reference = ?`,
+        [
+          selection.paymentGateway,
+          selection.paymentMethod ?? null,
+          selection.paymentStatus ?? null,
+          selection.paymentId ?? null,
+          reference,
+        ],
+      );
+    } catch (e) {
+      console.warn('updateBookingPaymentSelection error:', e);
+    }
+  }
+  return getBookingByReference(reference);
 }
 
 export async function getBookingByReference(reference: string): Promise<BookingRecord | null> {
@@ -1441,6 +1493,21 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           MEMORY_SECRETS.moyasarSecretKey ||
           process.env.MOYASAR_SECRET_KEY ||
           '';
+        const rawTamaraToken =
+          map.tamara_api_token ||
+          MEMORY_SECRETS.tamaraApiToken ||
+          process.env.TAMARA_API_TOKEN ||
+          '';
+        const rawTabbySecret =
+          map.tabby_secret_key ||
+          MEMORY_SECRETS.tabbySecretKey ||
+          process.env.TABBY_SECRET_KEY ||
+          '';
+        const rawMispaySecret =
+          map.mispay_app_secret ||
+          MEMORY_SECRETS.mispayAppSecret ||
+          process.env.MISPAY_APP_SECRET ||
+          '';
         const publishableKey =
           map.moyasar_publishable_key ||
           DEFAULT_SETTINGS.moyasarPublishableKey ||
@@ -1476,6 +1543,18 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           moyasarSecretKey: rawSecret ? `••••••••${rawSecret.slice(-4)}` : '',
           hasMoyasarSecretKey: Boolean(rawSecret),
           allowPayLater: map.allow_pay_later !== undefined ? map.allow_pay_later === '1' || map.allow_pay_later === 'true' : true,
+          tamaraEnabled: map.tamara_enabled !== undefined ? map.tamara_enabled === '1' || map.tamara_enabled === 'true' : true,
+          tamaraApiToken: rawTamaraToken ? `••••••••${rawTamaraToken.slice(-4)}` : '',
+          hasTamaraApiToken: Boolean(rawTamaraToken),
+          tabbyEnabled: map.tabby_enabled !== undefined ? map.tabby_enabled === '1' || map.tabby_enabled === 'true' : true,
+          tabbyPublicKey: map.tabby_public_key ?? DEFAULT_SETTINGS.tabbyPublicKey ?? '',
+          tabbySecretKey: rawTabbySecret ? `••••••••${rawTabbySecret.slice(-4)}` : '',
+          hasTabbySecretKey: Boolean(rawTabbySecret),
+          tabbyMerchantCode: map.tabby_merchant_code ?? DEFAULT_SETTINGS.tabbyMerchantCode ?? '',
+          mispayEnabled: map.mispay_enabled !== undefined ? map.mispay_enabled === '1' || map.mispay_enabled === 'true' : true,
+          mispayAppId: map.mispay_app_id ?? DEFAULT_SETTINGS.mispayAppId ?? '',
+          mispayAppSecret: rawMispaySecret ? `••••••••${rawMispaySecret.slice(-4)}` : '',
+          hasMispayAppSecret: Boolean(rawMispaySecret),
         };
       }
     } catch (e) {
@@ -1485,11 +1564,61 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
   const envPublishable = DEFAULT_SETTINGS.moyasarPublishableKey || process.env.NEXT_PUBLIC_MOYASAR_PUBLISHABLE_KEY || '';
   const envSecret = MEMORY_SECRETS.moyasarSecretKey || process.env.MOYASAR_SECRET_KEY || '';
+  const envTamaraToken = MEMORY_SECRETS.tamaraApiToken || process.env.TAMARA_API_TOKEN || '';
+  const envTabbySecret = MEMORY_SECRETS.tabbySecretKey || process.env.TABBY_SECRET_KEY || '';
+  const envMispaySecret = MEMORY_SECRETS.mispayAppSecret || process.env.MISPAY_APP_SECRET || '';
   return {
     ...DEFAULT_SETTINGS,
     moyasarPublishableKey: envPublishable,
     moyasarSecretKey: envSecret ? `••••••••${envSecret.slice(-4)}` : '',
     hasMoyasarSecretKey: Boolean(envSecret),
+    tamaraApiToken: envTamaraToken ? `••••••••${envTamaraToken.slice(-4)}` : '',
+    hasTamaraApiToken: Boolean(envTamaraToken),
+    tabbySecretKey: envTabbySecret ? `••••••••${envTabbySecret.slice(-4)}` : '',
+    hasTabbySecretKey: Boolean(envTabbySecret),
+    mispayAppSecret: envMispaySecret ? `••••••••${envMispaySecret.slice(-4)}` : '',
+    hasMispayAppSecret: Boolean(envMispaySecret),
+  };
+}
+
+export async function getBnplServerConfig(): Promise<{
+  mode: 'test' | 'live';
+  tamaraEnabled: boolean;
+  tamaraApiToken: string;
+  tabbyEnabled: boolean;
+  tabbyPublicKey: string;
+  tabbySecretKey: string;
+  tabbyMerchantCode: string;
+  mispayEnabled: boolean;
+  mispayAppId: string;
+  mispayAppSecret: string;
+}> {
+  const settings = await getSiteSettings();
+  const dbMap: Record<string, string> = {};
+  const p = getPool();
+  if (p) {
+    try {
+      const [rows] = await p.query<any[]>(
+        "SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('tamara_api_token', 'tabby_secret_key', 'mispay_app_secret')"
+      );
+      for (const r of rows || []) {
+        if (r.setting_value) dbMap[r.setting_key] = String(r.setting_value).trim();
+      }
+    } catch {
+      // Ignore if table not ready
+    }
+  }
+  return {
+    mode: settings.paymentMode === 'live' ? 'live' : 'test',
+    tamaraEnabled: settings.tamaraEnabled !== false,
+    tamaraApiToken: dbMap.tamara_api_token || MEMORY_SECRETS.tamaraApiToken || process.env.TAMARA_API_TOKEN || '',
+    tabbyEnabled: settings.tabbyEnabled !== false,
+    tabbyPublicKey: settings.tabbyPublicKey || process.env.NEXT_PUBLIC_TABBY_PUBLIC_KEY || '',
+    tabbySecretKey: dbMap.tabby_secret_key || MEMORY_SECRETS.tabbySecretKey || process.env.TABBY_SECRET_KEY || '',
+    tabbyMerchantCode: settings.tabbyMerchantCode || process.env.TABBY_MERCHANT_CODE || 'SA_TOURISM',
+    mispayEnabled: settings.mispayEnabled !== false,
+    mispayAppId: settings.mispayAppId || process.env.MISPAY_APP_ID || '',
+    mispayAppSecret: dbMap.mispay_app_secret || MEMORY_SECRETS.mispayAppSecret || process.env.MISPAY_APP_SECRET || '',
   };
 }
 
@@ -1528,10 +1657,29 @@ export async function getMoyasarServerConfig(): Promise<{
 
 export async function updateSiteSettings(settings: Partial<SiteSettings>): Promise<SiteSettings> {
   // Always sync non-secret fields to in-memory fallback
-  const { moyasarSecretKey, hasMoyasarSecretKey: _ignored, ...rest } = settings;
+  const {
+    moyasarSecretKey,
+    hasMoyasarSecretKey: _ignoredMoyasar,
+    tamaraApiToken,
+    hasTamaraApiToken: _ignoredTamara,
+    tabbySecretKey,
+    hasTabbySecretKey: _ignoredTabby,
+    mispayAppSecret,
+    hasMispayAppSecret: _ignoredMispay,
+    ...rest
+  } = settings;
   Object.assign(DEFAULT_SETTINGS, rest);
   if (moyasarSecretKey && !moyasarSecretKey.startsWith('••••') && !moyasarSecretKey.startsWith('****')) {
     MEMORY_SECRETS.moyasarSecretKey = moyasarSecretKey.trim();
+  }
+  if (tamaraApiToken && !tamaraApiToken.startsWith('••••') && !tamaraApiToken.startsWith('****')) {
+    MEMORY_SECRETS.tamaraApiToken = tamaraApiToken.trim();
+  }
+  if (tabbySecretKey && !tabbySecretKey.startsWith('••••') && !tabbySecretKey.startsWith('****')) {
+    MEMORY_SECRETS.tabbySecretKey = tabbySecretKey.trim();
+  }
+  if (mispayAppSecret && !mispayAppSecret.startsWith('••••') && !mispayAppSecret.startsWith('****')) {
+    MEMORY_SECRETS.mispayAppSecret = mispayAppSecret.trim();
   }
 
   const p = getPool();
@@ -1569,11 +1717,33 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
         moyasarPublishableKey: 'moyasar_publishable_key',
         moyasarSecretKey: 'moyasar_secret_key',
         allowPayLater: 'allow_pay_later',
+        tamaraEnabled: 'tamara_enabled',
+        tamaraApiToken: 'tamara_api_token',
+        tabbyEnabled: 'tabby_enabled',
+        tabbyPublicKey: 'tabby_public_key',
+        tabbySecretKey: 'tabby_secret_key',
+        tabbyMerchantCode: 'tabby_merchant_code',
+        mispayEnabled: 'mispay_enabled',
+        mispayAppId: 'mispay_app_id',
+        mispayAppSecret: 'mispay_app_secret',
       };
 
+      const secretProps = new Set([
+        'moyasarSecretKey',
+        'tamaraApiToken',
+        'tabbySecretKey',
+        'mispayAppSecret',
+      ]);
+      const ignoredProps = new Set([
+        'hasMoyasarSecretKey',
+        'hasTamaraApiToken',
+        'hasTabbySecretKey',
+        'hasMispayAppSecret',
+      ]);
+
       for (const [prop, val] of Object.entries(settings)) {
-        if (prop === 'hasMoyasarSecretKey') continue;
-        if (prop === 'moyasarSecretKey') {
+        if (ignoredProps.has(prop)) continue;
+        if (secretProps.has(prop)) {
           const sVal = String(val ?? '').trim();
           // Skip overwriting if empty/masked so existing secret stays intact
           if (!sVal || sVal.startsWith('••••') || sVal.startsWith('****')) continue;

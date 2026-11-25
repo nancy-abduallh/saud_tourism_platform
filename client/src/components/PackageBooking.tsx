@@ -3,20 +3,20 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, CreditCard, Crown, Loader2, Printer, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, CreditCard, Crown, Loader2, MessageCircle, Printer, ShieldCheck } from 'lucide-react';
 import { api } from '@/lib/client-api';
 import { VIP_ADDON_PRICE, formatPrice } from '@/lib/format';
+import {
+  BNPL_PARTNERS,
+  type BnplProviderId,
+  type PaymentConfigResponse,
+  type PaymentOption,
+} from '@/lib/payment-partners';
 import type { PackageDetail } from '@/lib/types';
+import BnplCheckout from './BnplCheckout';
 import CustomSelect from './CustomSelect';
 import MoyasarCheckout from './MoyasarCheckout';
-
-interface PaymentConfigResponse {
-  enabled: boolean;
-  mode: 'test' | 'live';
-  publishableKey: string;
-  configured: boolean;
-  allowPayLater: boolean;
-}
+import PaymentMethodSelector from './PaymentMethodSelector';
 
 export default function PackageBooking({
   pkg,
@@ -36,21 +36,27 @@ export default function PackageBooking({
     vipAddon: false,
     notes: '',
   });
-  const [paymentOption, setPaymentOption] = useState<'online' | 'concierge'>('online');
+  const [paymentOption, setPaymentOption] = useState<PaymentOption>('online');
   const [paymentCfg, setPaymentCfg] = useState<PaymentConfigResponse>({
     enabled: true,
     mode: 'test',
     publishableKey: '',
     configured: false,
     allowPayLater: true,
+    bnpl: {
+      tamara: { enabled: true, configured: false },
+      tabby: { enabled: true, configured: false },
+      mispay: { enabled: true, configured: false },
+    },
   });
-  const [state, setState] = useState<'idle' | 'loading' | 'checkout' | 'done'>('idle');
+  const [state, setState] = useState<'idle' | 'loading' | 'checkout' | 'bnpl' | 'done'>('idle');
   const [error, setError] = useState('');
   const [result, setResult] = useState<{
     reference: string;
     total: number;
     paid?: boolean;
     paymentId?: string;
+    paymentGateway?: string;
     paymentMethod?: string;
     cardLast4?: string;
     paymentConfig?: PaymentConfigResponse;
@@ -81,25 +87,30 @@ export default function PackageBooking({
         ok: boolean;
         reference: string;
         total: number;
+        paymentGateway?: string;
         paymentConfig?: PaymentConfigResponse;
       }>('/bookings', {
         method: 'POST',
         body: JSON.stringify({
           ...f,
           packageId: pkg.id,
-          paymentOption: paymentCfg.enabled ? paymentOption : 'concierge',
+          paymentOption,
         }),
       });
 
       const activeCfg = r.paymentConfig || paymentCfg;
+      const chosenGateway = r.paymentGateway || paymentOption;
       setResult({
         reference: r.reference,
         total: r.total ?? total,
         paid: false,
+        paymentGateway: chosenGateway,
         paymentConfig: activeCfg,
       });
 
-      if (paymentCfg.enabled && paymentOption === 'online') {
+      if (chosenGateway === 'tamara' || chosenGateway === 'tabby' || chosenGateway === 'mispay') {
+        setState('bnpl');
+      } else if (activeCfg.enabled && chosenGateway === 'moyasar') {
         setState('checkout');
       } else {
         setState('done');
@@ -140,8 +151,41 @@ export default function PackageBooking({
                   total: booking.totalSar ?? result.total,
                   paid: true,
                   paymentId: booking.paymentId,
+                  paymentGateway: booking.paymentGateway || 'moyasar',
                   paymentMethod: booking.paymentMethod,
                   cardLast4: booking.cardLast4,
+                });
+                setState('done');
+              }}
+            />
+          </motion.div>
+        ) : state === 'bnpl' &&
+          result &&
+          (paymentOption === 'tamara' || paymentOption === 'tabby' || paymentOption === 'mispay') ? (
+          <motion.div
+            key="bnpl"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+          >
+            <BnplCheckout
+              provider={paymentOption as BnplProviderId}
+              reference={result.reference}
+              amountSar={result.total}
+              packageTitle={pkg.title}
+              configured={Boolean(
+                (result.paymentConfig?.bnpl || paymentCfg.bnpl)?.[paymentOption as BnplProviderId]
+                  ?.configured,
+              )}
+              onCancel={() => setState('idle')}
+              onSwitchToMoyasar={() => setState('checkout')}
+              onConfirmedPending={(booking) => {
+                setResult({
+                  reference: booking.reference || result.reference,
+                  total: booking.totalSar ?? result.total,
+                  paid: false,
+                  paymentGateway: booking.paymentGateway || paymentOption,
+                  paymentMethod: booking.paymentMethod,
                 });
                 setState('done');
               }}
@@ -212,6 +256,24 @@ export default function PackageBooking({
             </p>
 
             <div className="mt-5 flex flex-col gap-2">
+              {!result.paid &&
+                (result.paymentGateway === 'tamara' ||
+                  result.paymentGateway === 'tabby' ||
+                  result.paymentGateway === 'mispay') && (
+                  <a
+                    href={`https://wa.me/966571713078?text=${encodeURIComponent(
+                      `مرحباً، قمت بتسجيل حجز رقم ${result.reference} للباقة (${pkg.title}) بإجمالي ${result.total} ر.س وأرغب برابط الدفع بالتقسيط عبر ${
+                        BNPL_PARTNERS[result.paymentGateway as BnplProviderId]?.nameAr ||
+                        result.paymentGateway
+                      }.`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white shadow hover:bg-emerald-700 transition"
+                  >
+                    <MessageCircle size={15} /> متابعة رابط التقسيط عبر الواتساب
+                  </a>
+                )}
               {!result.paid && paymentCfg.enabled && (
                 <button
                   type="button"
@@ -306,44 +368,13 @@ export default function PackageBooking({
             </label>
 
             {/* Payment Option Selector */}
-            {paymentCfg.enabled && (
-              <div className="space-y-2 rounded-2xl border border-white/15 bg-navy-950/50 p-3">
-                <div className="text-xs font-bold text-gold-300">طريقة تأكيد الحجز</div>
-                <div className={`grid gap-2 ${paymentCfg.allowPayLater ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentOption('online')}
-                    className={`flex flex-col items-start rounded-xl border p-2.5 text-right transition cursor-pointer ${
-                      paymentOption === 'online'
-                        ? 'border-gold-400 bg-gold-500/15 text-white'
-                        : 'border-white/10 text-white/65 hover:border-white/25'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5 text-xs font-extrabold">
-                      <CreditCard size={14} className="text-gold-300" /> دفع إلكتروني فوري
-                    </span>
-                    <span className="mt-1 text-[10px] text-white/60">مدى • Apple Pay • فيزا</span>
-                  </button>
-
-                  {paymentCfg.allowPayLater && (
-                    <button
-                      type="button"
-                      onClick={() => setPaymentOption('concierge')}
-                      className={`flex flex-col items-start rounded-xl border p-2.5 text-right transition cursor-pointer ${
-                        paymentOption === 'concierge'
-                          ? 'border-gold-400 bg-gold-500/15 text-white'
-                          : 'border-white/10 text-white/65 hover:border-white/25'
-                      }`}
-                    >
-                      <span className="flex items-center gap-1.5 text-xs font-extrabold">
-                        <Sparkles size={14} className="text-gold-300" /> عبر الكونسيرج
-                      </span>
-                      <span className="mt-1 text-[10px] text-white/60">تأكيد هاتفي دون سداد الآن</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
+            <PaymentMethodSelector
+              value={paymentOption}
+              onChange={setPaymentOption}
+              totalSar={total}
+              config={paymentCfg}
+              title="طريقة تأكيد الحجز والدفع"
+            />
 
             <textarea
               rows={2}
@@ -363,6 +394,17 @@ export default function PackageBooking({
             <button disabled={state === 'loading'} className="btn-gold w-full flex-col !gap-0 py-3.5 leading-tight">
               {state === 'loading' ? (
                 <Loader2 className="animate-spin" />
+              ) : paymentOption === 'tamara' ||
+                paymentOption === 'tabby' ||
+                paymentOption === 'mispay' ? (
+                <>
+                  <span className="text-base sm:text-lg">
+                    المتابعة للتقسيط عبر {BNPL_PARTNERS[paymentOption].nameAr}
+                  </span>
+                  <span className="text-xs font-medium opacity-80">
+                    4 دفعات بدون فوائد • {BNPL_PARTNERS[paymentOption].nameEn}
+                  </span>
+                </>
               ) : paymentCfg.enabled && paymentOption === 'online' ? (
                 <>
                   <span className="text-lg">الانتقال للدفع الإلكتروني الآمن</span>

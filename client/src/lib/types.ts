@@ -51,13 +51,26 @@ export interface SiteSettings {
   ownerTitle?: string;
   ownerMessage?: string;
   ownerImage?: string;
-  // Payment Gateway Settings (Moyasar)
+  // Payment Gateway Settings (Moyasar + BNPL Partners)
   paymentEnabled?: boolean;
   paymentMode?: 'test' | 'live';
   moyasarPublishableKey?: string;
   moyasarSecretKey?: string;
   hasMoyasarSecretKey?: boolean;
   allowPayLater?: boolean;
+  // Installment / BNPL Gateways (Tabby, Tamara, MISpay)
+  tamaraEnabled?: boolean;
+  tamaraApiToken?: string;
+  hasTamaraApiToken?: boolean;
+  tabbyEnabled?: boolean;
+  tabbyPublicKey?: string;
+  tabbySecretKey?: string;
+  hasTabbySecretKey?: boolean;
+  tabbyMerchantCode?: string;
+  mispayEnabled?: boolean;
+  mispayAppId?: string;
+  mispayAppSecret?: string;
+  hasMispayAppSecret?: boolean;
 }
 
 export interface Branch {
@@ -149,6 +162,7 @@ export interface HomeSectionsVisibility {
   travelRoutes: boolean;
   whyUs: boolean;
   howItWorks: boolean;
+  paymentPartners: boolean;
   testimonials: boolean;
   ctaBanner: boolean;
 }
