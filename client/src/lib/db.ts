@@ -1640,7 +1640,17 @@ export async function getHomeSectionsData(): Promise<HomeSectionsData> {
       if (rows && rows.length > 0 && rows[0].setting_value) {
         try {
           const parsed = JSON.parse(rows[0].setting_value);
-          return {
+          const rawBanner = parsed.vipBanner;
+          const isStaleVipBanner =
+            !rawBanner ||
+            rawBanner.title?.includes('نجوم السياحة') ||
+            rawBanner.title?.includes('20%') ||
+            rawBanner.ctaText?.includes('مجاناً');
+          const vipBanner = isStaleVipBanner
+            ? DEFAULT_HOME_SECTIONS_DATA.vipBanner
+            : { ...DEFAULT_HOME_SECTIONS_DATA.vipBanner, ...rawBanner };
+
+          const result: HomeSectionsData = {
             visibility: { ...DEFAULT_HOME_SECTIONS_DATA.visibility, ...(parsed.visibility || {}) },
             valueProps: Array.isArray(parsed.valueProps) ? parsed.valueProps : DEFAULT_HOME_SECTIONS_DATA.valueProps,
             stayTypes: Array.isArray(parsed.stayTypes) ? parsed.stayTypes : DEFAULT_HOME_SECTIONS_DATA.stayTypes,
@@ -1649,10 +1659,21 @@ export async function getHomeSectionsData(): Promise<HomeSectionsData> {
             popularStays: Array.isArray(parsed.popularStays) ? parsed.popularStays : DEFAULT_HOME_SECTIONS_DATA.popularStays,
             tripPlanner: Array.isArray(parsed.tripPlanner) ? parsed.tripPlanner : DEFAULT_HOME_SECTIONS_DATA.tripPlanner,
             travelRoutes: Array.isArray(parsed.travelRoutes) ? parsed.travelRoutes : DEFAULT_HOME_SECTIONS_DATA.travelRoutes,
-            vipBanner: { ...DEFAULT_HOME_SECTIONS_DATA.vipBanner, ...(parsed.vipBanner || {}) },
+            vipBanner,
             medicalDestinations: Array.isArray(parsed.medicalDestinations) ? parsed.medicalDestinations : DEFAULT_HOME_SECTIONS_DATA.medicalDestinations,
             medicalHero: { ...DEFAULT_HOME_SECTIONS_DATA.medicalHero, ...(parsed.medicalHero || {}) },
           };
+
+          if (isStaleVipBanner) {
+            p.query(
+              `INSERT INTO site_settings (setting_key, setting_value)
+               VALUES ('home_sections_config', ?)
+               ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
+              [JSON.stringify(result)],
+            ).catch(() => {});
+          }
+
+          return result;
         } catch (jsonErr) {
           console.warn('Failed to parse home_sections_config JSON, falling back:', jsonErr);
         }

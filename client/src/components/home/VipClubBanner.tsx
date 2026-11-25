@@ -7,13 +7,13 @@ import { Award, CheckCircle2, Crown, Gift, ShieldCheck, Sparkles, Star } from 'l
 import type { VipBannerConfig } from '@/lib/types';
 
 export default function VipClubBanner({ config }: { config?: VipBannerConfig }) {
-  const title = config?.title || 'سافر أكثر، واستمتع بمزايا فندقية وحصرية لا تضاهى';
+  const title = config?.title || 'انضم لنادي SA السياحي واستمتع بخصومات تصل إلى 40% - 50%';
   const subtitle =
     config?.subtitle ||
-    'انضم مجاناً إلى برنامج النخبة لنادي النجوم للسياحة واستفد فوراً من خصومات تبدأ من 10% إلى 20% على كافة حجوزاتك، مع ترقية مجانية للفلل والأجنحة، وخدمة كونسيرج واستقبال خاص بسيارات Range Rover الفارهة.';
-  const badge = config?.badge || 'برنامج الولاء ونادي النخبة';
-  const ctaText = config?.ctaText || 'انضم لنادي النجوم مجاناً الآن';
-  const ctaLink = config?.ctaLink || '/contact';
+    'عضوية بقيمة 100 ر.س للشخص الواحد تمنحك خصومات تصل إلى 40% - 50% على كافة حجوزاتك، مع ترقية مجانية للفلل والأجنحة، وخدمة كونسيرج واستقبال خاص بسيارات VIP.';
+  const badge = config?.badge || 'برنامج الولاء والامتيازات الحصرية';
+  const ctaText = config?.ctaText || 'اشترك الآن بـ 100 ر.س';
+  const ctaLink = config?.ctaLink || '/contact?subject=vip_club';
 
   return (
     <section className="relative overflow-hidden bg-navy-950 py-12 sm:py-16 text-white border-y border-white/5">
@@ -40,10 +40,10 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
                     <span className="relative inline-flex h-4 w-4 rounded-full bg-gold-500" />
                   </span>
                 </div>
-                <span className="font-display text-lg font-black text-white">نادي النجوم</span>
-                <span className="text-[10px] font-bold tracking-widest text-gold-400">SA STARS VIP</span>
+                <span className="font-display text-lg font-black text-white">نادي SA السياحي</span>
+                <span className="text-[10px] font-bold tracking-widest text-gold-400">SA TOURISM CLUB</span>
                 <span className="mt-2 rounded-full bg-gold-500/15 border border-gold-500/30 px-3 py-0.5 text-[10px] font-bold text-gold-300">
-                  عضوية مجانية دائمة
+                  100 ر.س للشخص الواحد
                 </span>
               </div>
             </div>
@@ -66,10 +66,10 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
               {/* 4 Benefit Pills */}
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-2">
                 {[
-                  { text: 'خصم فوري 10% إلى 20%', icon: Gift },
+                  { text: 'خصم يصل إلى 40% - 50%', icon: Gift },
+                  { text: 'عضوية بـ 100 ر.س للشخص', icon: Star },
                   { text: 'ترقية مجانية للفلل والأجنحة', icon: Award },
                   { text: 'استقبال خاص بسيارات VIP', icon: Crown },
-                  { text: 'تسجيل وصول مبكر ومغادرة متأخرة', icon: ShieldCheck },
                 ].map((b, i) => {
                   const BIcon = b.icon;
                   return (

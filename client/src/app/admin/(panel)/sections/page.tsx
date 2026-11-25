@@ -159,7 +159,7 @@ export default function AdminSectionsPage() {
     { key: 'weekendDeals', title: 'عروض عطلة نهاية الأسبوع (Deals)', desc: 'باقات مخفضة مع نسب الخصم وأسعار العروض', icon: Flame },
     { key: 'featuredPackages', title: 'الباقات السياحية الفاخرة المميزة', desc: 'قائمة الباقات الرئيسية المضافة في لوحة الباقات', icon: Package },
     { key: 'popularStays', title: 'بيوت وملاذات يفضلها الضيوف', desc: 'أماكن الإقامة الأعلى تقييماً من رواد الفخامة', icon: Star },
-    { key: 'vipClubBanner', title: 'بطاقة نادي نجوم السياحة VIP', desc: 'برنامج الولاء والامتيازات الحصرية والخصومات', icon: Crown },
+    { key: 'vipClubBanner', title: 'بطاقة نادي SA السياحي', desc: 'برنامج الولاء والامتيازات الحصرية والخصومات', icon: Crown },
     { key: 'medicalTourism', title: 'بوابة السياحة العلاجية والاستشفائية الدولية', desc: 'استقبال المرضى الدوليين، العلاج في المستشفيات المرجعية وبرامج النقاهة', icon: HeartPulse },
     { key: 'stats', title: 'إحصائيات وأرقام المنصة', desc: 'أرقام الضيوف والتجارب والتقييمات وخدمة الكونسيرج', icon: Award },
     { key: 'vipServices', title: 'خدمات كبار الشخصيات VIP', desc: 'طيران خاص، يخوت، سيارات رينج روفر، ومرشدون', icon: Gift },
@@ -235,7 +235,7 @@ export default function AdminSectionsPage() {
           { id: 'weekendDeals', label: 'عروض عطلة الأسبوع (4)', icon: Flame },
           { id: 'popularStays', label: 'بيوت وملاذات الضيوف (4)', icon: Star },
           { id: 'travelRoutes', label: 'مسارات التنقل', icon: Navigation },
-          { id: 'vipBanner', label: 'نادي النجوم VIP', icon: Crown },
+          { id: 'vipBanner', label: 'نادي SA السياحي', icon: Crown },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -1050,7 +1050,7 @@ export default function AdminSectionsPage() {
         <div className="rounded-3xl bg-white p-6 shadow-sm border border-slate-200 space-y-6">
           <div>
             <h2 className="font-display text-base font-black text-navy-950">
-              تعديل بانر نادي نجوم السياحة VIP (برنامج الولاء)
+              تعديل بانر نادي SA السياحي (برنامج الولاء)
             </h2>
             <p className="mt-1 text-xs text-slate-500">
               تحكم في عنوان ووصف ومزايا ورابط الانضمام لبطاقة عضوية النخبة.

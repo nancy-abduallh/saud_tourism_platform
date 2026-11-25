@@ -28,14 +28,19 @@ export default function ContactForm() {
 
   useEffect(() => {
     const branchParam = searchParams.get('branch');
-    if (branchParam) {
-      const match = BRANCH_OPTIONS.find((b) => b.includes(branchParam) || branchParam.includes(b));
-      if (match) {
-        setF((prev) => ({ ...prev, branch: match }));
-      } else {
-        setF((prev) => ({ ...prev, branch: branchParam }));
+    const subjectParam = searchParams.get('subject');
+    setF((prev) => {
+      const next = { ...prev };
+      if (branchParam) {
+        const match = BRANCH_OPTIONS.find((b) => b.includes(branchParam) || branchParam.includes(b));
+        next.branch = match || branchParam;
       }
-    }
+      if (subjectParam === 'vip_club' && !prev.message) {
+        next.message =
+          'أرغب بالاشتراك في عضوية نادي SA السياحي بقيمة 100 ر.س للشخص الواحد والاستفادة من خصومات تصل إلى 40% - 50%.';
+      }
+      return next;
+    });
   }, [searchParams]);
 
   async function submit(e: React.FormEvent) {
