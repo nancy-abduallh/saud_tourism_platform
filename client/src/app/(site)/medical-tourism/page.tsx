@@ -36,7 +36,7 @@ import { DEFAULT_PACKAGES, MEDICAL_PACKAGE_SLUGS_BY_DEST } from '@/lib/default-d
 import { MEDICAL_FACILITIES, FACILITY_TYPE_LABEL } from '@/lib/medical-directory';
 import { formatPrice } from '@/lib/format';
 import { EASE } from '@/lib/motion';
-import { BNPL_PARTNERS_LIST, splitIntoInstallments } from '@/lib/payment-partners';
+import { BNPL_PARTNERS_LIST, INSTANT_PAYMENT_LOGOS, splitIntoInstallments } from '@/lib/payment-partners';
 import type { PackageSummary } from '@/lib/types';
 
 interface MedicalDestination {
@@ -1177,14 +1177,20 @@ export default function MedicalTourismPage() {
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, paymentPreference: 'دفع فوري (مدى / Apple Pay / بطاقة)' })}
-                          className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-right transition cursor-pointer ${
+                          className={`flex flex-col items-start gap-1 rounded-xl border px-2.5 py-2 text-right transition cursor-pointer ${
                             formData.paymentPreference.includes('مدى')
                               ? 'border-gold-500 bg-gold-50 ring-1 ring-gold-400 text-navy-950 font-black'
                               : 'border-slate-200 bg-white text-slate-700 hover:border-gold-300'
                           }`}
                         >
-                          <CreditCard size={15} className="text-gold-600 shrink-0" />
-                          <span className="text-[11px]">مدى / Apple Pay / فيزا</span>
+                          <div className="flex flex-wrap items-center gap-1">
+                            {INSTANT_PAYMENT_LOGOS.slice(0, 3).map((m) => (
+                              <span key={m.id} className="inline-flex h-5 items-center rounded border border-slate-200 bg-white px-1 py-0.5">
+                                <img src={m.logo} alt={m.nameAr} className="h-3.5 w-auto object-contain" />
+                              </span>
+                            ))}
+                          </div>
+                          <span className="text-[10.5px] leading-tight">مدى / Apple Pay / فيزا</span>
                         </button>
                         <button
                           type="button"

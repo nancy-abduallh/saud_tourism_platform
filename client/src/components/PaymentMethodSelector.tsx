@@ -4,6 +4,7 @@ import { CreditCard, Sparkles } from 'lucide-react';
 import { formatPrice } from '@/lib/format';
 import {
   BNPL_PARTNERS_LIST,
+  INSTANT_PAYMENT_LOGOS,
   splitIntoInstallments,
   type PaymentConfigResponse,
   type PaymentOption,
@@ -76,6 +77,13 @@ export default function PaymentMethodSelector({
                 <span>{onlineLabel}</span>
               </span>
               <span className="mt-1 text-[10px] text-white/60 leading-snug">{onlineSubtitle}</span>
+              <div className="mt-2 flex flex-wrap items-center gap-1">
+                {INSTANT_PAYMENT_LOGOS.map((m) => (
+                  <span key={m.id} className="inline-flex h-5 items-center rounded bg-white px-1.5 py-0.5">
+                    <img src={m.logo} alt={m.nameAr} className="h-3.5 w-auto object-contain" />
+                  </span>
+                ))}
+              </div>
             </button>
           )}
 

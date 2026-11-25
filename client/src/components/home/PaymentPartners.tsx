@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { formatPrice } from '@/lib/format';
 import { EASE } from '@/lib/motion';
-import { BNPL_PARTNERS_LIST, splitIntoInstallments } from '@/lib/payment-partners';
+import { BNPL_PARTNERS_LIST, INSTANT_PAYMENT_LOGOS, splitIntoInstallments } from '@/lib/payment-partners';
 
 const SAMPLE_AMOUNTS = [
   { title: 'عضوية النادي', subtitle: 'سعر الفرد', amount: 100 },
@@ -301,18 +301,22 @@ export default function PaymentPartners() {
 
               {/* Supported Instant Cards */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
-                {[
-                  { name: 'مدى mada', sub: 'بطاقات البنوك السعودية' },
-                  { name: 'Apple Pay', sub: 'دفع سريع بلمسة واحدة' },
-                  { name: 'VISA', sub: 'ائتمانية وخصم مباشر' },
-                  { name: 'Mastercard', sub: 'قبول عالمي فوري' },
-                ].map((c) => (
+                {INSTANT_PAYMENT_LOGOS.map((c) => (
                   <div
-                    key={c.name}
-                    className="rounded-xl border border-white/10 bg-navy-950/60 px-3 py-2.5"
+                    key={c.id}
+                    className="rounded-xl border border-white/15 bg-navy-950/65 p-2.5 flex flex-col justify-between gap-2"
                   >
-                    <div className="text-xs font-black text-gold-300">{c.name}</div>
-                    <div className="text-[10px] text-white/60">{c.sub}</div>
+                    <div className="flex h-10 sm:h-11 w-full items-center justify-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+                      <img
+                        src={c.logo}
+                        alt={c.nameAr}
+                        className="max-h-7 sm:max-h-8 w-auto object-contain"
+                      />
+                    </div>
+                    <div className="text-center">
+                      <div className="text-[11px] font-black text-gold-300">{c.nameAr}</div>
+                      <div className="text-[10px] text-white/65">{c.subtitle}</div>
+                    </div>
                   </div>
                 ))}
               </div>

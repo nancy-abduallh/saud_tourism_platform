@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/client-api';
 import { formatPrice } from '@/lib/format';
+import { INSTANT_PAYMENT_LOGOS } from '@/lib/payment-partners';
 
 declare global {
   interface Window {
@@ -197,13 +198,14 @@ export default function MoyasarCheckout({
       </div>
 
       {/* Supported Saudi Payment Badges */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {['mada مدى', 'VISA', 'Mastercard', 'Apple Pay'].map((brand) => (
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {INSTANT_PAYMENT_LOGOS.map((brand) => (
           <span
-            key={brand}
-            className="rounded-md bg-white px-2.5 py-1 text-[10px] font-black text-navy-950 shadow-sm"
+            key={brand.id}
+            className="inline-flex h-8 items-center justify-center rounded-lg bg-white px-2.5 py-1 shadow-sm"
+            title={brand.nameAr}
           >
-            {brand}
+            <img src={brand.logo} alt={brand.nameAr} className="h-5 w-auto object-contain" />
           </span>
         ))}
       </div>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 56" fill="none">
+  <circle cx="30" cy="28" r="17" fill="#EB001B"/>
+  <circle cx="51" cy="28" r="17" fill="#F79E1B"/>
+  <path d="M40.5 14.5C36.6 17.6 34 22.5 34 28C34 33.5 36.6 38.4 40.5 41.5C44.4 38.4 47 33.5 47 28C47 22.5 44.4 17.6 40.5 14.5Z" fill="#FF5F00"/>
+  <text x="76" y="33.5" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="-0.3" fill="#1A1F36">mastercard</text>
+</svg>

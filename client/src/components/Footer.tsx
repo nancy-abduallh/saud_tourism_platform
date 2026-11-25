@@ -19,6 +19,7 @@ import {
 import clsx from 'clsx';
 import NewsletterForm from './NewsletterForm';
 import { DEFAULT_SETTINGS } from '@/lib/default-data';
+import { BNPL_PARTNERS_LIST, INSTANT_PAYMENT_LOGOS } from '@/lib/payment-partners';
 import type { SiteSettings } from '@/lib/types';
 
 const TikTokIcon = ({ size = 18 }: { size?: number }) => (
@@ -247,25 +248,34 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
 
             {/* Payment Methods & Partners */}
             <div>
-              <div className="text-[11px] font-bold text-white/50 mb-2.5">
+              <div className="text-[11px] font-bold text-white/55 mb-2.5">
                 شركاء ووسائل الدفع والتقسيط المعتمدة:
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm" title="تمارا - تقسيط 4 دفعات">
-                  <img src="/images/partners/tamara.jpg" alt="Tamara تمارا" className="h-6 sm:h-7 w-auto object-contain" />
-                </span>
-                <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm" title="تابي - تقسيط 4 دفعات">
-                  <img src="/images/partners/tabby.jpg" alt="Tabby تابي" className="h-6 sm:h-7 w-auto object-contain" />
-                </span>
-                <span className="inline-flex items-center rounded-lg bg-[#6222D0] px-2.5 py-1.5 shadow-sm" title="MISpay - تقسيط مرن">
-                  <img src="/images/partners/mispay.png" alt="MISpay" className="h-6 sm:h-7 w-auto object-contain" />
-                </span>
-                {['mada', 'VISA', 'Mastercard', 'Apple Pay'].map((p) => (
+              <div className="flex flex-wrap items-center gap-2">
+                {BNPL_PARTNERS_LIST.map((partner) => (
                   <span
-                    key={p}
-                    className="rounded-lg bg-white/95 px-2.5 py-1 text-navy-950 font-black shadow-sm"
+                    key={partner.id}
+                    className={`inline-flex h-8 sm:h-9 items-center justify-center rounded-lg px-2.5 py-1.5 shadow-sm border border-white/10 ${partner.logoBgClass}`}
+                    title={`${partner.nameAr} - ${partner.tagline}`}
                   >
-                    {p}
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.nameAr} ${partner.nameEn}`}
+                      className="h-5 sm:h-6 w-auto object-contain"
+                    />
+                  </span>
+                ))}
+                {INSTANT_PAYMENT_LOGOS.map((method) => (
+                  <span
+                    key={method.id}
+                    className="inline-flex h-8 sm:h-9 items-center justify-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm border border-white/10"
+                    title={method.nameAr}
+                  >
+                    <img
+                      src={method.logo}
+                      alt={method.nameAr}
+                      className="h-5 sm:h-6 w-auto object-contain"
+                    />
                   </span>
                 ))}
               </div>

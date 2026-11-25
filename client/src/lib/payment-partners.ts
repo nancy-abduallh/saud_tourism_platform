@@ -84,6 +84,45 @@ export const BNPL_PARTNERS_LIST: BnplProviderMeta[] = [
   BNPL_PARTNERS.mispay,
 ];
 
+export interface InstantPaymentMethodLogo {
+  id: 'mada' | 'apple-pay' | 'visa' | 'mastercard';
+  name: string;
+  nameAr: string;
+  subtitle: string;
+  logo: string;
+}
+
+export const INSTANT_PAYMENT_LOGOS: InstantPaymentMethodLogo[] = [
+  {
+    id: 'mada',
+    name: 'mada',
+    nameAr: 'مدى mada',
+    subtitle: 'بطاقات البنوك السعودية',
+    logo: '/images/partners/mada.svg',
+  },
+  {
+    id: 'apple-pay',
+    name: 'Apple Pay',
+    nameAr: 'Apple Pay',
+    subtitle: 'دفع سريع بلمسة واحدة',
+    logo: '/images/partners/apple-pay.svg',
+  },
+  {
+    id: 'visa',
+    name: 'VISA',
+    nameAr: 'VISA',
+    subtitle: 'ائتمانية وخصم مباشر',
+    logo: '/images/partners/visa.svg',
+  },
+  {
+    id: 'mastercard',
+    name: 'Mastercard',
+    nameAr: 'Mastercard',
+    subtitle: 'قبول عالمي فوري',
+    logo: '/images/partners/mastercard.svg',
+  },
+];
+
 export const PAYMENT_GATEWAY_LABEL: Record<string, string> = {
   moyasar: 'ميسر (مدى / Apple Pay / بطاقة)',
   moyasar_test: 'ميسر التجريبي',
