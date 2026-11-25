@@ -30,7 +30,9 @@ import {
   Wind,
 } from 'lucide-react';
 import PackageCard from '@/components/PackageCard';
+import MedicalDirectorySection, { type SelectedProcedureBooking } from '@/components/MedicalDirectorySection';
 import { DEFAULT_PACKAGES, MEDICAL_PACKAGE_SLUGS_BY_DEST } from '@/lib/default-data';
+import { MEDICAL_FACILITIES, FACILITY_TYPE_LABEL } from '@/lib/medical-directory';
 import { formatPrice } from '@/lib/format';
 import type { PackageSummary } from '@/lib/types';
 
@@ -260,6 +262,8 @@ export default function MedicalTourismPage() {
   const [loading, setLoading] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [pkgFilterDest, setPkgFilterDest] = useState<string>('all');
+  const [directoryRegion, setDirectoryRegion] = useState<string>('all');
+  const [selectedMedicalProc, setSelectedMedicalProc] = useState<SelectedProcedureBooking | null>(null);
   const [wellnessPackages, setWellnessPackages] = useState<PackageSummary[]>(
     () => DEFAULT_PACKAGES.filter((p) => p.category === 'WELLNESS'),
   );
@@ -309,6 +313,29 @@ export default function MedicalTourismPage() {
   const handleSelectDestination = (destId: string) => {
     setSelectedDestination(destId);
     setFormData((prev) => ({ ...prev, destination: destId }));
+    const formEl = document.getElementById('booking-form-section');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleJumpToRegionDirectory = (regionId: string) => {
+    setDirectoryRegion(regionId);
+    const dirEl = document.getElementById('medical-directory');
+    if (dirEl) {
+      dirEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectProcedure = (sel: SelectedProcedureBooking) => {
+    setSelectedMedicalProc(sel);
+    setSelectedDestination(sel.regionId);
+    setFormData((prev) => ({
+      ...prev,
+      destination: sel.regionId,
+      experienceType: `${sel.procedureName} — ${sel.facilityName}`,
+      notes: `المنشأة: ${sel.facilityName} (${sel.city}) | الإجراء الطبي: ${sel.procedureName} | التكلفة التقديرية: ${formatPrice(sel.priceSar)}`,
+    }));
     const formEl = document.getElementById('booking-form-section');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth' });
@@ -451,12 +478,20 @@ export default function MedicalTourismPage() {
               {d.name}
             </button>
           ))}
-          <a
-            href="#how-to-book"
-            className="shrink-0 rounded-xl bg-navy-900 text-gold-300 px-3.5 py-1.5 text-xs font-bold hover:bg-navy-950 transition-colors mr-auto"
-          >
-            كيفية الحجز ←
-          </a>
+          <div className="shrink-0 flex items-center gap-2 mr-auto">
+            <a
+              href="#medical-directory"
+              className="shrink-0 rounded-xl border border-gold-400 bg-gold-50 text-navy-950 px-3.5 py-1.5 text-xs font-black hover:bg-gold-100 transition-colors"
+            >
+              المستشفيات والمراكز والأسعار
+            </a>
+            <a
+              href="#how-to-book"
+              className="shrink-0 rounded-xl bg-navy-900 text-gold-300 px-3.5 py-1.5 text-xs font-bold hover:bg-navy-950 transition-colors"
+            >
+              كيفية الحجز ←
+            </a>
+          </div>
         </div>
       </section>
 
@@ -607,6 +642,50 @@ export default function MedicalTourismPage() {
                         <span>استشارة واتساب سريعة</span>
                       </a>
                     </div>
+
+                    {/* Facilities & Medical Centers in this Destination */}
+                    {(() => {
+                      const regionFacilities = MEDICAL_FACILITIES.filter((f) => f.regionId === dest.id);
+                      if (regionFacilities.length === 0) return null;
+                      return (
+                        <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span className="font-extrabold text-navy-950">
+                              🏥 المستشفيات والمراكز الطبية في {dest.name} ({regionFacilities.length} منشأة):
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleJumpToRegionDirectory(dest.id)}
+                              className="font-black text-gold-700 hover:underline cursor-pointer"
+                            >
+                              عرض الجميع والتكاليف ←
+                            </button>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {regionFacilities.slice(0, 4).map((rf) => (
+                              <button
+                                key={rf.id}
+                                type="button"
+                                onClick={() => handleJumpToRegionDirectory(dest.id)}
+                                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-gold-400 hover:text-navy-950 transition cursor-pointer"
+                                title={FACILITY_TYPE_LABEL[rf.type]}
+                              >
+                                {rf.name}
+                              </button>
+                            ))}
+                            {regionFacilities.length > 4 && (
+                              <button
+                                type="button"
+                                onClick={() => handleJumpToRegionDirectory(dest.id)}
+                                className="rounded-lg bg-navy-900 px-2.5 py-1 text-[11px] font-bold text-gold-300 cursor-pointer"
+                              >
+                                +{regionFacilities.length - 4} مراكز ومستشفيات أخرى
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </motion.div>
               );
@@ -614,6 +693,14 @@ export default function MedicalTourismPage() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Medical Directory: Hospitals, Centers & Procedure Costs */}
+      <MedicalDirectorySection
+        activeRegion={directoryRegion}
+        onRegionChange={setDirectoryRegion}
+        onSelectProcedure={handleSelectProcedure}
+        whatsappPhone={whatsappPhone}
+      />
 
       {/* Curated Wellness & Medical Packages Showcase */}
       <section id="wellness-packages" className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200">
@@ -835,7 +922,10 @@ export default function MedicalTourismPage() {
                       </a>
                       <button
                         type="button"
-                        onClick={() => setSubmitted(false)}
+                        onClick={() => {
+                          setSubmitted(false);
+                          setSelectedMedicalProc(null);
+                        }}
                         className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
                       >
                         إرسال طلب لوجهة أخرى
@@ -856,6 +946,18 @@ export default function MedicalTourismPage() {
                     {errorMessage && (
                       <div className="rounded-xl bg-red-50 p-3 text-xs font-bold text-red-700 border border-red-200">
                         {errorMessage}
+                      </div>
+                    )}
+
+                    {selectedMedicalProc && (
+                      <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-xs space-y-1">
+                        <div className="flex items-center justify-between font-black text-emerald-900">
+                          <span>✓ الإجراء والمنشأة الطبية المختارة:</span>
+                          <span className="text-gold-800">{formatPrice(selectedMedicalProc.priceSar)} (تقديري)</span>
+                        </div>
+                        <div className="font-bold text-navy-950">
+                          {selectedMedicalProc.procedureName} — {selectedMedicalProc.facilityName} ({selectedMedicalProc.city})
+                        </div>
                       </div>
                     )}
 
@@ -948,9 +1050,19 @@ export default function MedicalTourismPage() {
                       <label className="label">نوع الرعاية أو التجربة المفضلة</label>
                       <select
                         value={formData.experienceType}
-                        onChange={(e) => setFormData({ ...formData, experienceType: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, experienceType: e.target.value });
+                          if (!selectedMedicalProc || e.target.value !== `${selectedMedicalProc.procedureName} — ${selectedMedicalProc.facilityName}`) {
+                            setSelectedMedicalProc(null);
+                          }
+                        }}
                         className="field"
                       >
+                        {selectedMedicalProc && (
+                          <option value={`${selectedMedicalProc.procedureName} — ${selectedMedicalProc.facilityName}`}>
+                            {selectedMedicalProc.procedureName} — {selectedMedicalProc.facilityName} ({formatPrice(selectedMedicalProc.priceSar)})
+                          </option>
+                        )}
                         <option value="استرخاء وهواء جبلي طبيعي (أبها / الطائف)">استرخاء وهواء جبلي طبيعي (أبها / الطائف)</option>
                         <option value="يوغا وعلاجات سبا شاطئية (ساحل البحر الأحمر)">يوغا وعلاجات سبا شاطئية (ساحل البحر الأحمر)</option>
                         <option value="ينابيع حارة وحمامات طينية واستشفاء جسدي (الأحساء)">ينابيع حارة وحمامات طينية واستشفاء جسدي (الأحساء)</option>
