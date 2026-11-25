@@ -1052,13 +1052,16 @@ export async function getBookingByReference(reference: string): Promise<BookingR
       );
       if (rows && rows.length > 0) {
         const b = rows[0];
+        const isClub = typeof b.notes === 'string' && b.notes.includes('[اشتراك عضوية نادي SA السياحي]');
         const fallbackPkg = DEFAULT_PACKAGES.find((pk) => pk.id === Number(b.packageId));
         return {
           ...b,
           vipAddon: Boolean(b.vipAddon),
           paymentStatus: b.paymentStatus || 'UNPAID',
-          packageTitle: b.packageTitle || fallbackPkg?.title || 'باقة سياحية فاخرة',
-          packageSlug: b.packageSlug || fallbackPkg?.slug,
+          packageTitle: isClub
+            ? 'عضوية نادي SA السياحي (خصومات 40% - 50%)'
+            : b.packageTitle || fallbackPkg?.title || 'باقة سياحية فاخرة',
+          packageSlug: isClub ? 'club' : b.packageSlug || fallbackPkg?.slug,
         };
       }
     } catch (e) {
@@ -1156,12 +1159,22 @@ export async function getAllBookingsAdmin() {
         ORDER BY b.created_at DESC
       `);
       if (rows && rows.length > 0) {
-        return rows.map((b) => ({
-          ...b,
-          vipAddon: Boolean(b.vipAddon),
-          paymentStatus: b.paymentStatus || 'UNPAID',
-          package: { title: b.packageTitle },
-        }));
+        return rows.map((b) => {
+          const isClub = typeof b.notes === 'string' && b.notes.includes('[اشتراك عضوية نادي SA السياحي]');
+          const isMedical = typeof b.notes === 'string' && b.notes.includes('سياحة علاجية');
+          return {
+            ...b,
+            vipAddon: Boolean(b.vipAddon),
+            paymentStatus: b.paymentStatus || 'UNPAID',
+            package: {
+              title: isClub
+                ? '👑 عضوية نادي SA السياحي'
+                : isMedical
+                  ? '🌿 سياحة علاجية واستشفاء'
+                  : b.packageTitle,
+            },
+          };
+        });
       }
     } catch (e) {
       console.error('getAllBookingsAdmin error:', e);
@@ -1645,7 +1658,9 @@ export async function getHomeSectionsData(): Promise<HomeSectionsData> {
             !rawBanner ||
             rawBanner.title?.includes('نجوم السياحة') ||
             rawBanner.title?.includes('20%') ||
-            rawBanner.ctaText?.includes('مجاناً');
+            rawBanner.ctaText?.includes('مجاناً') ||
+            rawBanner.ctaLink === '/contact?subject=vip_club' ||
+            rawBanner.ctaLink === '/contact';
           const vipBanner = isStaleVipBanner
             ? DEFAULT_HOME_SECTIONS_DATA.vipBanner
             : { ...DEFAULT_HOME_SECTIONS_DATA.vipBanner, ...rawBanner };

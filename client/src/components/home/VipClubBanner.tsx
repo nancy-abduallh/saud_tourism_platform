@@ -13,7 +13,8 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
     'عضوية بقيمة 100 ر.س للشخص الواحد تمنحك خصومات تصل إلى 40% - 50% على كافة حجوزاتك، مع ترقية مجانية للفلل والأجنحة، وخدمة كونسيرج واستقبال خاص بسيارات VIP.';
   const badge = config?.badge || 'برنامج الولاء والامتيازات الحصرية';
   const ctaText = config?.ctaText || 'اشترك الآن بـ 100 ر.س';
-  const ctaLink = config?.ctaLink || '/contact?subject=vip_club';
+  const rawCtaLink = config?.ctaLink || '/club';
+  const ctaLink = rawCtaLink.startsWith('/contact') ? '/club' : rawCtaLink;
 
   return (
     <section className="relative overflow-hidden bg-navy-950 py-12 sm:py-16 text-white border-y border-white/5">
@@ -95,7 +96,7 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
                 </Link>
 
                 <Link
-                  href="/#vip"
+                  href="/club#benefits"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-xs font-bold text-white transition-all hover:bg-white/10 hover:border-gold-500/40"
                 >
                   <span>استكشف مزايا العضوية VIP</span>

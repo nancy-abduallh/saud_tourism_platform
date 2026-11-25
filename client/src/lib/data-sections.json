@@ -659,9 +659,9 @@
       }
     ],
     "ctaText": "اشترك الآن بـ 100 ر.س",
-    "ctaLink": "/contact?subject=vip_club",
-    "secondaryCtaText": "تسجيل الدخول للأعضاء",
-    "secondaryCtaLink": "/contact"
+    "ctaLink": "/club",
+    "secondaryCtaText": "مزايا العضوية 40% - 50%",
+    "secondaryCtaLink": "/club#benefits"
   },
   "medicalDestinations": [
     {

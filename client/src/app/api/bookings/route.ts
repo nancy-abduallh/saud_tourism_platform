@@ -3,6 +3,8 @@ import { createBookingRecord, getMoyasarServerConfig, getPackages } from '@/lib/
 import { DEFAULT_PACKAGES } from '@/lib/default-data';
 import { VIP_ADDON_PRICE } from '@/lib/format';
 
+const CLUB_MEMBERSHIP_PRICE_SAR = 100;
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -17,6 +19,7 @@ export async function POST(req: NextRequest) {
       notes,
       totalSar,
       paymentOption = 'online',
+      bookingType,
     } = body;
 
     if (!fullName || !phone || !email) {
@@ -26,17 +29,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const reference = 'SA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const isClubMembership = bookingType === 'club_membership';
+    const reference =
+      (isClubMembership ? 'SAC-' : 'SA-') +
+      Math.random().toString(36).substring(2, 8).toUpperCase();
     const safeGuests = Math.max(1, Math.min(30, Number(guests) || 1));
 
     const isMedicalInquiry =
-      Number(totalSar) === 0 && typeof notes === 'string' && notes.includes('سياحة علاجية');
+      !isClubMembership &&
+      Number(totalSar) === 0 &&
+      typeof notes === 'string' &&
+      notes.includes('سياحة علاجية');
 
     let computedTotal = 0;
     let packageTitle = 'باقة سياحية فاخرة';
     let packageSlug = '';
+    let finalNotes = notes ? String(notes).trim() : null;
 
-    if (!isMedicalInquiry) {
+    if (isClubMembership) {
+      computedTotal = CLUB_MEMBERSHIP_PRICE_SAR * safeGuests;
+      packageTitle = 'عضوية نادي SA السياحي (خصومات 40% - 50%)';
+      packageSlug = 'club';
+      const clubTag = `[اشتراك عضوية نادي SA السياحي] عدد الأفراد: ${safeGuests} × ${CLUB_MEMBERSHIP_PRICE_SAR} ر.س`;
+      finalNotes = finalNotes ? `${clubTag} | ${finalNotes}` : clubTag;
+    } else if (!isMedicalInquiry) {
       const allPackages = await getPackages().catch(() => DEFAULT_PACKAGES);
       const pkg =
         allPackages.find((p) => p.id === Number(packageId)) ||
@@ -66,7 +82,7 @@ export async function POST(req: NextRequest) {
       startDate: startDate || new Date().toISOString().split('T')[0],
       guests: safeGuests,
       vipAddon: Boolean(vipAddon),
-      notes: notes ? String(notes).trim() : null,
+      notes: finalNotes,
       totalSar: computedTotal,
       paymentGateway: isOnlinePayment ? 'moyasar' : 'concierge',
       paymentStatus: isOnlinePayment ? 'PENDING' : 'UNPAID',
