@@ -118,11 +118,11 @@ export default function MedicalDirectorySection({
 
   const filterBody = (
     <div className="grid gap-4 lg:grid-cols-12 pt-3 border-t border-white/10">
-      <div className="lg:col-span-5">
+      <div className="min-w-0 lg:col-span-5">
         <div className="mb-2 text-[11px] sm:text-xs font-bold text-white/80 flex items-center gap-1.5">
           <Building2 size={13} className="text-gold-400" /> نوع المنشأة الطبية:
         </div>
-        <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5">
+        <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5 max-w-full">
           {(
             [
               { id: 'all', label: 'الكل' },
@@ -150,11 +150,11 @@ export default function MedicalDirectorySection({
         </div>
       </div>
 
-      <div className="lg:col-span-7">
+      <div className="min-w-0 lg:col-span-7">
         <div className="mb-2 text-[11px] sm:text-xs font-bold text-white/80 flex items-center gap-1.5">
           <Stethoscope size={13} className="text-gold-400" /> التخصص أو الإجراء الطبي:
         </div>
-        <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5">
+        <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5 max-w-full">
           {QUICK_PROCEDURE_FILTERS.map((spec) => (
             <button
               key={spec}
@@ -180,7 +180,7 @@ export default function MedicalDirectorySection({
   return (
     <section
       id="medical-directory"
-      className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20 bg-white border-t border-slate-200"
+      className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20 bg-white border-t border-slate-200 overflow-x-clip"
     >
       <div className="container-x">
         {/* Header & Riyadh KPIs */}
@@ -269,9 +269,9 @@ export default function MedicalDirectorySection({
           </div>
 
           {/* Quick Search Example Chips — Horizontal scrollable ribbon on mobile, wrapped on desktop */}
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-[11px] min-w-0 max-w-full">
             <span className="text-gold-300 font-bold shrink-0">بحث سريع:</span>
-            <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5">
+            <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5 min-w-0 flex-1">
               {SEARCH_EXAMPLES.map((ex) => (
                 <button
                   key={ex}
@@ -296,11 +296,11 @@ export default function MedicalDirectorySection({
           </div>
 
           {/* Region Filter Tabs — Horizontal scrollable ribbon on mobile */}
-          <div className="border-t border-white/10 pt-3.5">
+          <div className="border-t border-white/10 pt-3.5 min-w-0 max-w-full">
             <div className="mb-2 text-[11px] sm:text-xs font-bold text-gold-300 flex items-center gap-1.5">
               <MapPin size={13} /> تصفية حسب المنطقة / الوجهة:
             </div>
-            <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 sm:gap-2 pb-0.5">
+            <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 sm:gap-2 pb-0.5 max-w-full">
               {REGION_TABS.map((r) => (
                 <button
                   key={r.id}
@@ -470,7 +470,7 @@ function FacilityCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-20px' }}
       transition={{ duration: 0.35, delay: Math.min((index % 6) * 0.04, 0.2), ease: EASE }}
-      className="flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm hover:border-gold-400 hover:shadow-xl transition-all"
+      className="min-w-0 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm hover:border-gold-400 hover:shadow-xl transition-all"
     >
       <div>
         {/* Top Meta Badges */}

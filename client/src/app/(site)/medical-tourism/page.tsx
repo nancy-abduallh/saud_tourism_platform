@@ -391,7 +391,7 @@ export default function MedicalTourismPage() {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen text-navy-950 pb-28 md:pb-20">
+    <div className="bg-slate-50 min-h-screen text-navy-950 pb-28 md:pb-20 overflow-x-clip max-w-full">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-navy-950 min-h-[460px] sm:min-h-[560px] lg:min-h-[620px] pt-20 pb-12 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 flex flex-col justify-center items-center text-white">
         {/* Background Image Container: reveals the whole landscape with a balanced black overlay */}
@@ -505,11 +505,11 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* Quick Navigation Anchor Bar (sticky flush under fixed h-16 mobile / h-20 desktop header) */}
-      <section className="sticky top-16 md:top-20 z-30 border-y border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="container-x py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+      <section className="sticky top-16 md:top-20 z-30 border-y border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm overflow-x-clip">
+        <div className="container-x py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
           {/* Destinations Horizontal Scroller */}
           <div
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll flex-1"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll min-w-0 w-full sm:flex-1"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             <span className="text-[11px] font-bold text-slate-500 shrink-0 ml-1">الوجهات:</span>
@@ -528,23 +528,23 @@ export default function MedicalTourismPage() {
             ))}
           </div>
 
-          {/* Quick Page Section Links (always accessible on mobile without scrolling off-screen) */}
-          <div className="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
+          {/* Quick Page Section Links (never overflows on 320px-375px screens) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll shrink-0 max-w-full">
             <a
               href="#medical-directory"
-              className="text-center rounded-xl border border-gold-400 bg-gold-50 text-navy-950 px-2.5 sm:px-3.5 py-1.5 text-[10.5px] sm:text-xs font-black hover:bg-gold-100 transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-none text-center rounded-xl border border-gold-400 bg-gold-50 text-navy-950 px-2.5 sm:px-3.5 py-1.5 text-[10.5px] sm:text-xs font-black hover:bg-gold-100 transition-colors whitespace-nowrap"
             >
               المستشفيات والأسعار
             </a>
             <a
               href="#wellness-packages"
-              className="text-center rounded-xl border border-slate-200 bg-slate-50 text-navy-950 px-2.5 sm:px-3 py-1.5 text-[10.5px] sm:text-xs font-bold hover:border-gold-400 transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-none text-center rounded-xl border border-slate-200 bg-slate-50 text-navy-950 px-2.5 sm:px-3 py-1.5 text-[10.5px] sm:text-xs font-bold hover:border-gold-400 transition-colors whitespace-nowrap"
             >
               الباقات
             </a>
             <a
               href="#booking-form-section"
-              className="text-center rounded-xl bg-navy-900 text-gold-300 px-2.5 sm:px-3.5 py-1.5 text-[10.5px] sm:text-xs font-bold hover:bg-navy-950 transition-colors whitespace-nowrap"
+              className="flex-1 sm:flex-none text-center rounded-xl bg-navy-900 text-gold-300 px-2.5 sm:px-3.5 py-1.5 text-[10.5px] sm:text-xs font-bold hover:bg-navy-950 transition-colors whitespace-nowrap"
             >
               احجز الآن ←
             </a>
@@ -553,7 +553,7 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* 7 Medical & Wellness Destinations Detailed Section */}
-      <section id="destinations-grid" className="scroll-mt-32 md:scroll-mt-24 py-10 sm:py-20">
+      <section id="destinations-grid" className="scroll-mt-32 md:scroll-mt-24 py-10 sm:py-20 overflow-x-clip">
         <div className="container-x">
           <div className="mb-8 sm:mb-14 text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-50 px-3.5 py-1 text-[11px] sm:text-xs font-bold text-gold-800">
@@ -590,7 +590,7 @@ export default function MedicalTourismPage() {
                   }`}
                 >
                   {/* Image Column */}
-                  <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div className={`min-w-0 lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-slate-100 shadow-md group">
                       <img
                         src={dest.image}
@@ -619,7 +619,7 @@ export default function MedicalTourismPage() {
                   </div>
 
                   {/* Content Column */}
-                  <div className={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div className={`min-w-0 lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                     <h3 className="font-display text-lg sm:text-3xl font-black text-navy-950 leading-snug">
                       {dest.name} — <span className="text-gold-700">{dest.title}</span>
                     </h3>
@@ -719,7 +719,7 @@ export default function MedicalTourismPage() {
                               عرض التكاليف ←
                             </button>
                           </div>
-                          <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5">
+                          <div className="flex overflow-x-auto no-scrollbar touch-scroll sm:flex-wrap gap-1.5 pb-0.5 max-w-full min-w-0">
                             {regionFacilities.slice(0, 4).map((rf) => (
                               <button
                                 key={rf.id}
@@ -761,7 +761,7 @@ export default function MedicalTourismPage() {
       />
 
       {/* Curated Wellness & Medical Packages Showcase */}
-      <section id="wellness-packages" className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20 bg-slate-100/70 border-t border-slate-200">
+      <section id="wellness-packages" className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20 bg-slate-100/70 border-t border-slate-200 overflow-x-clip">
         <div className="container-x">
           <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -813,7 +813,7 @@ export default function MedicalTourismPage() {
             ))}
           </div>
 
-          <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 touch-scroll">
+          <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-3 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 touch-scroll max-w-full">
             {(pkgFilterDest === 'all'
               ? wellnessPackages
               : wellnessPackages.filter((pkg) => {
@@ -821,7 +821,7 @@ export default function MedicalTourismPage() {
                   return mapped.includes(pkg.slug) || pkg.destination.slug === pkgFilterDest;
                 })
             ).map((pkg) => (
-              <div key={pkg.id} className="w-[84vw] max-w-[310px] shrink-0 sm:w-auto sm:max-w-none snap-center">
+              <div key={pkg.id} className="w-[80vw] max-w-[300px] shrink-0 sm:w-auto sm:max-w-none snap-center">
                 <PackageCard pkg={pkg} />
               </div>
             ))}
@@ -890,11 +890,11 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* Booking Form & Concierge Assistance Section */}
-      <section id="booking-form-section" className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20">
+      <section id="booking-form-section" className="scroll-mt-32 md:scroll-mt-24 py-12 sm:py-20 overflow-x-clip">
         <div className="container-x">
           <div className="grid gap-6 lg:gap-12 lg:grid-cols-12 items-start">
             {/* Form Info Box */}
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="lg:sticky lg:top-32">
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-3.5 py-1 text-[11px] sm:text-xs font-bold text-emerald-800">
                   <ShieldCheck size={14} className="text-emerald-600" />
@@ -946,8 +946,8 @@ export default function MedicalTourismPage() {
             </div>
 
             {/* Interactive Form Box */}
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-9 shadow-xl">
+            <div className="min-w-0 lg:col-span-7">
+              <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-9 shadow-xl overflow-hidden">
                 {submitted ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
@@ -1040,7 +1040,7 @@ export default function MedicalTourismPage() {
                           setSelectedDestination(e.target.value);
                         }}
                         required
-                        className="field"
+                        className="field text-sm max-w-full min-w-0 truncate"
                       >
                         {destinations.map((d) => (
                           <option key={d.id} value={d.id}>
@@ -1125,7 +1125,7 @@ export default function MedicalTourismPage() {
                             setSelectedMedicalProc(null);
                           }
                         }}
-                        className="field"
+                        className="field text-sm max-w-full min-w-0 truncate"
                       >
                         {selectedMedicalProc && (
                           <option value={`${selectedMedicalProc.procedureName} — ${selectedMedicalProc.facilityName}`}>

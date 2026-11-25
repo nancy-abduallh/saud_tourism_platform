@@ -140,7 +140,7 @@ export default function PaymentPartners() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-7 shadow-sm flex flex-col justify-between space-y-4 sm:space-y-5"
+            className="min-w-0 lg:col-span-7 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-7 shadow-sm flex flex-col justify-between space-y-4 sm:space-y-5"
           >
             {/* Responsive Header: neatly aligned icon + title on right, live price pill on left */}
             <div className="flex items-center justify-between gap-2.5 border-b border-slate-100 pb-3.5">
@@ -275,7 +275,7 @@ export default function PaymentPartners() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
-            className="lg:col-span-5 rounded-2xl sm:rounded-3xl border-2 border-gold-500/40 bg-navy-gradient p-5 sm:p-7 text-white shadow-xl flex flex-col justify-between relative overflow-hidden"
+            className="min-w-0 lg:col-span-5 rounded-2xl sm:rounded-3xl border-2 border-gold-500/40 bg-navy-gradient p-5 sm:p-7 text-white shadow-xl flex flex-col justify-between relative overflow-hidden"
           >
             <div className="pointer-events-none absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-gold-500/15 blur-2xl" />
             <div className="relative space-y-4">
