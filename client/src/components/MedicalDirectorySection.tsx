@@ -501,7 +501,7 @@ function FacilityCard({
         <p className="mt-2 text-xs leading-relaxed text-slate-600">{facility.summary}</p>
 
         {/* Procedures & Costs Box */}
-        <div className="mt-3.5 space-y-2">
+        <div className="mt-3.5 space-y-2 min-w-0">
           <div className="flex items-center gap-1 text-[11px] font-extrabold text-navy-900">
             <Sparkles size={12} className="text-gold-600 shrink-0" />
             <span>الإجراءات الطبية والتكاليف التقديرية:</span>
@@ -509,7 +509,7 @@ function FacilityCard({
           {procedures.map((proc, idx) => (
             <div
               key={idx}
-              className="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 text-xs"
+              className="w-full max-w-full overflow-hidden flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 text-xs"
             >
               <div className="min-w-0 flex-1">
                 <div className="font-bold text-navy-950 flex items-start gap-1.5 leading-snug">

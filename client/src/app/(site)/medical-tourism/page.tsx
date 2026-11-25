@@ -585,12 +585,12 @@ export default function MedicalTourismPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-30px' }}
                   transition={{ duration: 0.45, ease: EASE }}
-                  className={`scroll-mt-36 md:scroll-mt-28 grid gap-5 sm:gap-8 lg:grid-cols-12 items-center rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-8 shadow-md hover:shadow-xl transition-all ${
+                  className={`scroll-mt-36 md:scroll-mt-28 grid gap-5 sm:gap-8 lg:grid-cols-12 items-center rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-8 shadow-md hover:shadow-xl transition-all overflow-hidden max-w-full ${
                     selectedDestination === dest.id ? 'ring-2 ring-gold-400' : ''
                   }`}
                 >
                   {/* Image Column */}
-                  <div className={`min-w-0 lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div className={`min-w-0 w-full lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-slate-100 shadow-md group">
                       <img
                         src={dest.image}
@@ -619,7 +619,7 @@ export default function MedicalTourismPage() {
                   </div>
 
                   {/* Content Column */}
-                  <div className={`min-w-0 lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div className={`min-w-0 w-full lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                     <h3 className="font-display text-lg sm:text-3xl font-black text-navy-950 leading-snug">
                       {dest.name} — <span className="text-gold-700">{dest.title}</span>
                     </h3>
@@ -646,31 +646,31 @@ export default function MedicalTourismPage() {
 
                     {/* Linked Wellness Packages Stack */}
                     {linkedPkgs.length > 0 && (
-                      <div className="mt-4 space-y-2">
+                      <div className="mt-4 space-y-2 min-w-0 w-full">
                         <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-navy-900">
                           <Sparkles size={13} className="text-gold-600 shrink-0" />
                           <span>الباقات المعتمدة ({linkedPkgs.length} باقات متاحة للحجز):</span>
                         </div>
-                        <div className="grid gap-2">
+                        <div className="grid grid-cols-1 gap-2 min-w-0">
                           {linkedPkgs.map((pkgItem) => (
                             <div
                               key={pkgItem.id}
-                              className="flex items-center justify-between gap-2.5 rounded-xl sm:rounded-2xl border border-gold-400/50 bg-navy-950 p-3 text-white shadow-sm"
+                              className="min-w-0 w-full max-w-full overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-gold-400/50 bg-navy-950 p-3 sm:p-3.5 text-white shadow-sm"
                             >
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1">
                                 <div className="text-[10.5px] font-bold text-gold-300">
                                   {pkgItem.days} أيام / {pkgItem.nights} ليالٍ •{' '}
                                   <strong className="text-white">{formatPrice(pkgItem.priceSar)}</strong>
                                 </div>
-                                <div className="mt-0.5 font-display text-xs sm:text-sm font-extrabold text-white truncate">
+                                <div className="mt-0.5 font-display text-xs sm:text-sm font-extrabold text-white line-clamp-2 sm:truncate">
                                   {pkgItem.title}
                                 </div>
                               </div>
                               <Link
                                 href={`/packages/${pkgItem.slug}`}
-                                className="btn-gold !py-1.5 sm:!py-2 !px-3 text-[10.5px] sm:text-[11px] font-black shrink-0 whitespace-nowrap"
+                                className="btn-gold w-full sm:w-auto !py-2 !px-3.5 text-[11px] font-black shrink-0 whitespace-nowrap justify-center"
                               >
-                                التفاصيل ←
+                                تفاصيل الباقة والدفع ←
                               </Link>
                             </div>
                           ))}
@@ -678,14 +678,19 @@ export default function MedicalTourismPage() {
                       </div>
                     )}
 
-                    {/* Actions: sleek 2-column side by side on mobile */}
-                    <div className="mt-4 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-slate-100">
+                    {/* Actions: uniform equal-height buttons */}
+                    <div className="mt-4 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-slate-100">
                       <button
                         type="button"
                         onClick={() => handleSelectDestination(dest.id)}
-                        className="rounded-xl border border-navy-900 bg-navy-900 text-gold-300 hover:bg-navy-800 py-2.5 px-3 sm:px-5 text-[11px] sm:text-xs font-bold shadow-sm transition active:scale-95 cursor-pointer text-center"
+                        className="flex items-center justify-center rounded-xl border border-navy-900 bg-navy-900 text-gold-300 hover:bg-navy-800 py-2.5 px-3 sm:px-5 text-[11px] sm:text-xs font-bold shadow-sm transition active:scale-95 cursor-pointer text-center leading-tight"
                       >
-                        تخصيص رحلة إلى {dest.name}
+                        تخصيص رحلة إلى{' '}
+                        {dest.id === 'riyadh'
+                          ? 'الرياض'
+                          : dest.id === 'rub-al-khali'
+                            ? 'الربع الخالي'
+                            : dest.name}
                       </button>
 
                       <a
@@ -694,7 +699,7 @@ export default function MedicalTourismPage() {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-bold text-emerald-700 transition-colors shadow-sm"
+                        className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-bold text-emerald-700 transition-colors shadow-sm text-center leading-tight"
                       >
                         <MessageCircle size={14} className="shrink-0" />
                         <span>استشارة واتساب</span>
