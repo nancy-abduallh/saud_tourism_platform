@@ -251,14 +251,14 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                 شركاء ووسائل الدفع والتقسيط المعتمدة:
               </div>
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                <span className="inline-flex items-center rounded-lg bg-white px-2 py-1 shadow-sm" title="تمارا - تقسيط 4 دفعات">
-                  <img src="/images/partners/tamara.jpg" alt="Tamara تمارا" className="h-5 w-auto object-contain" />
+                <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm" title="تمارا - تقسيط 4 دفعات">
+                  <img src="/images/partners/tamara.jpg" alt="Tamara تمارا" className="h-6 sm:h-7 w-auto object-contain" />
                 </span>
-                <span className="inline-flex items-center rounded-lg bg-white px-2 py-1 shadow-sm" title="تابي - تقسيط 4 دفعات">
-                  <img src="/images/partners/tabby.jpg" alt="Tabby تابي" className="h-5 w-auto object-contain" />
+                <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5 shadow-sm" title="تابي - تقسيط 4 دفعات">
+                  <img src="/images/partners/tabby.jpg" alt="Tabby تابي" className="h-6 sm:h-7 w-auto object-contain" />
                 </span>
-                <span className="inline-flex items-center rounded-lg bg-[#6328EE] px-1.5 py-1 shadow-sm" title="MISpay - تقسيط مرن">
-                  <img src="/images/partners/mispay.png" alt="MISpay" className="h-5 w-5 object-contain" />
+                <span className="inline-flex items-center rounded-lg bg-[#6222D0] px-2.5 py-1.5 shadow-sm" title="MISpay - تقسيط مرن">
+                  <img src="/images/partners/mispay.png" alt="MISpay" className="h-6 sm:h-7 w-auto object-contain" />
                 </span>
                 {['mada', 'VISA', 'Mastercard', 'Apple Pay'].map((p) => (
                   <span

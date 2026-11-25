@@ -561,7 +561,7 @@ export default function SettingsPage() {
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/images/partners/mispay.png" alt="MISpay" className="h-7 w-7 rounded bg-[#6328EE] p-0.5 object-contain" />
+                    <img src="/images/partners/mispay.png" alt="MISpay" className="h-7 w-auto rounded bg-[#6222D0] px-1.5 py-0.5 object-contain" />
                     <span className="text-xs font-black text-navy-900">MISpay</span>
                   </div>
                   <input

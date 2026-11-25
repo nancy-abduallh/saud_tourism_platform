@@ -1101,8 +1101,8 @@ export default function MedicalTourismPage() {
                                   : 'border-slate-200 bg-white text-slate-700 hover:border-gold-300'
                               }`}
                             >
-                              <span className={`flex h-7 w-12 shrink-0 items-center justify-center rounded-md px-1 ${partner.logoBgClass}`}>
-                                <img src={partner.logo} alt={partner.nameAr} className="max-h-5 w-full object-contain" />
+                              <span className={`flex h-9 w-16 shrink-0 items-center justify-center rounded-lg px-1.5 py-1 ${partner.logoBgClass}`}>
+                                <img src={partner.logo} alt={partner.nameAr} className="max-h-7 w-full object-contain" />
                               </span>
                               <span className="text-[11px] leading-tight">{partner.nameAr} (4 دفعات)</span>
                             </button>

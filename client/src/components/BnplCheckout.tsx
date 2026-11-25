@@ -103,12 +103,12 @@ export default function BnplCheckout({
       <div className="rounded-2xl border border-gold-400/30 bg-navy-950/70 p-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div
-            className={`flex h-12 w-32 items-center justify-center overflow-hidden rounded-xl px-2.5 py-1.5 shadow-sm ${meta.logoBgClass}`}
+            className={`flex h-16 w-44 items-center justify-center overflow-hidden rounded-xl px-3 py-2 shadow-sm ${meta.logoBgClass}`}
           >
             <img
               src={meta.logo}
               alt={`${meta.nameAr} ${meta.nameEn}`}
-              className="max-h-9 w-full object-contain"
+              className="max-h-12 w-full object-contain"
             />
           </div>
           <div className="text-left">

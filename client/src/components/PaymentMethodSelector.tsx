@@ -120,12 +120,12 @@ export default function PaymentMethodSelector({
                   }`}
                 >
                   <div
-                    className={`flex h-9 w-full items-center justify-center overflow-hidden rounded-lg px-1.5 py-1 ${partner.logoBgClass}`}
+                    className={`flex h-12 sm:h-14 w-full items-center justify-center overflow-hidden rounded-xl px-2 py-1.5 shadow-sm ${partner.logoBgClass}`}
                   >
                     <img
                       src={partner.logo}
                       alt={`${partner.nameAr} ${partner.nameEn}`}
-                      className="max-h-7 w-full object-contain"
+                      className="max-h-9 sm:max-h-11 w-full object-contain"
                     />
                   </div>
                   <span className="mt-1.5 text-[10px] font-extrabold text-white">

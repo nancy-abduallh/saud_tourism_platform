@@ -66,7 +66,7 @@ export const BNPL_PARTNERS: Record<BnplProviderId, BnplProviderMeta> = {
     nameAr: 'MISpay',
     nameEn: 'MISpay',
     logo: '/images/partners/mispay.png',
-    logoBgClass: 'bg-[#6328EE]',
+    logoBgClass: 'bg-[#6222D0]',
     tagline: 'تقسيط وطني مرن بدون فوائد عبر إم آي إس باي',
     shortBadge: 'تقسيط مرن • SAMA',
     installmentsCount: 4,

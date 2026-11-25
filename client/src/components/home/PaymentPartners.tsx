@@ -68,29 +68,29 @@ export default function PaymentPartners() {
               className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${partner.accentBorder}`}
             >
               <div>
-                {/* Official Brand Logo Plate */}
-                <div className="mb-5 flex items-center justify-between gap-3">
-                  <div
-                    className={`flex h-16 w-40 items-center justify-center overflow-hidden rounded-2xl border border-slate-100 px-3 py-2 shadow-sm ${partner.logoBgClass}`}
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={`${partner.nameAr} - ${partner.nameEn}`}
-                      className="max-h-12 w-full object-contain"
-                    />
+                {/* Official Full-Width Prominent Brand Logo Showcase */}
+                <div
+                  className={`mb-5 flex h-32 sm:h-36 w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 px-4 py-3 shadow-sm ${partner.logoBgClass}`}
+                >
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.nameAr} - ${partner.nameEn}`}
+                    className="max-h-24 sm:max-h-28 w-auto max-w-[92%] object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+
+                {/* Partner Title, Badge & Description */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-2">
+                    <h3 className="font-display text-xl font-black text-navy-950">{partner.nameAr}</h3>
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
+                      {partner.nameEn}
+                    </span>
                   </div>
                   <span
                     className={`rounded-full border px-3 py-1 text-[11px] font-black shrink-0 ${partner.accentPill}`}
                   >
                     {partner.shortBadge}
-                  </span>
-                </div>
-
-                {/* Partner Title & Description */}
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-xl font-black text-navy-950">{partner.nameAr}</h3>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
-                    {partner.nameEn}
                   </span>
                 </div>
                 <p className="mt-1 text-xs font-extrabold text-gold-700">{partner.tagline}</p>
