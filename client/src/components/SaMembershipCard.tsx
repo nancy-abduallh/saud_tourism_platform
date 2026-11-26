@@ -4,29 +4,56 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
+export type SaCardVariant = 'tourism' | 'medical';
+
 interface SaMembershipCardProps {
+  variant?: SaCardVariant;
   href?: string;
   className?: string;
 }
 
+const CARD_META: Record<
+  SaCardVariant,
+  { src: string; alt: string; defaultHref: string; ariaLabel: string; glowClass: string }
+> = {
+  tourism: {
+    src: '/images/sa-tourism-club-card.webp',
+    alt: 'بطاقة عضوية نادي SA السياحي - TOURISM EST. VIP Card',
+    defaultHref: '/club',
+    ariaLabel: 'الانتقال إلى صفحة اشتراك نادي SA السياحي',
+    glowClass: 'from-gold-500/25 via-amber-300/15 to-sky-400/15',
+  },
+  medical: {
+    src: '/images/sa-medical-club-card.webp',
+    alt: 'بطاقة عضوية نادي SA العلاجي - SA MEDICAL CLUB VIP Card',
+    defaultHref: '/medical-tourism#booking-form-section',
+    ariaLabel: 'الانتقال إلى حجز برامج وعضوية نادي SA العلاجي',
+    glowClass: 'from-gold-500/25 via-emerald-400/15 to-sky-400/15',
+  },
+};
+
 /**
- * Renders the official SA Tourism Est. VIP membership card with its exact visual design,
- * subtle metallic ambient glow, and hover light sweep while keeping the card artwork unobstructed.
+ * Renders an official SA VIP membership card (`tourism` or `medical` variant) with
+ * exact proportional corner geometry, subtle metallic glow, and hover light sweep.
  */
 export default function SaMembershipCard({
-  href = '/medical-tourism#booking-form-section',
+  variant = 'tourism',
+  href,
   className = '',
 }: SaMembershipCardProps) {
+  const meta = CARD_META[variant];
+  const targetHref = href ?? meta.defaultHref;
+
   const cardBody = (
     <motion.div
       whileHover={{ y: -4, scale: 1.015 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative mx-auto w-full max-w-[490px] ${className}`}
     >
-      {/* Subtle golden & royal navy ambient glow behind the card */}
+      {/* Subtle metallic ambient glow behind the card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-gold-500/25 via-amber-300/15 to-sky-400/15 opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        className={`pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr ${meta.glowClass} opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100`}
       />
 
       {/* Exact proportion rounded card frame (4.8% / 8.2% matches card corner radius at any width) */}
@@ -35,8 +62,8 @@ export default function SaMembershipCard({
         style={{ borderRadius: '4.8% / 8.2%' }}
       >
         <img
-          src="/images/sa-vip-membership-card.webp"
-          alt="بطاقة عضوية نادي SA العلاجي - SA MEDICAL CLUB VIP Card"
+          src={meta.src}
+          alt={meta.alt}
           width={1200}
           height={709}
           loading="lazy"
@@ -53,11 +80,11 @@ export default function SaMembershipCard({
     </motion.div>
   );
 
-  if (href) {
+  if (targetHref) {
     return (
       <Link
-        href={href}
-        aria-label="الانتقال إلى حجز برامج وعضوية نادي SA العلاجي"
+        href={targetHref}
+        aria-label={meta.ariaLabel}
         className="block w-full max-w-[490px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-3xl"
       >
         {cardBody}

@@ -5,16 +5,20 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   Compass,
+  Crown,
   Heart,
   HeartHandshake,
+  HeartPulse,
   MapPin,
   MessageCircle,
+  ShieldCheck,
   Sparkles,
   Sun,
   Trees,
   Waves,
   Wind,
 } from 'lucide-react';
+import SaMembershipCard from '@/components/SaMembershipCard';
 import type { MedicalDestinationItem } from '@/lib/types';
 
 const HIGHLIGHT_DESTINATIONS = [
@@ -219,41 +223,85 @@ export default function MedicalTourismSection({
           </Link>
         </div>
 
-        {/* Quick Booking Callout */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-5 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="max-w-xl text-center md:text-right">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-300 mb-2">
-              <Heart size={14} className="text-gold-400 fill-gold-400" />
-              <span>استشارة مجانية وبرامج مخصصة</span>
-            </div>
-            <h3 className="font-display text-xl sm:text-2xl font-bold">
-              هل تبحث عن تجربة استشفاء وهدوء مخصصة لك؟
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              تواصل مع كونسيرج العافية لتصميم برنامج استشفائي خاص بك في أبها، البحر الأحمر، الأحساء، الطائف، العلا، الصحراء، أو الرياض مع كافة ترتيبات السكن والتنقل.
-            </p>
-          </div>
+        {/* Medical Club Card & Quick Booking Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-12 relative overflow-hidden rounded-3xl border border-gold-500/40 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 p-5 sm:p-8 lg:p-11 text-white shadow-2xl"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 bg-pattern opacity-15" />
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full md:w-auto shrink-0">
-            <Link
-              href="/medical-tourism#booking-form-section"
-              className="btn-gold !py-3 !px-6 text-xs font-black shadow-gold text-center justify-center"
-            >
-              احجز رحلتك العلاجية الآن
-            </Link>
-            <a
-              href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
-                'مرحباً، أود الاستفسار عن برامج ووجهات السياحة العلاجية والاستشفائية في المملكة.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-3 text-xs font-bold text-white transition-all backdrop-blur-md active:scale-95 text-center"
-            >
-              <MessageCircle size={15} />
-              <span>واتساب كونسيرج العافية</span>
-            </a>
+          <div className="relative grid gap-8 lg:gap-10 lg:grid-cols-12 items-center">
+            {/* Official SA Medical Club Card */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+              <SaMembershipCard variant="medical" href="/medical-tourism#booking-form-section" />
+              <span className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-navy-950/80 px-3.5 py-1 text-[11px] font-bold text-gold-300 shadow-sm">
+                <HeartPulse size={12} className="text-emerald-400" />
+                <span>بطاقة عضوية نادي SA العلاجي • SA MEDICAL CLUB</span>
+              </span>
+            </div>
+
+            {/* Medical Club Copy, Perks & CTAs */}
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-right">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold text-emerald-300">
+                  <Heart size={13} className="text-gold-400 fill-gold-400" />
+                  <span>نادي SA العلاجي • امتيازات الرعاية والاستشفاء VIP</span>
+                </div>
+                <h3 className="mt-3 font-display text-2xl sm:text-3xl font-black text-white leading-tight">
+                  بطاقة نادي SA العلاجي وخصومات حتى{' '}
+                  <span className="text-gold-gradient">40% - 50%</span>
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  احصل على عضوية نادي SA العلاجي لاستفادة حصرية من خصومات باقات الاستشفاء والفحوصات الطبية الشاملة، وأولوية التنسيق بالمستشفيات والمراكز المعتمدة في المملكة مع مرافق طبي واستقبال بسيارات VIP.
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 pt-1 text-right">
+                {[
+                  { text: 'خصومات حتى 40% - 50% على الباقات العلاجية', icon: HeartPulse },
+                  { text: 'أولوية الحجز بالمستشفيات والمراكز المعتمدة', icon: ShieldCheck },
+                  { text: 'تخطيط برامج استشفائية وعلاجية مخصصة', icon: Sparkles },
+                  { text: 'مرافق طبي واستقبال خاص بسيارات VIP', icon: Crown },
+                ].map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-navy-950/60 p-3 text-xs font-bold text-white/90 backdrop-blur-md"
+                    >
+                      <Icon size={16} className="text-gold-400 shrink-0" />
+                      <span>{item.text}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3">
+                <Link
+                  href="/medical-tourism#booking-form-section"
+                  className="btn-gold !py-3 !px-6 text-xs font-black shadow-gold text-center justify-center"
+                >
+                  احجز باقتك العلاجية وانضم للنادي
+                </Link>
+                <a
+                  href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
+                    'مرحباً، أود الاستفسار عن بطاقة نادي SA العلاجي وبرامج السياحة العلاجية والاستشفائية في المملكة.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-5 py-3 text-xs font-bold text-white transition-all backdrop-blur-md active:scale-95 text-center"
+                >
+                  <MessageCircle size={15} />
+                  <span>واتساب كونسيرج العافية</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
