@@ -3,19 +3,31 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Award, Crown, Gift, Sparkles, Star } from 'lucide-react';
+import { Crown, HeartPulse, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import SaMembershipCard from '@/components/SaMembershipCard';
 import type { VipBannerConfig } from '@/lib/types';
 
 export default function VipClubBanner({ config }: { config?: VipBannerConfig }) {
-  const title = config?.title || 'انضم لنادي SA السياحي واستمتع بخصومات تصل إلى 40% - 50%';
-  const subtitle =
-    config?.subtitle ||
-    'عضوية بقيمة 100 ر.س للشخص الواحد تمنحك خصومات تصل إلى 40% - 50% على كافة حجوزاتك، مع ترقية مجانية للفلل والأجنحة، وخدمة كونسيرج واستقبال خاص بسيارات VIP.';
-  const badge = config?.badge || 'برنامج الولاء والامتيازات الحصرية';
-  const ctaText = config?.ctaText || 'اشترك الآن بـ 100 ر.س';
-  const rawCtaLink = config?.ctaLink || '/club';
-  const ctaLink = rawCtaLink.startsWith('/contact') ? '/club' : rawCtaLink;
+  const isLegacyTourismCopy =
+    !config?.title || config.title.includes('نادي SA السياحي') || config.ctaLink === '/club';
+
+  const title = isLegacyTourismCopy
+    ? 'انضم لنادي SA العلاجي واستمتع بخصومات حتى 40% - 50%'
+    : config.title;
+  const subtitle = isLegacyTourismCopy
+    ? 'عضوية نادي SA العلاجي بقيمة 100 ر.س للشخص الواحد تمنحك خصومات فورية تصل إلى 40% - 50% على برامج السياحة العلاجية والاستشفائية، الفحوصات الشاملة، والمستشفيات المعتمدة مع استقبال خاص بسيارات VIP.'
+    : config.subtitle || '';
+  const badge = isLegacyTourismCopy
+    ? 'نادي SA العلاجي • الامتيازات والرعاية الطبية VIP'
+    : config.badge || 'نادي SA العلاجي • برنامج الامتيازات الحصرية';
+  const ctaText = isLegacyTourismCopy
+    ? 'احجز باقتك العلاجية وانضم الآن'
+    : config.ctaText || 'احجز باقتك العلاجية وانضم الآن';
+  const rawCtaLink = config?.ctaLink || '/medical-tourism#booking-form-section';
+  const ctaLink =
+    rawCtaLink.startsWith('/contact') || rawCtaLink === '/club'
+      ? '/medical-tourism#booking-form-section'
+      : rawCtaLink;
 
   return (
     <section className="relative overflow-hidden bg-navy-950 py-12 sm:py-16 text-white border-y border-white/5">
@@ -32,12 +44,12 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
           <div className="pointer-events-none absolute inset-0 bg-pattern opacity-15" />
 
           <div className="relative grid gap-8 lg:gap-10 lg:grid-cols-12 items-center">
-            {/* Visual VIP Membership Card Showcase */}
+            {/* Visual VIP Medical Membership Card Showcase */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
               <SaMembershipCard href={ctaLink} />
               <span className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-navy-950/75 px-3.5 py-1 text-[11px] font-bold text-gold-300 shadow-sm">
                 <Crown size={12} className="text-gold-400" />
-                <span>نموذج بطاقة عضوية نادي SA السياحي VIP</span>
+                <span>بطاقة عضوية نادي SA العلاجي • SA MEDICAL CLUB</span>
               </span>
             </div>
 
@@ -59,10 +71,10 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
               {/* 4 Benefit Pills */}
               <div className="grid gap-3 sm:grid-cols-2 pt-1">
                 {[
-                  { text: 'خصم يصل إلى 40% - 50%', icon: Gift },
-                  { text: 'عضوية بـ 100 ر.س للشخص', icon: Star },
-                  { text: 'ترقية مجانية للفلل والأجنحة', icon: Award },
-                  { text: 'استقبال خاص بسيارات VIP', icon: Crown },
+                  { text: 'خصومات حتى 40% - 50% على الباقات العلاجية', icon: HeartPulse },
+                  { text: 'عضوية نادي SA العلاجي بـ 100 ر.س', icon: Star },
+                  { text: 'أولوية الحجز بالمستشفيات والمراكز المعتمدة', icon: ShieldCheck },
+                  { text: 'مرافق طبي واستقبال خاص بسيارات VIP', icon: Crown },
                 ].map((b, i) => {
                   const BIcon = b.icon;
                   return (
@@ -88,10 +100,10 @@ export default function VipClubBanner({ config }: { config?: VipBannerConfig }) 
                 </Link>
 
                 <Link
-                  href="/club#benefits"
+                  href="/packages?category=WELLNESS"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-xs font-bold text-white transition-all hover:bg-white/10 hover:border-gold-500/40"
                 >
-                  <span>استكشف مزايا العضوية VIP</span>
+                  <span>استعراض باقات السياحة العلاجية</span>
                   <span>←</span>
                 </Link>
               </div>

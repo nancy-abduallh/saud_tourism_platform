@@ -13,7 +13,10 @@ interface SaMembershipCardProps {
  * Renders the official SA Tourism Est. VIP membership card with its exact visual design,
  * subtle metallic ambient glow, and hover light sweep while keeping the card artwork unobstructed.
  */
-export default function SaMembershipCard({ href = '/club', className = '' }: SaMembershipCardProps) {
+export default function SaMembershipCard({
+  href = '/medical-tourism#booking-form-section',
+  className = '',
+}: SaMembershipCardProps) {
   const cardBody = (
     <motion.div
       whileHover={{ y: -4, scale: 1.015 }}
@@ -33,7 +36,7 @@ export default function SaMembershipCard({ href = '/club', className = '' }: SaM
       >
         <img
           src="/images/sa-vip-membership-card.webp"
-          alt="بطاقة عضوية SA للسياحة - VIP Membership Card"
+          alt="بطاقة عضوية نادي SA العلاجي - SA MEDICAL CLUB VIP Card"
           width={1200}
           height={709}
           loading="lazy"
@@ -54,7 +57,7 @@ export default function SaMembershipCard({ href = '/club', className = '' }: SaM
     return (
       <Link
         href={href}
-        aria-label="الانتقال إلى صفحة عضوية نادي SA السياحي"
+        aria-label="الانتقال إلى حجز برامج وعضوية نادي SA العلاجي"
         className="block w-full max-w-[490px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-3xl"
       >
         {cardBody}

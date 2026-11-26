@@ -1827,8 +1827,10 @@ export async function getHomeSectionsData(): Promise<HomeSectionsData> {
           const isStaleVipBanner =
             !rawBanner ||
             rawBanner.title?.includes('نجوم السياحة') ||
+            rawBanner.title?.includes('نادي SA السياحي') ||
             rawBanner.title?.includes('20%') ||
             rawBanner.ctaText?.includes('مجاناً') ||
+            rawBanner.ctaLink === '/club' ||
             rawBanner.ctaLink === '/contact?subject=vip_club' ||
             rawBanner.ctaLink === '/contact';
           const vipBanner = isStaleVipBanner
