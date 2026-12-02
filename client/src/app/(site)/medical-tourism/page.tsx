@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BadgePercent,
   Building2,
@@ -80,6 +80,20 @@ export default function MedicalTourismPage() {
     regionName: string;
   } | null>(null);
   const [detailTab, setDetailTab] = useState<'discounts' | 'info' | 'map'>('discounts');
+
+  useEffect(() => {
+    if (!selectedCenter) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCenter(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedCenter]);
 
   const regionMap = useMemo(() => {
     const map = new Map<number, MedicalRegion>();
@@ -592,11 +606,11 @@ export default function MedicalTourismPage() {
         const detail = DETAILS_MAP[selectedCenter.center.id];
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 sm:p-6"
             onClick={() => setSelectedCenter(null)}
           >
             <div
-              className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-gold-400/30 bg-white shadow-2xl"
+              className="relative flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-gold-400/30 bg-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
