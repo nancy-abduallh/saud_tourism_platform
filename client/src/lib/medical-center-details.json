@@ -6769,5 +6769,413 @@
     "mobile": "0556883648",
     "website": "",
     "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%AC%D9%85%D8%B9%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%E2%80%AD/@24.7633964,46.7008384,17z/data=!4m15!1m8!3m7!1s0x3e2efd4593bc21eb:0x892fc6e738847bb2!2z2YXYrNmF2Lkg2LnZitin2K_Yp9iqINin2YTYudin2YHZitipINin2YTYrdiv2YrYqyDYp9mE2LfYqNmK!8m2!3d24.7632794!4d46.7008978!10e5!16s/g/11v0xzc_xb!3m5!1s0x3e2efd4593bc21eb:0x892fc6e738847bb2!8m2!3d24.7632794!4d46.7008978!16s/g/11v0xzc_xb?entry=ttu&g_ep=EgoyMDI1MDEyMi4wIKXMDSoASAFQAw=="
+  },
+  "5516": {
+    "id": "5516",
+    "name": "ديابيت (الرياض - حي الربيع )",
+    "discounts": [
+      {
+        "label": "الكشف في جميع العيادات",
+        "value": "50 %"
+      },
+      {
+        "label": "المختبر",
+        "value": "30 %"
+      },
+      {
+        "label": "باقي الخدمات",
+        "value": "30 %"
+      },
+      {
+        "label": "يجب ابراز البطاقة عند الاستقبال",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي الربيع - طريق الملك عبد العزيز",
+    "phone": "0114607198",
+    "mobile": "0560440888",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2%20%D8%AF%D9%8A%D8%A7%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%E2%80%AD/@24.7979739,46.6569321,995m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3e2ee3f4039e8fe5:0x846d027231effa93!8m2!3d24.7979739!4d46.6547434!16s/g/11xyynbqnd!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw=="
+  },
+  "5506": {
+    "id": "5506",
+    "name": "مختبر بيولاب الطبي (الرياض - حي الملقا )",
+    "discounts": [
+      {
+        "label": "خصم على جميع التحاليل الفردية",
+        "value": "55 %"
+      },
+      {
+        "label": "خصم اضافي على جميع باقات التحاليل الشاملة",
+        "value": "15 %"
+      },
+      {
+        "label": "خصم اضافي على العروض",
+        "value": "10 %"
+      },
+      {
+        "label": "خدمة السحب المنزلي المجانية مع جميع الباقات",
+        "value": ""
+      },
+      {
+        "label": "يستثنى من الخصومات التحاليل الوراثية و فحص البصمة الغذائية وتحليل تحديد جنس الجنين",
+        "value": ""
+      },
+      {
+        "label": "يجب ابراز البطاقة عند الاستقبال",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي الملقا - طريق انس بن مالك",
+    "phone": "920066765",
+    "mobile": "920066765",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/Biolab%20%7C%20%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%20%D8%A8%D9%8A%D9%88%D9%84%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%E2%80%AD/@24.8075156,46.614899,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2ee52229c55d5b:0x5b09de5c6879b2d2!8m2!3d24.8075156!4d46.614899!16s/g/11vry3z594?entry=ttu&g_ep=EgoyMDI0MDgyMS4wIKXMDSoASAFQAw=="
+  },
+  "5366": {
+    "id": "5366",
+    "name": "مركز ارتيكا للعلاج الطبيعي ( الرياض-حي الربيع )",
+    "discounts": [
+      {
+        "label": "جلسة علاج طبيعي",
+        "value": "225 ريال"
+      },
+      {
+        "label": "6 جلسات علاج طبيعي",
+        "value": "1200 ريال"
+      },
+      {
+        "label": "جلسة صحة المرأة قبل الولادة",
+        "value": "225 ريال"
+      },
+      {
+        "label": "جلسة صحة المرأة بعد الولادة",
+        "value": "225 ريال"
+      },
+      {
+        "label": "جلسة علاج متقدمة",
+        "value": "400 ريال"
+      },
+      {
+        "label": "باكدج يوجا 6 جلسات",
+        "value": "1200 ريال"
+      },
+      {
+        "label": "جلسة استشفاء",
+        "value": "210 ريال"
+      },
+      {
+        "label": "جلسة تمارين رياضية",
+        "value": "225 ريال"
+      },
+      {
+        "label": "باكدج الجسم (12 ) جلسة",
+        "value": "2240 ريال"
+      },
+      {
+        "label": "يجب ابراز البطاقة عند الاستقبال",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي الربيع - طريق الملك عبد العزيز",
+    "phone": "0533374842",
+    "mobile": "0533374842",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D8%B1%D8%AA%D9%8A%D9%83%D8%A7%20%D9%84%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%E2%80%AD/@24.7953577,46.6550639,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2ee361c651cfbf:0xec7fe8ca4e454de4!8m2!3d24.7953577!4d46.6550639!16s/g/11w9kb5zpn?entry=ttu&g_ep=EgoyMDI1MDUwNy4wIKXMDSoASAFQAw=="
+  },
+  "5471": {
+    "id": "5471",
+    "name": "عيادات البروفيسور لطب الاسنان والجلدية والليزر (الرياض - حي الازدهار )",
+    "discounts": [
+      {
+        "label": "الكشوفات",
+        "value": "30 %"
+      },
+      {
+        "label": "خدمات الاسنان",
+        "value": "25 %"
+      },
+      {
+        "label": "يجب ابراز البطاقة عند الاستقبال",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي الازدهار -طريق عثمان بن عفان",
+    "phone": "920019294",
+    "mobile": "920019294",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%81%D9%8A%D8%B3%D9%88%D8%B1%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B2%D8%AF%D9%87%D8%A7%D8%B1%20-%20Professor%20Clinics%20Ezdehar%E2%80%AD/@24.7693214,46.7152553,17z/data=!4m10!1m2!2m1!1z2LnZitin2K_Yp9iqINin2YTYqNix2YjZgdmK2LPZiNix!3m6!1s0x3e2efdd169af2007:0x571218fa9f642da1!8m2!3d24.7692671!4d46.712706!15sCiHYudmK2KfYr9in2Kog2KfZhNio2LHZiNmB2YrYs9mI2LFaIyIh2LnZitin2K_Yp9iqINin2YTYqNix2YjZgdmK2LPZiNixkgENZGVudGFsX2NsaW5pY5oBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQydHdabEV4WkhSa1ZscDBXbFZ3UjFwWGRIcGlWbkIzWWpCcmVHRkZSUkFCqgFZCg0vZy8xMWpzMWZ6Zmx3EAEyHxABIhvj6CdDHNPTKp2AXznFTzGLraeq5UM76YKLvJ0yJRACIiHYudmK2KfYr9in2Kog2KfZhNio2LHZiNmB2YrYs9mI2LHgAQD6AQUI-wEQQw!16s/g/11js1fzflw?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw=="
+  },
+  "5195": {
+    "id": "5195",
+    "name": "مركز سلوك لتنمية المهارات النمائية والسلوكية (الرياض - حي المروج )",
+    "discounts": [
+      {
+        "label": "تقييم تعديل سلوك ABA",
+        "value": "425 ريال"
+      },
+      {
+        "label": "تقييم لغة وتخاطب SlP",
+        "value": "425 ريال"
+      },
+      {
+        "label": "تقييم علاج وظيفي OT",
+        "value": "425 ريال"
+      },
+      {
+        "label": "جلسة تحليل سلوك تطبيقي ABA",
+        "value": "170 ريال"
+      },
+      {
+        "label": "جلسة نطق ولغة SlP",
+        "value": "255 ريال"
+      },
+      {
+        "label": "جلسة علاج وظيفي OT",
+        "value": "255 ريال"
+      },
+      {
+        "label": "اختبار ذكاء IQ",
+        "value": "850 ريال"
+      },
+      {
+        "label": "تشخيص اضطرابات",
+        "value": "850 ريال"
+      },
+      {
+        "label": "جلسة تغذية علاجية",
+        "value": "170 ريال"
+      },
+      {
+        "label": "الرجاء ابراز البطاقة عند موظف الاستقبال",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي المروج - شارع فهد بن معمر",
+    "phone": "0553927666",
+    "mobile": "0553927666",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2%20%D8%B3%D9%84%D9%88%D9%83%20%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%85%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83%D9%8A%D8%A9%20Soluk%20Center%20for%20Developmental%20&%20Behavioral%20Skills%E2%80%AD/@24.7557063,46.6555158,15z/data=!4m6!3m5!1s0x3e2ee5595eed5c3d:0xa58b04b6895a5671!8m2!3d24.7557063!4d46.6555158!16s/g/11t4b5mjfp?entry=ttu&g_ep=EgoyMDI0MDkxMS4wIKXMDSoASAFQAw=="
+  },
+  "5531": {
+    "id": "5531",
+    "name": "صيدلية نوفا بلس (الرياض - حي التعاون )",
+    "discounts": [
+      {
+        "label": "الادوية",
+        "value": "10 %"
+      },
+      {
+        "label": "ادوية الثلاجة - الانسولين",
+        "value": "5 %"
+      },
+      {
+        "label": "مستحضرات التجميل",
+        "value": "16 %"
+      },
+      {
+        "label": "حليب الاطفال",
+        "value": "7 %"
+      },
+      {
+        "label": "الحفاضات",
+        "value": "12 %"
+      },
+      {
+        "label": "المستلزمات الطبية",
+        "value": "20 %"
+      },
+      {
+        "label": "أشرطة السكر",
+        "value": "10 %"
+      },
+      {
+        "label": "الاجهزة الطبية",
+        "value": "20 %"
+      },
+      {
+        "label": "يجب ابراز البطاقة",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي التعاون - شارع الاحمدي",
+    "phone": "0539371161",
+    "mobile": "0539371161",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/Nova%20Plus%20Pharmacy%20%7C%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%86%D9%88%D9%81%D8%A7%20%D8%A8%D9%84%D8%B3%20-%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%E2%80%AD/@24.7798053,46.7320393,7963m/data=!3m1!1e3!4m10!1m2!2m1!1z2LXZitiv2YTZitipINmG2YjZgdinINio2YTYsw!3m6!1s0x3e2efd00282f533f:0x135bcfc051cec8ed!8m2!3d24.7798053!4d46.6970204!15sChzYtdmK2K_ZhNmK2Kkg2YbZiNmB2Kcg2KjZhNizWh4iHNi12YrYr9mE2YrYqSDZhtmI2YHYpyDYqNmE2LOSAQhwaGFybWFjeeABAA!16s/g/11wbyvsc2n!5m1!1e1!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDMwMS4xIKXMDSoASAFQAw=="
+  },
+  "5547": {
+    "id": "5547",
+    "name": "صيدلية ايرام (الرياض - حي الياسمين )",
+    "discounts": [
+      {
+        "label": "الادوية",
+        "value": "10 %"
+      },
+      {
+        "label": "ادوية الثلاجة والانسولين",
+        "value": "5 %"
+      },
+      {
+        "label": "مستحضرات التجميل",
+        "value": "15 %"
+      },
+      {
+        "label": "حليب الاطفال",
+        "value": "5 %"
+      },
+      {
+        "label": "الحفاضات",
+        "value": "5 %"
+      },
+      {
+        "label": "أشرطة السكر",
+        "value": "10 %"
+      },
+      {
+        "label": "الاجهزة الطبية",
+        "value": "15 %"
+      },
+      {
+        "label": "يجب ابراز البطاقة للحصول على الخصم",
+        "value": ""
+      }
+    ],
+    "address": "الرياض - حي الياسمين - طريق الملك عبد العزيز الفرعي",
+    "phone": "0533066057",
+    "mobile": "0533066057",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%8A%D8%B1%D8%A7%D9%85%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D9%87%20ERAM%20PHARMACY%E2%80%AD/@24.8246617,46.6413512,952m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3e2ee56ba976d977:0x874c713de0c28ee2!8m2!3d24.8246617!4d46.6413512!16s/g/11vssh7c2g!5m1!1e1!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDQyMC4wIKXMDSoASAFQAw=="
+  },
+  "4879": {
+    "id": "4879",
+    "name": "مجمع سوان التخصصي الطبي ( الرياض حي المصيف)",
+    "discounts": [
+      {
+        "label": "الكشف في جميع العيادات",
+        "value": "50 %"
+      },
+      {
+        "label": "خدمات الاشعة",
+        "value": "30 %"
+      },
+      {
+        "label": "المختبر لايشمل التحاليل الخارجية والباقات",
+        "value": "25 %"
+      },
+      {
+        "label": "متابعة الحمل 3 أشهر",
+        "value": "850 ريال"
+      },
+      {
+        "label": "متابعة الحمل 6 أشهر",
+        "value": "1000 ريال"
+      },
+      {
+        "label": "متابعة الحمل 9 أشهر",
+        "value": "1400 ريال"
+      },
+      {
+        "label": "خدمات قسم الجلدية والليزر",
+        "value": ""
+      },
+      {
+        "label": "كشف الليزر مجانا",
+        "value": ""
+      },
+      {
+        "label": "كشف الجلدية",
+        "value": "50 %"
+      },
+      {
+        "label": "جلسة ليزر جسم كامل مع الرتوش",
+        "value": "275 ريال"
+      },
+      {
+        "label": "جلسة ليزر وجه أو ابط أو بكيني",
+        "value": "125 ريال"
+      },
+      {
+        "label": "فلير 1 مل",
+        "value": "900 ريال"
+      },
+      {
+        "label": "فراكشنال",
+        "value": "400 ريال"
+      },
+      {
+        "label": "تنظيف بشرة",
+        "value": "250 ريال"
+      },
+      {
+        "label": "توريد شفايف",
+        "value": "250 ريال"
+      },
+      {
+        "label": "تشقير الوجه",
+        "value": "100 ريال"
+      },
+      {
+        "label": "تشقير الحواجب",
+        "value": "100 ريال"
+      },
+      {
+        "label": "خصم على باقي خدمات الجلدية والليزر عن السعر الاصلي",
+        "value": "25 %"
+      },
+      {
+        "label": "خدمات الاسنان",
+        "value": ""
+      },
+      {
+        "label": "الكشف",
+        "value": "50 %"
+      },
+      {
+        "label": "الكشف مجانا في حال عمل خدمة",
+        "value": ""
+      },
+      {
+        "label": "اشعة بانورامية",
+        "value": "75 ريال"
+      },
+      {
+        "label": "تركيبة زريكون",
+        "value": "750 ريال"
+      },
+      {
+        "label": "تقويم الاسنان معدني دفعة أولى",
+        "value": "900 ريال"
+      },
+      {
+        "label": "تنظيف الاسنان العادي البسيط",
+        "value": "100 ريال"
+      },
+      {
+        "label": "تبييض الاسنان بالليزر",
+        "value": "400 ريال"
+      },
+      {
+        "label": "زراعة الاسنان أمريكي لدى طبيب استشاري",
+        "value": "5000 ريال"
+      },
+      {
+        "label": "خصم على باقي خدمات الاسنان",
+        "value": "30 %"
+      },
+      {
+        "label": "في حال وجود عرض يحق للعميل اختيار الخصم الافضل",
+        "value": ""
+      },
+      {
+        "label": "يجب ابراز البطاقة عند موظف الاستقبال قبل الحصول على الخدمة",
+        "value": ""
+      }
+    ],
+    "address": "الرياض حي المصيف طريق الملك عبد العزيز",
+    "phone": "920003229",
+    "mobile": "0555085591",
+    "website": "",
+    "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%AC%D9%85%D8%B9%20%D8%B3%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%E2%80%AD/@24.7602895,46.6761386,17z/data=!4m14!1m7!3m6!1s0x3e2efdc8ac53cab5:0x847be20bd34f4390!2z2YXYrNmF2Lkg2LPZiNin2YYg2KfZhNiq2K7Ytdi12Yog2KfZhNi32KjZig!8m2!3d24.7602895!4d46.67"
   }
 }
