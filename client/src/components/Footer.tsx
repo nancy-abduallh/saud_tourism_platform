@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Compass,
   Heart,
+  HeartPulse,
   Instagram,
   Linkedin,
   Mail,
@@ -286,6 +287,40 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
               <ShieldCheck size={20} className="text-gold-400 shrink-0" />
               <span>مرخصة ومعتمدة رسمياً للأنشطة والرحلات السياحية في المملكة العربية السعودية.</span>
             </div>
+          </div>
+        </div>
+
+        {/* Medical Tourism & Medical Network Highlight Bar */}
+        <div className="mt-10 rounded-2xl border border-emerald-500/25 bg-gradient-to-l from-emerald-950/60 via-navy-900/80 to-navy-900/90 p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+              <HeartPulse size={22} />
+            </div>
+            <div>
+              <h4 className="font-display text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-2">
+                <span>السياحة العلاجية والشبكة الطبية المعتمدة</span>
+                <span className="rounded-full bg-gold-500/15 border border-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold text-gold-300">
+                  نادي SA العلاجي
+                </span>
+              </h4>
+              <p className="mt-1 text-xs text-white/70 leading-relaxed max-w-2xl">
+                أكثر من 285 مستشفى ومركزاً ومختبراً وصيدلية في مختلف مناطق ومدن المملكة بخصومات فورية تصل إلى 40% - 50%+، بالإضافة إلى 7 وجهات استشفائية طبيعية.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0">
+            <Link
+              href="/medical-tourism"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 text-xs font-black text-navy-950 transition shadow-sm"
+            >
+              <span>استعراض الشبكة الطبية</span>
+            </Link>
+            <Link
+              href="/medical-tourism#booking-form-section"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold-400/40 bg-navy-950/70 hover:bg-gold-400 hover:text-navy-950 px-4 py-2.5 text-xs font-bold text-gold-300 transition"
+            >
+              <span>احجز برنامجك العلاجي</span>
+            </Link>
           </div>
         </div>
 
