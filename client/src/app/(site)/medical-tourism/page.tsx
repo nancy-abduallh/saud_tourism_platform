@@ -12,6 +12,7 @@ import {
   Globe,
   MapPin,
   Phone,
+  RotateCcw,
   Search,
   ShieldCheck,
   Smartphone,
@@ -248,7 +249,7 @@ export default function MedicalTourismPage() {
 
       {/* Regions & Search Sticky Bar */}
       <section className="sticky top-16 md:top-20 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="container-x py-3 space-y-3">
+        <div className="container-x py-2.5 sm:py-3 space-y-2 sm:space-y-3">
           {/* Region Pills */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <button
@@ -283,9 +284,9 @@ export default function MedicalTourismPage() {
           </div>
 
           {/* Search + Town Dropdown + Gift Filter */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div className="relative sm:col-span-5">
-              <Search size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <div className="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-stretch">
+            <div className="relative col-span-5">
+              <Search size={14} className="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none sm:w-4 sm:h-4" />
               <input
                 type="text"
                 value={searchQuery}
@@ -294,7 +295,7 @@ export default function MedicalTourismPage() {
                   setCurrentPage(1);
                 }}
                 placeholder="ابحث باسم المركز، المدينة، التخصص، أو الرقم..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 pr-10 pl-9 py-2.5 text-xs sm:text-sm text-navy-950 placeholder:text-slate-400 focus:border-gold-500 focus:bg-white focus:outline-none"
+                className="w-full h-full rounded-xl border border-slate-200 bg-slate-50 pr-7 pl-6 sm:pr-10 sm:pl-9 py-2 sm:py-2.5 text-[11px] sm:text-sm text-navy-950 placeholder:text-slate-400 focus:border-gold-500 focus:bg-white focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -304,14 +305,14 @@ export default function MedicalTourismPage() {
                     setCurrentPage(1);
                   }}
                   aria-label="مسح البحث"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 cursor-pointer"
+                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 cursor-pointer"
                 >
-                  <X size={15} />
+                  <X size={13} className="sm:w-[15px] sm:h-[15px]" />
                 </button>
               )}
             </div>
 
-            <div className="sm:col-span-4">
+            <div className="col-span-4">
               <select
                 value={selectedTownId}
                 onChange={(e) => {
@@ -319,7 +320,7 @@ export default function MedicalTourismPage() {
                   handleSelectTown(val);
                 }}
                 aria-label="اختر المدينة"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-950 focus:border-gold-500 focus:bg-white focus:outline-none"
+                className="w-full h-full rounded-xl border border-slate-200 bg-slate-50 px-2 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-bold text-navy-950 truncate focus:border-gold-500 focus:bg-white focus:outline-none"
               >
                 <option value="all">
                   كل المدن ({availableTowns.filter((t) => t.centers.length > 0).length} مدينة مفعّلة)
@@ -332,30 +333,33 @@ export default function MedicalTourismPage() {
               </select>
             </div>
 
-            <div className="sm:col-span-3 flex items-center gap-2">
+            <div className="col-span-3 flex items-center gap-1 sm:gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setGiftOnly((prev) => !prev);
                   setCurrentPage(1);
                 }}
-                className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
+                className={`flex-1 min-w-0 h-full inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl border px-1.5 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                   giftOnly
-                    ? 'border-gold-500 bg-gold-50 text-navy-950'
+                    ? 'border-gold-500 bg-gold-50 text-navy-950 shadow-sm'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-gold-400'
                 }`}
               >
-                <Gift size={14} className="text-gold-600 shrink-0" />
-                <span>عروض خاصة</span>
+                <Gift size={13} className="text-gold-600 shrink-0 sm:w-3.5 sm:h-3.5" />
+                <span className="truncate">عروض خاصة</span>
               </button>
 
               {(selectedRegionId !== 'all' || selectedTownId !== 'all' || searchQuery || giftOnly) && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600 hover:border-navy-900 hover:text-navy-950 transition cursor-pointer"
+                  title="إعادة ضبط"
+                  aria-label="إعادة ضبط"
+                  className="shrink-0 h-full inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-2 sm:px-3 py-2 sm:py-2.5 text-xs font-bold text-slate-600 hover:border-navy-900 hover:text-navy-950 transition cursor-pointer"
                 >
-                  إعادة ضبط
+                  <RotateCcw size={13} className="sm:hidden" />
+                  <span className="hidden sm:inline">إعادة ضبط</span>
                 </button>
               )}
             </div>
