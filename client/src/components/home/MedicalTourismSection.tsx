@@ -212,7 +212,7 @@ export default function MedicalTourismSection({
             href="/medical-tourism"
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-navy-900/20 bg-navy-900 hover:bg-navy-800 px-6 py-3.5 text-xs font-bold text-gold-300 transition-all hover:scale-105 active:scale-95 shadow-sm text-center"
           >
-            <span>تفاصيل وجهات الاستشفاء الـ {totalCount}</span>
+            <span>الشبكة الطبية (+285 مركزاً) ووجهات الاستشفاء الـ {totalCount}</span>
           </Link>
 
           <Link
@@ -256,15 +256,15 @@ export default function MedicalTourismSection({
                   <span className="text-gold-gradient">40% - 50%</span>
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  احصل على عضوية نادي SA العلاجي لاستفادة حصرية من خصومات باقات الاستشفاء والفحوصات الطبية الشاملة، وأولوية التنسيق بالمستشفيات والمراكز المعتمدة في المملكة مع مرافق طبي واستقبال بسيارات VIP.
+                  احصل على عضوية نادي SA العلاجي للاستفادة الحصرية من الشبكة الطبية المعتمدة التي تضم أكثر من 285 مستشفى ومركزاً طبياً ومختبراً وصيدلية في مختلف مناطق ومدن المملكة، مع خصومات فورية وأولوية تنسيق ومرافق طبي واستقبال بسيارات VIP.
                 </p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 pt-1 text-right">
                 {[
-                  { text: 'خصومات حتى 40% - 50% على الباقات العلاجية', icon: HeartPulse },
-                  { text: 'أولوية الحجز بالمستشفيات والمراكز المعتمدة', icon: ShieldCheck },
-                  { text: 'تخطيط برامج استشفائية وعلاجية مخصصة', icon: Sparkles },
+                  { text: 'خصومات فورية حتى 40% - 50%+ في الشبكة الطبية', icon: HeartPulse },
+                  { text: 'أكثر من 285 مستشفى ومركزاً ومختبراً معتمداً', icon: ShieldCheck },
+                  { text: 'تغطية شاملة لمناطق ومدن المملكة مع خرائط الوصول', icon: MapPin },
                   { text: 'مرافق طبي واستقبال خاص بسيارات VIP', icon: Crown },
                 ].map((item, idx) => {
                   const Icon = item.icon;
