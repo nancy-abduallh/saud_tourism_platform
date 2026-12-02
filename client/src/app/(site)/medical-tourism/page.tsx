@@ -2,18 +2,25 @@
 
 import React, { useMemo, useState } from 'react';
 import {
+  BadgePercent,
   Building2,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
+  FileText,
   Gift,
+  Globe,
   MapPin,
+  Phone,
   Search,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Stethoscope,
   X,
 } from 'lucide-react';
 import rawData from '@/lib/medical-network-data.json';
+import rawDetails from '@/lib/medical-center-details.json';
 
 interface MedicalCenter {
   id: string;
@@ -41,7 +48,24 @@ interface MedicalNetworkData {
   towns: MedicalTown[];
 }
 
+interface MedicalDiscountItem {
+  label: string;
+  value: string;
+}
+
+interface MedicalCenterDetail {
+  id: string;
+  name: string;
+  discounts: MedicalDiscountItem[];
+  address: string;
+  phone: string;
+  mobile: string;
+  website: string;
+  mapUrl: string;
+}
+
 const DATA = rawData as MedicalNetworkData;
+const DETAILS_MAP = rawDetails as Record<string, MedicalCenterDetail>;
 const PAGE_SIZE = 24;
 
 export default function MedicalTourismPage() {
@@ -50,6 +74,12 @@ export default function MedicalTourismPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [giftOnly, setGiftOnly] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCenter, setSelectedCenter] = useState<{
+    center: MedicalCenter;
+    town: MedicalTown;
+    regionName: string;
+  } | null>(null);
+  const [detailTab, setDetailTab] = useState<'discounts' | 'info' | 'map'>('discounts');
 
   const regionMap = useMemo(() => {
     const map = new Map<number, MedicalRegion>();
@@ -413,22 +443,44 @@ export default function MedicalTourismPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-            {paginatedCenters.map(({ center, town, regionName }) => (
+            {paginatedCenters.map(({ center, town, regionName }) => {
+              const hasDetails = Boolean(DETAILS_MAP[center.id]);
+              return (
               <article
                 key={`${town.id}-${center.id}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md"
+                onClick={() => {
+                  setSelectedCenter({ center, town, regionName });
+                  setDetailTab('discounts');
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedCenter({ center, town, regionName });
+                    setDetailTab('discounts');
+                  }
+                }}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-navy-900">
                       {center.category}
                     </span>
-                    {center.gift && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 border border-gold-300 px-2.5 py-0.5 text-[10.5px] font-black text-gold-800">
-                        <Gift size={11} />
-                        عرض خاص
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1">
+                      {hasDetails && (
+                        <span className="rounded-full bg-navy-950/90 px-2 py-0.5 text-[10px] font-bold text-gold-300">
+                          الأسعار والخصم
+                        </span>
+                      )}
+                      {center.gift && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 border border-gold-300 px-2.5 py-0.5 text-[10.5px] font-black text-gold-800">
+                          <Gift size={11} />
+                          عرض خاص
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {/* Circular Gold-Bordered Medallion */}
@@ -461,7 +513,8 @@ export default function MedicalTourismPage() {
                   <span>#{center.id}</span>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -533,6 +586,241 @@ export default function MedicalTourismPage() {
           </div>
         )}
       </section>
+
+      {/* Center Details Modal */}
+      {selectedCenter && (() => {
+        const detail = DETAILS_MAP[selectedCenter.center.id];
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4"
+            onClick={() => setSelectedCenter(null)}
+          >
+            <div
+              className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-gold-400/30 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-3 bg-gradient-to-l from-navy-950 to-navy-900 px-5 py-4 text-white">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold-400 bg-white p-1.5 overflow-hidden">
+                    <img
+                      src={selectedCenter.center.image}
+                      alt={selectedCenter.center.name}
+                      className="h-full w-full rounded-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span className="rounded-full bg-gold-400/20 px-2 py-0.5 text-[10px] font-bold text-gold-300">
+                        {selectedCenter.center.category}
+                      </span>
+                      <span className="text-[11px] text-slate-300">
+                        {selectedCenter.town.name} • {selectedCenter.regionName}
+                      </span>
+                    </div>
+                    <h3 className="text-sm sm:text-base font-black text-white leading-snug">
+                      {selectedCenter.center.name}
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCenter(null)}
+                  aria-label="إغلاق"
+                  className="shrink-0 rounded-full bg-white/10 p-1.5 text-slate-200 hover:bg-white/20 hover:text-white transition cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* 3 Tabs */}
+              <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50 text-xs font-black">
+                <button
+                  type="button"
+                  onClick={() => setDetailTab('discounts')}
+                  className={`flex items-center justify-center gap-1.5 py-3 transition cursor-pointer ${
+                    detailTab === 'discounts'
+                      ? 'border-b-2 border-gold-500 bg-white text-navy-950'
+                      : 'text-slate-500 hover:text-navy-900'
+                  }`}
+                >
+                  <BadgePercent size={15} className="text-gold-600" />
+                  معلومات الخصم
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDetailTab('info')}
+                  className={`flex items-center justify-center gap-1.5 py-3 transition cursor-pointer ${
+                    detailTab === 'info'
+                      ? 'border-b-2 border-gold-500 bg-white text-navy-950'
+                      : 'text-slate-500 hover:text-navy-900'
+                  }`}
+                >
+                  <FileText size={15} className="text-gold-600" />
+                  معلومات المركز
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDetailTab('map')}
+                  className={`flex items-center justify-center gap-1.5 py-3 transition cursor-pointer ${
+                    detailTab === 'map'
+                      ? 'border-b-2 border-gold-500 bg-white text-navy-950'
+                      : 'text-slate-500 hover:text-navy-900'
+                  }`}
+                >
+                  <MapPin size={15} className="text-gold-600" />
+                  الموقع
+                </button>
+              </div>
+
+              {/* Tab Content */}
+              <div className="flex-1 overflow-y-auto p-5">
+                {detailTab === 'discounts' && (
+                  detail && detail.discounts.length > 0 ? (
+                    <div className="space-y-2">
+                      {detail.discounts.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-xs sm:text-sm"
+                        >
+                          <span className="font-semibold text-navy-950 leading-relaxed">
+                            {item.label}
+                          </span>
+                          {item.value && (
+                            <span className="shrink-0 rounded-lg bg-gradient-to-l from-gold-400 to-gold-500 px-3 py-1 text-xs font-black text-navy-950 shadow-sm">
+                              {item.value}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center">
+                      <ShieldCheck size={32} className="mx-auto text-emerald-600" />
+                      <p className="mt-2 text-sm font-black text-navy-950">
+                        خصم الشبكة الطبية: 30% - 80%
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        تفاصيل الأسعار التفصيلية لهذا المركز قيد التحديث. يرجى إبراز البطاقة عند الاستقبال للاستفادة من الخصم المعتمد.
+                      </p>
+                    </div>
+                  )
+                )}
+
+                {detailTab === 'info' && (
+                  <div className="space-y-3">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div className="text-[11px] font-bold text-slate-500 mb-1">اسم المركز</div>
+                      <div className="text-sm font-black text-navy-950">
+                        {detail?.name || selectedCenter.center.name}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div className="text-[11px] font-bold text-slate-500 mb-1">المدينة والمنطقة</div>
+                      <div className="text-sm font-bold text-navy-950">
+                        {selectedCenter.town.name} — {selectedCenter.regionName}
+                      </div>
+                    </div>
+                    {detail?.address && (
+                      <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                        <MapPin size={16} className="text-gold-600 shrink-0 mt-0.5" />
+                        <div>
+                          <div className="text-[11px] font-bold text-slate-500">العنوان</div>
+                          <div className="text-sm font-bold text-navy-950">{detail.address}</div>
+                        </div>
+                      </div>
+                    )}
+                    {detail?.phone && (
+                      <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                        <Phone size={16} className="text-gold-600 shrink-0" />
+                        <div>
+                          <div className="text-[11px] font-bold text-slate-500">هاتف</div>
+                          <a
+                            href={`tel:${detail.phone.replace(/[^\d+]/g, '')}`}
+                            className="text-sm font-black text-navy-950 hover:text-gold-600"
+                            dir="ltr"
+                          >
+                            {detail.phone}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                    {detail?.mobile && (
+                      <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                        <Smartphone size={16} className="text-gold-600 shrink-0" />
+                        <div>
+                          <div className="text-[11px] font-bold text-slate-500">جوال</div>
+                          <a
+                            href={`tel:${detail.mobile.replace(/[^\d+]/g, '')}`}
+                            className="text-sm font-black text-navy-950 hover:text-gold-600"
+                            dir="ltr"
+                          >
+                            {detail.mobile}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                    {detail?.website && (
+                      <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                        <Globe size={16} className="text-gold-600 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold text-slate-500">الموقع الإلكتروني</div>
+                          <a
+                            href={detail.website.startsWith('http') ? detail.website : `https://${detail.website}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm font-bold text-navy-950 hover:text-gold-600 break-all"
+                          >
+                            {detail.website}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                    {!detail && (
+                      <p className="text-xs text-slate-500 text-center py-2">
+                        بيانات التواصل التفصيلية قيد الإضافة لهذا المركز (#{selectedCenter.center.id}).
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {detailTab === 'map' && (
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
+                    <MapPin size={36} className="mx-auto text-gold-600" />
+                    <h4 className="mt-2 text-sm font-black text-navy-950">
+                      موقع {selectedCenter.center.name}
+                    </h4>
+                    {detail?.address && (
+                      <p className="mt-1 text-xs text-slate-600">{detail.address}</p>
+                    )}
+                    {detail?.mapUrl ? (
+                      <a
+                        href={detail.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-gold-400 to-gold-500 px-5 py-2.5 text-xs font-black text-navy-950 shadow-sm hover:brightness-105 transition"
+                      >
+                        <ExternalLink size={14} />
+                        الذهاب إلى الموقع على خرائط قوقل
+                      </a>
+                    ) : (
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedCenter.center.name} ${selectedCenter.town.name}`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-navy-950 px-5 py-2.5 text-xs font-black text-gold-300 hover:bg-navy-900 transition"
+                      >
+                        <ExternalLink size={14} />
+                        البحث عن الموقع في خرائط قوقل
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
