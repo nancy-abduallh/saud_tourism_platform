@@ -198,28 +198,14 @@ export default function MedicalTourismSection({
           ))}
         </div>
 
-        {/* View All Destinations Button */}
+        {/* View All Medical Network Button */}
         <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
           <Link
-            href="/packages?category=WELLNESS"
+            href="/medical-tourism"
             className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold-gradient px-8 py-3.5 text-xs font-black text-navy-950 shadow-gold transition-all hover:scale-105 active:scale-95 group text-center"
           >
-            <span>استعراض باقات السياحة العلاجية والحجز الفوري</span>
+            <span>استعراض الشبكة الطبية في المملكة (2,601 مركزاً معتمداً)</span>
             <span className="transition-transform group-hover:-translate-x-1">←</span>
-          </Link>
-
-          <Link
-            href="/medical-tourism"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-navy-900/20 bg-navy-900 hover:bg-navy-800 px-6 py-3.5 text-xs font-bold text-gold-300 transition-all hover:scale-105 active:scale-95 shadow-sm text-center"
-          >
-            <span>الشبكة الطبية (+285 مركزاً) ووجهات الاستشفاء الـ {totalCount}</span>
-          </Link>
-
-          <Link
-            href="/medical-tourism#booking-form-section"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3.5 text-xs font-bold text-slate-800 transition-all hover:scale-105 active:scale-95 shadow-sm text-center"
-          >
-            <span>طلب برنامج استشفائي خاص</span>
           </Link>
         </div>
 
@@ -256,15 +242,15 @@ export default function MedicalTourismSection({
                   <span className="text-gold-gradient">40% - 50%</span>
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  احصل على عضوية نادي SA العلاجي للاستفادة الحصرية من الشبكة الطبية المعتمدة التي تضم أكثر من 285 مستشفى ومركزاً طبياً ومختبراً وصيدلية في مختلف مناطق ومدن المملكة، مع خصومات فورية وأولوية تنسيق ومرافق طبي واستقبال بسيارات VIP.
+                  احصل على عضوية نادي SA العلاجي للاستفادة الحصرية من الشبكة الطبية المعتمدة التي تضم 2,601 مستشفى ومركزاً طبياً ومختبراً وصيدلية في 6 مناطق و56 مدينة بالمملكة، مع خصومات فورية وأولوية تنسيق ومرافق طبي واستقبال بسيارات VIP.
                 </p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 pt-1 text-right">
                 {[
-                  { text: 'خصومات فورية حتى 40% - 50%+ في الشبكة الطبية', icon: HeartPulse },
-                  { text: 'أكثر من 285 مستشفى ومركزاً ومختبراً معتمداً', icon: ShieldCheck },
-                  { text: 'تغطية شاملة لمناطق ومدن المملكة مع خرائط الوصول', icon: MapPin },
+                  { text: 'خصومات فورية حتى 30% - 80% في الشبكة الطبية', icon: HeartPulse },
+                  { text: '2,601 مستشفى ومركزاً ومختبراً معتمداً', icon: ShieldCheck },
+                  { text: 'تغطية شاملة لـ 6 مناطق و56 مدينة بالمملكة', icon: MapPin },
                   { text: 'مرافق طبي واستقبال خاص بسيارات VIP', icon: Crown },
                 ].map((item, idx) => {
                   const Icon = item.icon;
@@ -282,10 +268,10 @@ export default function MedicalTourismSection({
 
               <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3">
                 <Link
-                  href="/medical-tourism#booking-form-section"
+                  href="/medical-tourism"
                   className="btn-gold !py-3 !px-6 text-xs font-black shadow-gold text-center justify-center"
                 >
-                  احجز باقتك العلاجية وانضم للنادي
+                  تصفح الشبكة الطبية وانضم للنادي
                 </Link>
                 <a
                   href={`https://wa.me/${waPhone}?text=${encodeURIComponent(

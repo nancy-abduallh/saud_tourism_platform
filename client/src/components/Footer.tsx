@@ -304,7 +304,7 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                 </span>
               </h4>
               <p className="mt-1 text-xs text-white/70 leading-relaxed max-w-2xl">
-                أكثر من 285 مستشفى ومركزاً ومختبراً وصيدلية في مختلف مناطق ومدن المملكة بخصومات فورية تصل إلى 40% - 50%+، بالإضافة إلى 7 وجهات استشفائية طبيعية.
+                2,601 مستشفى ومركزاً ومختبراً وصيدلية في 6 مناطق و56 مدينة بالمملكة بخصومات طبية حصرية تصل من 30% إلى 80%.
               </p>
             </div>
           </div>
@@ -316,10 +316,10 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
               <span>استعراض الشبكة الطبية</span>
             </Link>
             <Link
-              href="/medical-tourism#booking-form-section"
+              href="/club"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold-400/40 bg-navy-950/70 hover:bg-gold-400 hover:text-navy-950 px-4 py-2.5 text-xs font-bold text-gold-300 transition"
             >
-              <span>احجز برنامجك العلاجي</span>
+              <span>انضم لنادي SA العلاجي</span>
             </Link>
           </div>
         </div>
