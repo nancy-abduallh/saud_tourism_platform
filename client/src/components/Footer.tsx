@@ -112,6 +112,18 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                     className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
                   />
                 </div>
+                <div className="grid grid-cols-2 items-center gap-3 pt-1">
+                  <img
+                    src="/images/footer/ministry-of-tourism.jpg"
+                    alt="وزارة السياحة - Ministry of Tourism"
+                    className="h-10 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                  />
+                  <img
+                    src="/images/footer/cbahi.jpg"
+                    alt="CBAHI - المركز السعودي لاعتماد المنشآت الصحية"
+                    className="h-10 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                  />
+                </div>
               </div>
 
               <p className="text-xs sm:text-sm leading-relaxed text-white/70 pt-1">
