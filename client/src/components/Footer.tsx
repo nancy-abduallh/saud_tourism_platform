@@ -87,36 +87,30 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
               </div>
 
               {/* Partner Logo & Accreditations */}
-              <div className="rounded-2xl border border-gold-400/30 bg-white/95 p-3.5 shadow-lg shadow-black/25">
-                <div className="flex justify-center pb-2.5">
+              <div className="pt-2 space-y-3">
+                <div className="flex justify-start">
                   <img
                     src="/images/footer/our-world-logo.png"
                     alt="عالمنا والأعمال للسياحة - Our World and Business Tourism"
                     className="h-14 w-auto object-contain"
                   />
                 </div>
-                <div className="grid grid-cols-3 items-center gap-2 border-t border-slate-200/80 pt-2.5">
-                  <div className="flex items-center justify-center rounded-lg bg-white p-1">
-                    <img
-                      src="/images/footer/mta-badge.jpg"
-                      alt="Medical Tourism Association"
-                      className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-center rounded-lg bg-white p-1">
-                    <img
-                      src="/images/footer/iso-9001.jpg"
-                      alt="ISO 9001:2015 Quality Management System"
-                      className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-center rounded-lg bg-white p-1">
-                    <img
-                      src="/images/footer/gha-certification.jpg"
-                      alt="Global Healthcare Accreditation - Medical Travel Facilitator"
-                      className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
-                    />
-                  </div>
+                <div className="grid grid-cols-3 items-center gap-3 pt-1">
+                  <img
+                    src="/images/footer/mta-badge.jpg"
+                    alt="Medical Tourism Association"
+                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                  />
+                  <img
+                    src="/images/footer/iso-9001.jpg"
+                    alt="ISO 9001:2015 Quality Management System"
+                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                  />
+                  <img
+                    src="/images/footer/gha-certification.jpg"
+                    alt="Global Healthcare Accreditation - Medical Travel Facilitator"
+                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                  />
                 </div>
               </div>
 
