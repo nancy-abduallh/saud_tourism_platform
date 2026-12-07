@@ -65,11 +65,28 @@ interface MedicalCenterDetail {
   mapUrl: string;
 }
 
-const DATA = rawData as MedicalNetworkData;
-const DETAILS_MAP = rawDetails as Record<string, MedicalCenterDetail>;
+const INITIAL_DATA = rawData as MedicalNetworkData;
+const INITIAL_DETAILS_MAP = rawDetails as Record<string, MedicalCenterDetail>;
 const PAGE_SIZE = 24;
 
 export default function MedicalTourismPage() {
+  const [DATA, setNetworkData] = useState<MedicalNetworkData>(INITIAL_DATA);
+  const [DETAILS_MAP, setDetailsMap] = useState<Record<string, MedicalCenterDetail>>(INITIAL_DETAILS_MAP);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/medical-tourism', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!active || !json?.regions || !json?.towns) return;
+        setNetworkData({ regions: json.regions, towns: json.towns });
+        if (json.details) setDetailsMap(json.details);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [selectedRegionId, setSelectedRegionId] = useState<number | 'all'>('all');
   const [selectedTownId, setSelectedTownId] = useState<number | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
