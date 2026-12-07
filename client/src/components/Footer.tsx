@@ -95,33 +95,31 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                     className="h-14 w-auto object-contain"
                   />
                 </div>
-                <div className="grid grid-cols-3 items-center gap-3 pt-1">
+                <div className="grid grid-cols-5 items-center gap-2 pt-1">
                   <img
                     src="/images/footer/mta-badge.jpg"
                     alt="Medical Tourism Association"
-                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                    className="h-12 w-full object-contain transition-transform duration-200 hover:scale-105"
                   />
                   <img
                     src="/images/footer/iso-9001.jpg"
                     alt="ISO 9001:2015 Quality Management System"
-                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                    className="h-12 w-full object-contain transition-transform duration-200 hover:scale-105"
                   />
                   <img
                     src="/images/footer/gha-certification.jpg"
                     alt="Global Healthcare Accreditation - Medical Travel Facilitator"
-                    className="h-10 w-full object-contain transition-transform duration-200 hover:scale-105"
+                    className="h-12 w-full object-contain transition-transform duration-200 hover:scale-105"
                   />
-                </div>
-                <div className="grid grid-cols-2 items-center gap-3 pt-1">
                   <img
                     src="/images/footer/ministry-of-tourism.jpg"
                     alt="وزارة السياحة - Ministry of Tourism"
-                    className="h-10 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                    className="h-12 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
                   />
                   <img
                     src="/images/footer/cbahi.jpg"
                     alt="CBAHI - المركز السعودي لاعتماد المنشآت الصحية"
-                    className="h-10 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                    className="h-12 w-full object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
                   />
                 </div>
               </div>
