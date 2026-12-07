@@ -88,47 +88,47 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
 
               {/* Partner Logo & Accreditations */}
               <div className="pt-2 space-y-3">
-                <div className="inline-flex rounded-xl border border-gold-400/30 bg-white/5 p-2 shadow-md shadow-black/20 backdrop-blur-sm">
+                <div className="inline-flex overflow-hidden rounded-xl border border-gold-400/40 shadow-md shadow-black/25">
                   <img
                     src="/images/footer/our-world-logo.png"
                     alt="عالمنا والأعمال للسياحة - Our World and Business Tourism"
-                    className="h-14 w-auto rounded-lg object-contain"
+                    className="h-16 w-auto rounded-xl object-cover"
                   />
                 </div>
-                <div className="grid grid-cols-5 items-center gap-2 pt-1">
-                  <div className="flex items-center justify-center rounded-xl border border-gold-400/25 bg-white/5 p-1.5 shadow-sm transition-all duration-200 hover:border-gold-400/60 hover:bg-white/10">
+                <div className="grid grid-cols-5 items-center gap-2.5 pt-1">
+                  <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 shadow-sm transition-all duration-200 hover:border-gold-400/70">
                     <img
                       src="/images/footer/mta-badge.jpg"
                       alt="Medical Tourism Association"
-                      className="h-11 w-full rounded-lg object-contain transition-transform duration-200 hover:scale-105"
+                      className="h-full w-full rounded-xl object-cover transition-transform duration-200 hover:scale-105"
                     />
                   </div>
-                  <div className="flex items-center justify-center rounded-xl border border-gold-400/25 bg-white/5 p-1.5 shadow-sm transition-all duration-200 hover:border-gold-400/60 hover:bg-white/10">
+                  <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 shadow-sm transition-all duration-200 hover:border-gold-400/70">
                     <img
                       src="/images/footer/iso-9001.jpg"
                       alt="ISO 9001:2015 Quality Management System"
-                      className="h-11 w-full rounded-lg object-contain transition-transform duration-200 hover:scale-105"
+                      className="h-full w-full rounded-xl object-cover transition-transform duration-200 hover:scale-105"
                     />
                   </div>
-                  <div className="flex items-center justify-center rounded-xl border border-gold-400/25 bg-white/5 p-1.5 shadow-sm transition-all duration-200 hover:border-gold-400/60 hover:bg-white/10">
+                  <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 shadow-sm transition-all duration-200 hover:border-gold-400/70">
                     <img
                       src="/images/footer/gha-certification.jpg"
                       alt="Global Healthcare Accreditation - Medical Travel Facilitator"
-                      className="h-11 w-full rounded-lg object-contain transition-transform duration-200 hover:scale-105"
+                      className="h-full w-full rounded-xl object-cover transition-transform duration-200 hover:scale-105"
                     />
                   </div>
-                  <div className="flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-1.5 shadow-sm transition-all duration-200 hover:border-white/25">
+                  <div className="h-14 overflow-hidden rounded-xl border border-white/15 shadow-sm transition-all duration-200 hover:border-white/30">
                     <img
                       src="/images/footer/ministry-of-tourism.jpg"
                       alt="وزارة السياحة - Ministry of Tourism"
-                      className="h-11 w-full rounded-lg object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                      className="h-full w-full rounded-xl object-cover grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
                     />
                   </div>
-                  <div className="flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-1.5 shadow-sm transition-all duration-200 hover:border-white/25">
+                  <div className="h-14 overflow-hidden rounded-xl border border-white/15 shadow-sm transition-all duration-200 hover:border-white/30">
                     <img
                       src="/images/footer/cbahi.jpg"
                       alt="CBAHI - المركز السعودي لاعتماد المنشآت الصحية"
-                      className="h-11 w-full rounded-lg object-contain grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
+                      className="h-full w-full rounded-xl object-cover grayscale opacity-45 transition-opacity duration-200 hover:opacity-70"
                     />
                   </div>
                 </div>
