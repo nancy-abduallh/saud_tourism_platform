@@ -96,11 +96,11 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                   />
                 </div>
                 <div className="grid grid-cols-5 items-center gap-2.5 pt-1">
-                  <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 shadow-sm transition-all duration-200 hover:border-gold-400/70">
+                  <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 bg-white p-1 shadow-sm transition-all duration-200 hover:border-gold-400/70">
                     <img
                       src="/images/footer/mta-badge.jpg"
                       alt="Medical Tourism Association"
-                      className="h-full w-full rounded-xl object-cover transition-transform duration-200 hover:scale-105"
+                      className="h-full w-full rounded-lg object-contain transition-transform duration-200 hover:scale-105"
                     />
                   </div>
                   <div className="h-14 overflow-hidden rounded-xl border border-gold-400/35 shadow-sm transition-all duration-200 hover:border-gold-400/70">
