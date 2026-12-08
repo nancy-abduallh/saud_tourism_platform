@@ -1,7 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import CapacitorBridge from '@/components/CapacitorBridge';
 import './globals.css';
 
 const BASE_URL = 'https://saudtourism.ksaplatforms.com';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#060D1F',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -132,7 +141,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootStructuredData) }}
         />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <CapacitorBridge />
+        {children}
+      </body>
     </html>
   );
 }

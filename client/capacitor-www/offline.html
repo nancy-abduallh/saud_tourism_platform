@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SA للسياحة — لا يوجد اتصال</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0E1D40 0%, #060D1F 70%);
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Cairo', 'Tajawal', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(10, 22, 49, 0.92);
+      border: 1px solid rgba(217, 181, 99, 0.35);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(217, 181, 99, 0.6);
+      background: linear-gradient(135deg, rgba(217, 181, 99, 0.18), rgba(10, 22, 49, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #E8CF8A;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #B3C3EA;
+      margin-bottom: 24px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #060D1F;
+      background: linear-gradient(135deg, #FFF0B8 0%, #F3D37A 35%, #DFB34F 70%, #F9E59D 100%);
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">SA</div>
+    <h1>انقطع الاتصال بالإنترنت</h1>
+    <p>يرجى التحقق من اتصالك بالشبكة لإعادة تحميل تجارب وباقات SA للسياحة.</p>
+    <button class="btn" onclick="window.location.href='https://saudtourism.ksaplatforms.com'">
+      إعادة المحاولة
+    </button>
+  </main>
+</body>
+</html>
