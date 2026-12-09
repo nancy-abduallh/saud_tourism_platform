@@ -4,24 +4,27 @@
 @tailwind components;
 @tailwind utilities;
 
-.allura-regular, .font-allura {
+.allura-regular,
+.font-allura {
   font-family: "Allura", cursive !important;
   font-weight: 400;
   font-style: normal;
 }
 
-.dancing-script, .font-dancing {
+.dancing-script,
+.font-dancing {
   font-family: "Dancing Script", cursive !important;
   font-optical-sizing: auto;
   font-style: normal;
 }
 
-html { 
+html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
   max-width: 100%;
 }
+
 body {
   font-family: 'Tajawal', 'Cairo', 'Noto Sans Arabic', Arial, sans-serif;
   @apply bg-white text-navy-900 antialiased;
@@ -30,12 +33,17 @@ body {
   overflow-x: clip;
   max-width: 100%;
 }
-::selection { background: #c9a24b; color: #0a1631; }
+
+::selection {
+  background: #c9a24b;
+  color: #0a1631;
+}
 
 /* Safe Area Insets for iOS & Android Mobile Apps */
 .pb-safe {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
 }
+
 .bottom-nav-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
 }
@@ -50,13 +58,16 @@ body {
   width: 7px;
   height: 5px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #e8cf8a, #c9a24b);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #dfb758;
 }
@@ -67,6 +78,7 @@ body {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
+
 .scrollbar-none::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;
@@ -77,11 +89,14 @@ body {
 }
 
 @layer components {
-  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
 
   .btn-gold {
     @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gold-gradient px-6 py-3 font-bold text-navy-950 shadow-gold transition duration-300 hover:-translate-y-0.5 hover:shadow-goldlg disabled:opacity-60;
   }
+
   .btn-gold::after {
     content: '';
     position: absolute;
@@ -90,24 +105,34 @@ body {
     transform: translateX(130%);
     transition: transform 0.9s;
   }
-  .btn-gold:hover::after { transform: translateX(-130%); }
+
+  .btn-gold:hover::after {
+    transform: translateX(-130%);
+  }
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold-400/70 px-6 py-3 font-bold text-gold-200 transition duration-300 hover:bg-gold-400 hover:text-navy-950;
   }
-  .glass { @apply border border-white/20 bg-white/10 backdrop-blur-xl; }
+
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-xl;
+  }
+
   .text-gold-gradient {
     @apply bg-gold-gradient bg-clip-text text-transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
+
   .bg-pattern {
     background-image: radial-gradient(rgba(201, 162, 75, 0.15) 1px, transparent 1px);
     background-size: 24px 24px;
   }
+
   .field {
     @apply w-full rounded-xl border border-navy-100 bg-white px-4 py-3 text-navy-900 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20;
   }
+
   .field-dark {
     @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/40 transition focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20;
   }
@@ -146,60 +171,122 @@ body {
     scrollbar-width: thin;
     scrollbar-color: #c9a24b rgba(8, 18, 38, 0.4);
   }
+
   .custom-select-menu::-webkit-scrollbar {
     width: 6px;
   }
+
   .custom-select-menu::-webkit-scrollbar-track {
     background: rgba(8, 18, 38, 0.5);
     border-radius: 8px;
     margin: 6px 0;
   }
+
   .custom-select-menu::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg, #e8cf8a, #c9a24b);
     border-radius: 8px;
   }
+
   .custom-select-menu::-webkit-scrollbar-thumb:hover {
     background: #dfb758;
   }
 
   @keyframes heroProgress {
-    0% { width: 0%; }
-    100% { width: 100%; }
+    0% {
+      width: 0%;
+    }
+
+    100% {
+      width: 100%;
+    }
   }
 }
 
 
 /* =========================================================
+   Footer switching: website footer vs. app footer
+   ========================================================= */
+.native-footer {
+  display: none;
+}
+
+html.capacitor-native .web-footer {
+  display: none;
+}
+
+html.capacitor-native .native-footer {
+  display: block;
+}
+
+
+/* =========================================================
    Capacitor native app only
-   These rules are activated by CapacitorBridge at runtime.
-   The normal website/mobile responsive layout is unchanged.
+   Activated by the inline script in app/layout.tsx (and CapacitorBridge).
+   The normal website / mobile-responsive layout is unchanged.
    ========================================================= */
 html.capacitor-native {
-  --native-top-inset: max(env(safe-area-inset-top, 0px), 24px);
-  --native-bottom-inset: max(env(safe-area-inset-bottom, 0px), 22px);
-  --native-bottom-nav-height: 76px;
+  /* Android: MainActivity.java already pads the web view by the status/nav bars → 0 here.
+     iOS: the web view is full-screen, so use the real safe-area values. */
+  --native-top-inset: 0px;
+  --native-bottom-inset: 0px;
+  --native-bottom-nav-height: 68px;
 }
 
-html.capacitor-native body {
-  /* Keep page/footer content clear of the fixed native bottom navigation. */
-  padding-bottom: calc(var(--native-bottom-nav-height) + var(--native-bottom-inset));
+html.capacitor-ios {
+  --native-top-inset: env(safe-area-inset-top, 0px);
+  --native-bottom-inset: env(safe-area-inset-bottom, 0px);
 }
 
+/* ---------- Upper navbar: always solid, never see-through ---------- */
 html.capacitor-native .site-header {
-  /* The header remains visually over the hero, but starts below Android's status bar. */
   padding-top: var(--native-top-inset);
-  background-clip: padding-box;
+  background-color: #060d1f !important;
+  background-image: linear-gradient(180deg, #0b1a3a 0%, #060d1f 100%) !important;
+  border-bottom: 1px solid rgba(217, 181, 99, 0.5) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The header grew by the inset, so push the page down by the same amount */
+html.capacitor-native .site-main {
+  padding-top: var(--native-top-inset);
 }
 
 html.capacitor-native .native-header-row {
-  min-height: 64px;
+  height: 60px;
+  min-height: 60px;
+  gap: 8px;
+}
+
+html.capacitor-native .native-brand-logo {
+  width: 42px;
+  height: 42px;
+}
+
+html.capacitor-native .native-icon-btn,
+html.capacitor-native .native-live-btn {
+  height: 42px;
+  background: rgba(217, 181, 99, 0.16);
+  border: 1px solid rgba(232, 207, 138, 0.55);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.capacitor-native .native-icon-btn {
+  width: 42px;
+}
+
+/* ---------- Bottom navigation ---------- */
+html.capacitor-native body {
+  /* keep page content clear of the fixed bottom navigation */
+  padding-bottom: calc(var(--native-bottom-nav-height) + max(var(--native-bottom-inset), 6px));
 }
 
 html.capacitor-native .mobile-bottom-nav {
-  padding-bottom: var(--native-bottom-inset);
-  background: linear-gradient(180deg, rgba(8, 18, 38, 0.97), rgba(6, 13, 31, 0.995));
-  border-top-color: rgba(217, 181, 99, 0.38);
-  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.48);
+  padding-bottom: max(var(--native-bottom-inset), 6px);
+  background: linear-gradient(180deg, rgba(8, 18, 38, 0.98), rgba(6, 13, 31, 1));
+  border-top-color: rgba(217, 181, 99, 0.45);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
@@ -221,13 +308,23 @@ html.capacitor-native .native-bottom-nav-special-icon {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(6, 13, 31, 0.96);
 }
 
+/* Scroll-to-top button must sit above the native bottom nav */
+html.capacitor-native div:has(> button[aria-label='للأعلى']) {
+  bottom: calc(var(--native-bottom-nav-height) + max(var(--native-bottom-inset), 6px) + 14px) !important;
+}
+
 @media (max-width: 380px) {
   html.capacitor-native .native-header-row {
-    gap: 6px;
+    gap: 5px;
   }
 
-  html.capacitor-native .native-header-row > div:last-child {
-    gap: 6px;
+  html.capacitor-native .native-header-actions {
+    gap: 5px;
+  }
+
+  html.capacitor-native .native-live-btn {
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   html.capacitor-native .mobile-bottom-nav-inner {

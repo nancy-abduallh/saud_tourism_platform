@@ -23,21 +23,21 @@ export default function CapacitorBridge() {
     if (!Capacitor.isNativePlatform()) return;
 
     // Scope native-only layout styles to the Capacitor app. The public website
-    // keeps its existing responsive header and bottom navigation.
-    document.documentElement.classList.add('capacitor-native');
+    // keeps its existing responsive header, footer and bottom navigation.
+    // (An inline script in app/layout.tsx adds the same classes earlier, before first paint.)
+    const platform = Capacitor.getPlatform(); // 'android' | 'ios'
+    const root = document.documentElement;
+    root.classList.add('capacitor-native', `capacitor-${platform}`);
 
     let cancelled = false;
     const handles: Array<{ remove: () => Promise<void> }> = [];
 
     const setup = async () => {
       try {
-        await StatusBar.setStyle({ style: Style.Light });
-        if (Capacitor.getPlatform() === 'android') {
-          // Draw edge-to-edge and let the native-only CSS reserve the status-bar
-          // and navigation-bar safe areas.
-          await StatusBar.setOverlaysWebView({ overlay: true });
-          await StatusBar.setBackgroundColor({ color: '#060D1F' });
-        }
+        // Style.Dark = light (white) icons for a dark navy background.
+        await StatusBar.setStyle({ style: Style.Dark });
+        // Android: status/navigation bar colors and insets are handled in MainActivity.java.
+        // iOS: the web view is full-screen; CSS uses env(safe-area-inset-*).
       } catch {
         // Ignore status bar errors on unsupported environments
       }
@@ -106,17 +106,17 @@ export default function CapacitorBridge() {
       const target = ev.target as HTMLElement | null;
       if (!target) return;
       if (target.closest('button, a[href], [role="button"]')) {
-        Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+        Haptics.impact({ style: ImpactStyle.Light }).catch(() => { });
       }
     };
     document.addEventListener('click', onTap, { passive: true });
 
     return () => {
       cancelled = true;
-      document.documentElement.classList.remove('capacitor-native');
+      root.classList.remove('capacitor-native', `capacitor-${platform}`);
       document.removeEventListener('click', onTap);
       for (const h of handles) {
-        h.remove().catch(() => {});
+        h.remove().catch(() => { });
       }
     };
   }, []);

@@ -28,9 +28,15 @@ const config: CapacitorConfig = {
       splashImmersive: true,
     },
     StatusBar: {
-      style: 'LIGHT',
+      // DARK = light icons for a dark background
+      style: 'DARK',
       backgroundColor: '#060D1F',
-      overlaysWebView: true,
+      // Android insets are handled natively in MainActivity.java
+      overlaysWebView: false,
+    },
+    // Insets are handled by MainActivity.java (Android), so the plugin must not add them too
+    SystemBars: {
+      insetsHandling: 'disable',
     },
     PushNotifications: {
       presentationOptions: ['badge', 'sound', 'alert'],
@@ -43,7 +49,9 @@ const config: CapacitorConfig = {
   },
   ios: {
     backgroundColor: '#060D1F',
-    contentInset: 'automatic',
+    // 'never' = the web view is full-screen, so env(safe-area-inset-*) returns real values.
+    // 'automatic' pushes content down natively and makes env() return 0.
+    contentInset: 'never',
     preferredContentMode: 'mobile',
   },
 };

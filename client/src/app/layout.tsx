@@ -126,10 +126,15 @@ const rootStructuredData = {
   ],
 };
 
+// Runs before first paint. Capacitor injects window.Capacitor before the page loads,
+// so the native-only layout (solid navbar, native footer) applies with no flash.
+const nativeEarlyScript = `(function(){try{var c=window.Capacitor;if(c&&c.isNativePlatform&&c.isNativePlatform()){var d=document.documentElement;d.classList.add('capacitor-native','capacitor-'+c.getPlatform());}}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: nativeEarlyScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

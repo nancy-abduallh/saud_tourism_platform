@@ -50,7 +50,7 @@ export default function Header() {
             setLiveSettings(data.settings);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     };
     fetchLive();
     const interval = setInterval(fetchLive, 30000);
@@ -68,8 +68,8 @@ export default function Header() {
     liveStatus === 'LIVE'
       ? 'بث مباشر الآن 🔴'
       : liveStatus === 'ENDED'
-      ? 'تسجيل الحفل 🎬'
-      : 'حفل التدشين ⏳';
+        ? 'تسجيل الحفل 🎬'
+        : 'حفل التدشين ⏳';
 
   const links = [
     { href: '/', label: 'الرئيسية', icon: Compass },
@@ -95,8 +95,8 @@ export default function Header() {
     >
       <LiveBanner settings={liveSettings} />
       <div className="native-header-row container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
-        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <img src="/logo.png" alt="SA للسياحة" className="h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
+        <Link href="/" className="native-brand group flex min-w-0 items-center gap-2.5 sm:gap-3 shrink-0">
+          <img src="/logo.png" alt="SA للسياحة" className="native-brand-logo h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col text-start leading-none">
             <span
               className="allura-regular font-allura text-3xl md:text-4xl leading-none text-gold-gradient drop-shadow-[0_2px_10px_rgba(243,211,122,0.45)]"
@@ -123,13 +123,13 @@ export default function Header() {
                   'relative py-2 transition-colors whitespace-nowrap shrink-0',
                   l.highlight
                     ? clsx(
-                        'flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black shadow-md transition-all whitespace-nowrap shrink-0',
-                        liveStatus === 'LIVE'
-                          ? 'border border-red-500/60 bg-red-600/25 text-red-200 hover:bg-red-600 hover:text-white ring-2 ring-red-500/30'
-                          : liveStatus === 'ENDED'
+                      'flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black shadow-md transition-all whitespace-nowrap shrink-0',
+                      liveStatus === 'LIVE'
+                        ? 'border border-red-500/60 bg-red-600/25 text-red-200 hover:bg-red-600 hover:text-white ring-2 ring-red-500/30'
+                        : liveStatus === 'ENDED'
                           ? 'border border-blue-500/50 bg-blue-500/15 text-blue-200 hover:bg-blue-600 hover:text-white'
                           : 'border border-gold-500/40 bg-gold-500/10 text-gold-300 hover:bg-gold-500 hover:text-navy-950 shadow-gold'
-                      )
+                    )
                     : 'text-white/85 hover:text-gold-300'
                 )}
               >
@@ -142,7 +142,7 @@ export default function Header() {
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="native-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
           <Link href="/packages" className="btn-gold hidden !py-2 !px-4 xl:!py-2.5 xl:!px-5 text-xs xl:text-sm font-black whitespace-nowrap shrink-0 sm:inline-flex">
             احجز الآن
           </Link>
@@ -151,12 +151,12 @@ export default function Header() {
           <Link
             href="/live"
             className={clsx(
-              'flex lg:hidden items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-black transition-all active:scale-95 shadow-sm',
+              'native-live-btn flex lg:hidden items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-black transition-all active:scale-95 shadow-sm',
               liveStatus === 'LIVE'
                 ? 'border border-red-500/70 bg-red-600/25 text-red-200 ring-2 ring-red-500/40 animate-pulse'
                 : liveStatus === 'ENDED'
-                ? 'border border-blue-500/50 bg-blue-500/15 text-blue-200'
-                : 'border border-gold-500/40 bg-gold-500/15 text-gold-300 hover:bg-gold-500 hover:text-navy-950 shadow-gold'
+                  ? 'border border-blue-500/50 bg-blue-500/15 text-blue-200'
+                  : 'border border-gold-500/40 bg-gold-500/15 text-gold-300 hover:bg-gold-500 hover:text-navy-950 shadow-gold'
             )}
             aria-label={liveNavLabel}
           >
@@ -181,7 +181,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex lg:hidden items-center justify-center h-10 w-10 rounded-xl bg-gold-500/15 border border-gold-400/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 active:scale-90 transition-transform shadow-sm"
+            className="native-icon-btn flex lg:hidden items-center justify-center h-10 w-10 rounded-xl bg-gold-500/15 border border-gold-400/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 active:scale-90 transition-transform shadow-sm"
             aria-label="البحث عن باقة أو وجهة"
           >
             <Search size={18} />
@@ -192,7 +192,7 @@ export default function Header() {
             href="https://wa.me/966571713078?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D9%88%D9%86%D8%B3%D9%8A%D8%B1%D8%AC%20SA%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex lg:hidden items-center justify-center h-10 w-10 rounded-xl bg-gold-500/15 border border-gold-400/40 text-gold-300 active:scale-90 transition-transform"
+            className="native-icon-btn flex lg:hidden items-center justify-center h-10 w-10 rounded-xl bg-gold-500/15 border border-gold-400/40 text-gold-300 active:scale-90 transition-transform"
             aria-label="واتساب كونسيرج"
           >
             <MessageCircle size={18} />
