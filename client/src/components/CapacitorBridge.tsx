@@ -22,13 +22,20 @@ export default function CapacitorBridge() {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
 
+    // Scope native-only layout styles to the Capacitor app. The public website
+    // keeps its existing responsive header and bottom navigation.
+    document.documentElement.classList.add('capacitor-native');
+
     let cancelled = false;
     const handles: Array<{ remove: () => Promise<void> }> = [];
 
     const setup = async () => {
       try {
-        await StatusBar.setStyle({ style: Style.Dark });
+        await StatusBar.setStyle({ style: Style.Light });
         if (Capacitor.getPlatform() === 'android') {
+          // Draw edge-to-edge and let the native-only CSS reserve the status-bar
+          // and navigation-bar safe areas.
+          await StatusBar.setOverlaysWebView({ overlay: true });
           await StatusBar.setBackgroundColor({ color: '#060D1F' });
         }
       } catch {
@@ -106,6 +113,7 @@ export default function CapacitorBridge() {
 
     return () => {
       cancelled = true;
+      document.documentElement.classList.remove('capacitor-native');
       document.removeEventListener('click', onTap);
       for (const h of handles) {
         h.remove().catch(() => {});

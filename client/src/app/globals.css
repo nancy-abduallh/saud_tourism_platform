@@ -167,3 +167,71 @@ body {
     100% { width: 100%; }
   }
 }
+
+
+/* =========================================================
+   Capacitor native app only
+   These rules are activated by CapacitorBridge at runtime.
+   The normal website/mobile responsive layout is unchanged.
+   ========================================================= */
+html.capacitor-native {
+  --native-top-inset: max(env(safe-area-inset-top, 0px), 24px);
+  --native-bottom-inset: max(env(safe-area-inset-bottom, 0px), 22px);
+  --native-bottom-nav-height: 76px;
+}
+
+html.capacitor-native body {
+  /* Keep page/footer content clear of the fixed native bottom navigation. */
+  padding-bottom: calc(var(--native-bottom-nav-height) + var(--native-bottom-inset));
+}
+
+html.capacitor-native .site-header {
+  /* The header remains visually over the hero, but starts below Android's status bar. */
+  padding-top: var(--native-top-inset);
+  background-clip: padding-box;
+}
+
+html.capacitor-native .native-header-row {
+  min-height: 64px;
+}
+
+html.capacitor-native .mobile-bottom-nav {
+  padding-bottom: var(--native-bottom-inset);
+  background: linear-gradient(180deg, rgba(8, 18, 38, 0.97), rgba(6, 13, 31, 0.995));
+  border-top-color: rgba(217, 181, 99, 0.38);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.48);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+html.capacitor-native .mobile-bottom-nav-inner {
+  height: var(--native-bottom-nav-height);
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+html.capacitor-native .native-bottom-nav-special {
+  top: -23px;
+}
+
+html.capacitor-native .native-bottom-nav-special-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(6, 13, 31, 0.96);
+}
+
+@media (max-width: 380px) {
+  html.capacitor-native .native-header-row {
+    gap: 6px;
+  }
+
+  html.capacitor-native .native-header-row > div:last-child {
+    gap: 6px;
+  }
+
+  html.capacitor-native .mobile-bottom-nav-inner {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}

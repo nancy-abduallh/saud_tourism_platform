@@ -89,12 +89,12 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: EASE }}
       className={clsx(
-        'fixed inset-x-0 top-0 z-[9995] transition-all duration-500',
+        'site-header fixed inset-x-0 top-0 z-[9995] transition-all duration-500',
         solid ? 'border-b border-gold-500/20 bg-navy-950/90 shadow-lg shadow-black/20 backdrop-blur-xl' : 'bg-gradient-to-b from-navy-950/80 to-transparent',
       )}
     >
       <LiveBanner settings={liveSettings} />
-      <div className="container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
+      <div className="native-header-row container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
         <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
           <img src="/logo.png" alt="SA للسياحة" className="h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col text-start leading-none">

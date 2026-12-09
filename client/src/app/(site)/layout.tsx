@@ -10,7 +10,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header />
-      <main className="overflow-x-clip max-w-full">{children}</main>
+      <main className="site-main overflow-x-clip max-w-full">{children}</main>
       <Footer settings={settings} />
       <FloatingActions settings={settings} />
       <MobileBottomNav settings={settings} />
