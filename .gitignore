@@ -39,3 +39,7 @@ Thumbs.db
 powershell.cmd
 
 /package-lock.json
+
+# Local backups and temporary files
+*.zip
+*.tmp
