@@ -1,3 +1,4 @@
+
 workflows:
   capacitor-ios-and-android:
     name: SA Tourism Capacitor iOS & Android
@@ -25,10 +26,34 @@ workflows:
           cd client
           npx cap sync
 
-      - name: Build iOS simulator / archive (unsigned)
+      - name: Build unsigned iOS archive
         script: |
           cd client/ios/App
-          xcodebuild -scheme App -configuration Release -sdk iphoneos -archivePath $CM_BUILD_DIR/App.xcarchive archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+
+          xcodebuild \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$CM_BUILD_DIR/App.xcarchive" \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package unsigned IPA for BrowserStack
+        script: |
+          mkdir -p "$CM_BUILD_DIR/ipa/Payload"
+
+          cp -R \
+            "$CM_BUILD_DIR/App.xcarchive/Products/Applications/App.app" \
+            "$CM_BUILD_DIR/ipa/Payload/"
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$CM_BUILD_DIR/ipa/Payload" \
+            "$CM_BUILD_DIR/SaudTourism-unsigned.ipa"
+
+          ls -lh "$CM_BUILD_DIR/SaudTourism-unsigned.ipa"
 
     artifacts:
       - $CM_BUILD_DIR/App.xcarchive
+      - $CM_BUILD_DIR/SaudTourism-unsigned.ipa
