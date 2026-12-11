@@ -15,6 +15,7 @@ workflows:
         script: |
           node --version
           npm --version
+          xcodebuild -version
 
       - name: Install dependencies
         script: |
@@ -25,6 +26,10 @@ workflows:
         script: |
           cd client
           npx cap sync
+
+      # ----------------------------------------
+      # 1. Build unsigned iOS archive
+      # ----------------------------------------
 
       - name: Build unsigned iOS archive
         script: |
@@ -40,6 +45,10 @@ workflows:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
+      # ----------------------------------------
+      # 2. Package unsigned IPA
+      # ----------------------------------------
+
       - name: Package unsigned IPA for BrowserStack
         script: |
           mkdir -p "$CM_BUILD_DIR/ipa/Payload"
@@ -54,6 +63,42 @@ workflows:
 
           ls -lh "$CM_BUILD_DIR/SaudTourism-unsigned.ipa"
 
+      # ----------------------------------------
+      # 3. Build iOS Simulator app for Appetize
+      # ----------------------------------------
+
+      - name: Build iOS Simulator app
+        script: |
+          cd client/ios/App
+
+          xcodebuild \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath "$CM_BUILD_DIR/ios-simulator-build" \
+            build \
+            CODE_SIGNING_ALLOWED=NO
+
+      # ----------------------------------------
+      # 4. Package Simulator app as ZIP
+      # ----------------------------------------
+
+      - name: Package iOS Simulator app for Appetize
+        script: |
+          APP_PATH="$CM_BUILD_DIR/ios-simulator-build/Build/Products/Debug-iphonesimulator/App.app"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: iOS Simulator App.app was not generated."
+            exit 1
+          fi
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP_PATH" \
+            "$CM_BUILD_DIR/SaudTourism-iOS-Simulator.zip"
+
+          ls -lh "$CM_BUILD_DIR/SaudTourism-iOS-Simulator.zip"
+
     artifacts:
       - $CM_BUILD_DIR/App.xcarchive
       - $CM_BUILD_DIR/SaudTourism-unsigned.ipa
+      - $CM_BUILD_DIR/SaudTourism-iOS-Simulator.zip
