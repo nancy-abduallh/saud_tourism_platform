@@ -3,22 +3,32 @@ workflows:
     name: SA Tourism Capacitor iOS & Android
     max_build_duration: 60
     instance_type: mac_mini_m2
+
     environment:
-      node: 20
+      node: 22
       xcode: latest
       cocoapods: default
+
     scripts:
+      - name: Verify Node.js
+        script: |
+          node --version
+          npm --version
+
       - name: Install dependencies
         script: |
           cd client
           npm ci
+
       - name: Sync Capacitor native projects
         script: |
           cd client
           npx cap sync
+
       - name: Build iOS simulator / archive (unsigned)
         script: |
           cd client/ios/App
           xcodebuild -scheme App -configuration Release -sdk iphoneos -archivePath $CM_BUILD_DIR/App.xcarchive archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+
     artifacts:
       - $CM_BUILD_DIR/App.xcarchive
