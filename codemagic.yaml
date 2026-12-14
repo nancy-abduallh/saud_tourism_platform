@@ -102,3 +102,58 @@ workflows:
       - $CM_BUILD_DIR/App.xcarchive
       - $CM_BUILD_DIR/SaudTourism-unsigned.ipa
       - $CM_BUILD_DIR/SaudTourism-iOS-Simulator.zip
+
+  release-stores:
+    name: SA Tourism Store Release (Google Play & App Store)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: codemagic_asc
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.satourism.app
+      android_signing:
+        - sa_tourism_keystore
+      groups:
+        - google_play_credentials
+      node: 24
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Install dependencies & sync Capacitor
+        script: |
+          cd client
+          npm ci
+          npx cap sync
+
+      - name: Set up iOS code signing
+        script: |
+          xcode-project use-profiles --project client/ios/App/App.xcodeproj
+
+      - name: Build signed iOS IPA
+        script: |
+          xcode-project build-ipa \
+            --project client/ios/App/App.xcodeproj \
+            --scheme App
+
+      - name: Build signed Android AAB
+        script: |
+          cd client/android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - client/android/app/build/outputs/bundle/release/*.aab
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
