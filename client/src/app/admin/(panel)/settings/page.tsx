@@ -38,6 +38,7 @@ export default function SettingsPage() {
   const [form, setForm] = useState<SiteSettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [refreshingWebhook, setRefreshingWebhook] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
@@ -73,6 +74,8 @@ export default function SettingsPage() {
           moyasarPublishableKey: data.moyasarPublishableKey ?? DEFAULT_SETTINGS.moyasarPublishableKey,
           moyasarSecretKey: data.moyasarSecretKey ?? '',
           hasMoyasarSecretKey: Boolean(data.hasMoyasarSecretKey),
+          moyasarWebhookVerificationCode: data.moyasarWebhookVerificationCode ?? '',
+          moyasarWebhookVerificationAt: data.moyasarWebhookVerificationAt ?? '',
           allowPayLater: data.allowPayLater ?? DEFAULT_SETTINGS.allowPayLater,
           tamaraEnabled: data.tamaraEnabled ?? DEFAULT_SETTINGS.tamaraEnabled,
           tamaraApiToken: data.tamaraApiToken ?? '',
@@ -119,6 +122,24 @@ export default function SettingsPage() {
       showToast('error', err.message || 'فشل حفظ الإعدادات');
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleRefreshWebhookCode() {
+    try {
+      setRefreshingWebhook(true);
+      const data = await api<SiteSettings>('/admin/settings', { auth: true });
+      if (data) {
+        setForm((prev) => ({
+          ...prev,
+          moyasarWebhookVerificationCode: data.moyasarWebhookVerificationCode ?? '',
+          moyasarWebhookVerificationAt: data.moyasarWebhookVerificationAt ?? '',
+        }));
+      }
+    } catch {
+      // Ignore transient polling error
+    } finally {
+      setRefreshingWebhook(false);
     }
   }
 
@@ -454,13 +475,49 @@ export default function SettingsPage() {
             </div>
 
             {/* Webhook Info */}
-            <div className="md:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-              <div className="flex items-center gap-1.5 font-bold text-navy-900">
-                <ShieldCheck size={15} className="text-emerald-600" /> رابط الـ Webhook لإعدادات ميسر:
+            <div className="md:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-3">
+              <div>
+                <div className="flex items-center gap-1.5 font-bold text-navy-900">
+                  <ShieldCheck size={15} className="text-emerald-600" /> رابط الـ Webhook لإعدادات ميسر:
+                </div>
+                <code className="mt-1.5 block rounded-lg bg-white px-3 py-2 font-mono text-[11px] text-slate-700 border border-slate-200" dir="ltr">
+                  https://saudtourism.ksaplatforms.com/api/payments/webhook
+                </code>
               </div>
-              <code className="mt-1.5 block rounded-lg bg-white px-3 py-2 font-mono text-[11px] text-slate-700 border border-slate-200" dir="ltr">
-                https://saudtourism.ksaplatforms.com/api/payments/webhook
-              </code>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5">
+                <div className="space-y-0.5">
+                  <div className="font-bold text-navy-900">كود تفعيل الـ Webhook من ميسر (Verification Code):</div>
+                  {form.moyasarWebhookVerificationCode ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <code
+                        className="rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-sm font-black tracking-widest text-emerald-800"
+                        dir="ltr"
+                      >
+                        {form.moyasarWebhookVerificationCode}
+                      </code>
+                      {form.moyasarWebhookVerificationAt && (
+                        <span className="text-[11px] text-slate-500">
+                          آخر وصول: {new Date(form.moyasarWebhookVerificationAt).toLocaleString('ar-SA')}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-slate-500">
+                      عند الضغط على &quot;Resend code&quot; في لوحة ميسر سيظهر كود التحقق المكون من 6 أرقام هنا تلقائياً.
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleRefreshWebhookCode}
+                  disabled={refreshingWebhook}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-navy-900 hover:bg-slate-100 disabled:opacity-60 cursor-pointer"
+                >
+                  <RefreshCw size={12} className={refreshingWebhook ? 'animate-spin' : ''} />
+                  تحديث الكود
+                </button>
+              </div>
             </div>
           </div>
 

@@ -924,6 +924,8 @@ export interface BookingRecord {
 const MEMORY_BOOKINGS: BookingRecord[] = [];
 const MEMORY_SECRETS: {
   moyasarSecretKey?: string;
+  moyasarWebhookVerificationCode?: string;
+  moyasarWebhookVerificationAt?: string;
   tamaraApiToken?: string;
   tabbySecretKey?: string;
   mispayAppSecret?: string;
@@ -1542,6 +1544,14 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           moyasarPublishableKey: publishableKey,
           moyasarSecretKey: rawSecret ? `••••••••${rawSecret.slice(-4)}` : '',
           hasMoyasarSecretKey: Boolean(rawSecret),
+          moyasarWebhookVerificationCode:
+            map.moyasar_webhook_verification_code ||
+            MEMORY_SECRETS.moyasarWebhookVerificationCode ||
+            '',
+          moyasarWebhookVerificationAt:
+            map.moyasar_webhook_verification_at ||
+            MEMORY_SECRETS.moyasarWebhookVerificationAt ||
+            '',
           allowPayLater: map.allow_pay_later !== undefined ? map.allow_pay_later === '1' || map.allow_pay_later === 'true' : true,
           tamaraEnabled: map.tamara_enabled !== undefined ? map.tamara_enabled === '1' || map.tamara_enabled === 'true' : true,
           tamaraApiToken: rawTamaraToken ? `••••••••${rawTamaraToken.slice(-4)}` : '',
@@ -1572,6 +1582,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     moyasarPublishableKey: envPublishable,
     moyasarSecretKey: envSecret ? `••••••••${envSecret.slice(-4)}` : '',
     hasMoyasarSecretKey: Boolean(envSecret),
+    moyasarWebhookVerificationCode: MEMORY_SECRETS.moyasarWebhookVerificationCode || '',
+    moyasarWebhookVerificationAt: MEMORY_SECRETS.moyasarWebhookVerificationAt || '',
     tamaraApiToken: envTamaraToken ? `••••••••${envTamaraToken.slice(-4)}` : '',
     hasTamaraApiToken: Boolean(envTamaraToken),
     tabbySecretKey: envTabbySecret ? `••••••••${envTabbySecret.slice(-4)}` : '',
@@ -1655,11 +1667,51 @@ export async function getMoyasarServerConfig(): Promise<{
   };
 }
 
+/**
+ * Persists the latest Moyasar webhook verification code received from a
+ * `webhook_verification` event so admins can view it in `/admin/settings`.
+ */
+export async function saveMoyasarWebhookVerification(code: string): Promise<void> {
+  const cleanCode = String(code || '').trim();
+  if (!cleanCode) return;
+  const nowIso = new Date().toISOString();
+  MEMORY_SECRETS.moyasarWebhookVerificationCode = cleanCode;
+  MEMORY_SECRETS.moyasarWebhookVerificationAt = nowIso;
+
+  const p = getPool();
+  if (!p) return;
+  try {
+    await p.query(`
+      CREATE TABLE IF NOT EXISTS site_settings (
+        setting_key VARCHAR(80) NOT NULL PRIMARY KEY,
+        setting_value TEXT NULL,
+        updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+    const pairs: Array<[string, string]> = [
+      ['moyasar_webhook_verification_code', cleanCode],
+      ['moyasar_webhook_verification_at', nowIso],
+    ];
+    for (const [key, val] of pairs) {
+      await p.query(
+        `INSERT INTO site_settings (setting_key, setting_value)
+         VALUES (?, ?)
+         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
+        [key, val],
+      );
+    }
+  } catch {
+    // Non-fatal fallback kept in MEMORY_SECRETS
+  }
+}
+
 export async function updateSiteSettings(settings: Partial<SiteSettings>): Promise<SiteSettings> {
   // Always sync non-secret fields to in-memory fallback
   const {
     moyasarSecretKey,
     hasMoyasarSecretKey: _ignoredMoyasar,
+    moyasarWebhookVerificationCode: _ignoredWebhookCode,
+    moyasarWebhookVerificationAt: _ignoredWebhookAt,
     tamaraApiToken,
     hasTamaraApiToken: _ignoredTamara,
     tabbySecretKey,
@@ -1736,6 +1788,8 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
       ]);
       const ignoredProps = new Set([
         'hasMoyasarSecretKey',
+        'moyasarWebhookVerificationCode',
+        'moyasarWebhookVerificationAt',
         'hasTamaraApiToken',
         'hasTabbySecretKey',
         'hasMispayAppSecret',

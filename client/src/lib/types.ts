@@ -57,6 +57,8 @@ export interface SiteSettings {
   moyasarPublishableKey?: string;
   moyasarSecretKey?: string;
   hasMoyasarSecretKey?: boolean;
+  moyasarWebhookVerificationCode?: string;
+  moyasarWebhookVerificationAt?: string;
   allowPayLater?: boolean;
   // Installment / BNPL Gateways (Tabby, Tamara, MISpay)
   tamaraEnabled?: boolean;

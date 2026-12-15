@@ -69,6 +69,8 @@ export default function MoyasarCheckout({
   useEffect(() => {
     if (!useRealMoyasar) return;
     let cancelled = false;
+    setMpfReady(false);
+    setMpfError('');
 
     const loadCss = () => {
       if (document.getElementById('moyasar-mpf-css')) return;
@@ -82,10 +84,17 @@ export default function MoyasarCheckout({
     const initMoyasar = () => {
       if (cancelled || !window.Moyasar || !containerRef.current) return;
       try {
+        // Isolate Moyasar's Preact DOM mutations (which overwrite element.id to "mysr-form-form-el")
+        // inside a React-unmanaged child container and pass the Element directly.
         containerRef.current.innerHTML = '';
+        const mountEl = document.createElement('div');
+        mountEl.className = 'sa-moyasar-form';
+        mountEl.dir = 'ltr';
+        containerRef.current.appendChild(mountEl);
+
         const origin = window.location.origin;
         window.Moyasar.init({
-          element: '#sa-moyasar-form',
+          element: mountEl,
           amount: Math.round(amountSar * 100),
           currency: 'SAR',
           description: `حجز باقة: ${packageTitle} (${reference})`,
@@ -109,29 +118,38 @@ export default function MoyasarCheckout({
       }
     };
 
+    const handleScriptError = () => {
+      document.getElementById('moyasar-mpf-js')?.remove();
+      if (!cancelled) setMpfError('تعذر الاتصال بخادم بوابة ميسر للدفع.');
+    };
+
     loadCss();
 
+    const existingScript = document.getElementById('moyasar-mpf-js') as HTMLScriptElement | null;
     if (window.Moyasar) {
       initMoyasar();
+    } else if (existingScript) {
+      existingScript.addEventListener('load', initMoyasar);
+      existingScript.addEventListener('error', handleScriptError);
     } else {
-      const existingScript = document.getElementById('moyasar-mpf-js') as HTMLScriptElement | null;
-      if (existingScript) {
-        existingScript.addEventListener('load', initMoyasar);
-      } else {
-        const script = document.createElement('script');
-        script.id = 'moyasar-mpf-js';
-        script.src = 'https://cdn.moyasar.com/mpf/1.14.0/moyasar.js';
-        script.async = true;
-        script.onload = initMoyasar;
-        script.onerror = () => {
-          if (!cancelled) setMpfError('تعذر الاتصال بخادم بوابة ميسر للدفع.');
-        };
-        document.body.appendChild(script);
-      }
+      const script = document.createElement('script');
+      script.id = 'moyasar-mpf-js';
+      script.src = 'https://cdn.moyasar.com/mpf/1.14.0/moyasar.js';
+      script.async = true;
+      script.onload = initMoyasar;
+      script.onerror = handleScriptError;
+      document.body.appendChild(script);
     }
 
     return () => {
       cancelled = true;
+      if (existingScript) {
+        existingScript.removeEventListener('load', initMoyasar);
+        existingScript.removeEventListener('error', handleScriptError);
+      }
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
+      }
     };
   }, [useRealMoyasar, amountSar, packageTitle, reference, publishableKey]);
 
