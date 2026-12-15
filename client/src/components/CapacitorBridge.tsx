@@ -5,7 +5,6 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Network } from '@capacitor/network';
-import { PushNotifications } from '@capacitor/push-notifications';
 import { Share } from '@capacitor/share';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -73,17 +72,8 @@ export default function CapacitorBridge() {
         // Ignore back button listener errors
       }
 
-      try {
-        const perm = await PushNotifications.checkPermissions();
-        if (perm.receive === 'prompt') {
-          await PushNotifications.requestPermissions();
-        }
-        if (perm.receive === 'granted') {
-          await PushNotifications.register();
-        }
-      } catch {
-        // Push notifications require APNs/FCM configuration in native projects
-      }
+      // PushNotifications.register() requires Firebase google-services.json on Android;
+      // calling it without Firebase initialized crashes the app on launch once permission is granted.
     };
 
     setup();
