@@ -63,6 +63,7 @@ export default function Header() {
   const solid = scrolled || pathname !== '/';
 
   const liveStatus = liveSettings?.status || (liveSettings?.isLive ? 'LIVE' : 'UPCOMING');
+  const showLiveInNavbar = liveSettings?.showInNavbar !== false;
 
   const liveNavLabel =
     liveStatus === 'LIVE'
@@ -79,7 +80,9 @@ export default function Header() {
     { href: '/#destinations', label: 'الوجهات', icon: Compass },
     { href: '/#vip', label: 'خدمات VIP', icon: Sparkles },
     { href: '/#testimonials', label: 'آراء الضيوف', icon: Star },
-    { href: '/live', label: liveNavLabel, highlight: true, status: liveStatus, icon: Radio },
+    ...(showLiveInNavbar
+      ? [{ href: '/live', label: liveNavLabel, highlight: true, status: liveStatus, icon: Radio }]
+      : []),
     { href: '/contact', label: 'تواصل معنا', icon: Phone },
   ];
 
@@ -148,6 +151,7 @@ export default function Header() {
           </Link>
 
           {/* Mobile Live Button in upper navbar beside search icon */}
+          {showLiveInNavbar && (
           <Link
             href="/live"
             className={clsx(
@@ -176,6 +180,7 @@ export default function Header() {
               </span>
             )}
           </Link>
+          )}
 
           {/* Mobile Search Icon Button in Navbar */}
           <button

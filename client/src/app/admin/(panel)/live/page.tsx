@@ -700,6 +700,27 @@ export default function AdminLivePage() {
               />
             </div>
 
+            <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <div>
+                <div className="text-sm font-bold text-navy-950">
+                  إظهار زر البث المباشر في شريط التنقل (Navbar)
+                </div>
+                <div className="text-xs text-slate-500">
+                  التحكم في إظهار أو إخفاء زر «تسجيل الحفل / بث مباشر» في القائمة العلوية على الويب والجوال.
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                checked={settings.showInNavbar !== false}
+                onChange={(e) => {
+                  const updated = { ...settings, showInNavbar: e.target.checked };
+                  setSettings(updated);
+                  saveAll(updated, agenda);
+                }}
+                className="h-5 w-5 rounded text-gold-500 focus:ring-gold-400 cursor-pointer"
+              />
+            </div>
+
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-bold text-slate-700">

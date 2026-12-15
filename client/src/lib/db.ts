@@ -2290,10 +2290,15 @@ export async function getLiveSettings(): Promise<LiveStreamSettings> {
   if (p) {
     try {
       await ensureLiveTables(p);
+      try {
+        await p.query('ALTER TABLE live_stream_settings ADD COLUMN show_in_navbar TINYINT(1) DEFAULT 1');
+      } catch {
+        // Column already exists
+      }
       const [rows] = await p.query<any[]>(
         `SELECT id, is_live as isLive, status, title, subtitle, scheduled_at as scheduledAt,
                 stream_url as streamUrl, stream_platform as streamPlatform, recording_url as recordingUrl,
-                banner_enabled as bannerEnabled, banner_text as bannerText, allow_comments as allowComments,
+                banner_enabled as bannerEnabled, show_in_navbar as showInNavbar, banner_text as bannerText, allow_comments as allowComments,
                 viewer_count as viewerCount, auto_detect_viewers as autoDetectViewers, hero_badge as heroBadge
          FROM live_stream_settings
          WHERE id = 1
@@ -2351,6 +2356,7 @@ export async function getLiveSettings(): Promise<LiveStreamSettings> {
           streamPlatform: r.streamPlatform || 'youtube',
           recordingUrl,
           bannerEnabled: Boolean(r.bannerEnabled),
+          showInNavbar: r.showInNavbar !== undefined ? Boolean(r.showInNavbar) : true,
           bannerText,
           allowComments: Boolean(r.allowComments),
           viewerCount: Number(r.viewerCount) || 1420,
@@ -2384,11 +2390,16 @@ export async function updateLiveSettings(s: Partial<LiveStreamSettings>): Promis
   if (p) {
     try {
       await ensureLiveTables(p);
+      try {
+        await p.query('ALTER TABLE live_stream_settings ADD COLUMN show_in_navbar TINYINT(1) DEFAULT 1');
+      } catch {
+        // Column already exists
+      }
       await p.query(
         `INSERT INTO live_stream_settings (
           id, is_live, status, title, subtitle, scheduled_at, stream_url, stream_platform,
-          recording_url, banner_enabled, banner_text, allow_comments, viewer_count, auto_detect_viewers, hero_badge
-        ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          recording_url, banner_enabled, show_in_navbar, banner_text, allow_comments, viewer_count, auto_detect_viewers, hero_badge
+        ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
           is_live = VALUES(is_live),
           status = VALUES(status),
@@ -2399,6 +2410,7 @@ export async function updateLiveSettings(s: Partial<LiveStreamSettings>): Promis
           stream_platform = VALUES(stream_platform),
           recording_url = VALUES(recording_url),
           banner_enabled = VALUES(banner_enabled),
+          show_in_navbar = VALUES(show_in_navbar),
           banner_text = VALUES(banner_text),
           allow_comments = VALUES(allow_comments),
           viewer_count = VALUES(viewer_count),
@@ -2414,6 +2426,7 @@ export async function updateLiveSettings(s: Partial<LiveStreamSettings>): Promis
           DEFAULT_LIVE_SETTINGS.streamPlatform || 'youtube',
           DEFAULT_LIVE_SETTINGS.recordingUrl || null,
           DEFAULT_LIVE_SETTINGS.bannerEnabled ? 1 : 0,
+          DEFAULT_LIVE_SETTINGS.showInNavbar !== false ? 1 : 0,
           DEFAULT_LIVE_SETTINGS.bannerText || null,
           DEFAULT_LIVE_SETTINGS.allowComments ? 1 : 0,
           Number(DEFAULT_LIVE_SETTINGS.viewerCount) || 1420,

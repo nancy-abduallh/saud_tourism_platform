@@ -114,6 +114,7 @@ export interface LiveStreamSettings {
   streamPlatform: 'youtube' | 'vimeo' | 'custom';
   recordingUrl?: string | null;
   bannerEnabled: boolean;
+  showInNavbar?: boolean;
   bannerText: string;
   allowComments: boolean;
   viewerCount?: number;
