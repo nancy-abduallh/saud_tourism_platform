@@ -168,6 +168,49 @@ async function ensureMedicalTablesAndSeed() {
         }
       }
     }
+  } else {
+    // Sync newly added details from medical-center-details.json into existing DB rows
+    // without overwriting admin-edited fields or existing discounts.
+    const details = rawDetailsData as Record<string, MedicalCenterDetail>;
+    const [existingDiscRows] = await p.query<any[]>(
+      'SELECT DISTINCT center_id FROM medical_center_discounts'
+    );
+    const centersWithDiscounts = new Set<string>(
+      (existingDiscRows || []).map((r: any) => String(r.center_id))
+    );
+
+    for (const [id, d] of Object.entries(details)) {
+      if (d.phone || d.mobile || d.address || d.website || d.mapUrl) {
+        await p.query(
+          `UPDATE medical_centers
+           SET
+             phone = COALESCE(NULLIF(phone, ''), ?),
+             mobile = COALESCE(NULLIF(mobile, ''), ?),
+             address = COALESCE(NULLIF(address, ''), ?),
+             website = COALESCE(NULLIF(website, ''), ?),
+             map_url = COALESCE(NULLIF(map_url, ''), ?)
+           WHERE id = ?`,
+          [
+            d.phone || null,
+            d.mobile || null,
+            d.address || null,
+            d.website || null,
+            d.mapUrl || null,
+            id,
+          ]
+        );
+      }
+
+      if (d.discounts?.length && !centersWithDiscounts.has(id)) {
+        for (let k = 0; k < d.discounts.length; k++) {
+          const disc = d.discounts[k];
+          await p.query(
+            'INSERT INTO medical_center_discounts (center_id, label, value, sort_order) VALUES (?, ?, ?, ?)',
+            [id, disc.label, disc.value || '', k]
+          );
+        }
+      }
+    }
   }
 
   medicalTablesInitialized = true;
