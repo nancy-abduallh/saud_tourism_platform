@@ -16,7 +16,6 @@ import StayTypes from '@/components/home/StayTypes';
 import TrendingDestinations from '@/components/home/TrendingDestinations';
 import ExploreCities from '@/components/home/ExploreCities';
 import QuickTripPlanner from '@/components/home/QuickTripPlanner';
-import WeekendDeals from '@/components/home/WeekendDeals';
 import PopularStays from '@/components/home/PopularStays';
 import VipClubBanner from '@/components/home/VipClubBanner';
 import MedicalTourismSection from '@/components/home/MedicalTourismSection';
@@ -113,7 +112,6 @@ export default async function HomePage() {
       {vis.exploreCities !== false && <ExploreCities items={sectionsData.exploreCities} packages={allPackages} />}
       {vis.marquee !== false && <Marquee items={marqueeItems} />}
       {vis.quickTripPlanner !== false && <QuickTripPlanner categories={sectionsData.tripPlanner} />}
-      {vis.weekendDeals !== false && <WeekendDeals deals={sectionsData.weekendDeals} />}
       {vis.featuredPackages !== false && (
         <FeaturedPackages packages={featuredPackages.length > 0 ? featuredPackages : allPackages.slice(0, 8)} />
       )}
