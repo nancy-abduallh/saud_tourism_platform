@@ -76,11 +76,13 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                     className="h-14 w-14 rounded-full object-contain ring-2 ring-gold-400/60 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-105 bg-navy-900"
                   />
                   <div className="flex flex-col items-start text-start leading-tight gap-1">
-                    <img
-                      src="/logo-s.png?v=6"
-                      alt="Soud Trading"
-                      className="h-10 w-10 object-contain drop-shadow-[0_0_2px_rgba(255,220,166,0.95)] drop-shadow-[0_0_8px_rgba(243,171,27,0.5)]"
-                    />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-white via-[#FFFDF8] to-[#FFF3DB] p-1.5 ring-2 ring-gold-400/70 shadow-md shadow-black/30">
+                      <img
+                        src="/logo-s.png?v=6"
+                        alt="Soud Trading"
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
                     <span className="font-display text-[11px] font-semibold tracking-wider text-gold-400">
                       تجارب وباقات سياحية فاخرة
                     </span>

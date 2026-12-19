@@ -42,7 +42,9 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-3 border-b border-white/10 p-5">
           <img src="/logo.png?v=3" alt="Soud Trading" className="h-11 w-11 rounded-full ring-2 ring-gold-500/60" />
           <div className="flex flex-col items-start text-start leading-none">
-            <img src="/logo-s.png?v=6" alt="Soud Trading" className="h-9 w-9 object-contain drop-shadow-[0_0_2px_rgba(255,220,166,0.95)] drop-shadow-[0_0_8px_rgba(243,171,27,0.5)]" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-white via-[#FFFDF8] to-[#FFF3DB] p-1.5 ring-2 ring-gold-500/70 shadow-sm">
+              <img src="/logo-s.png?v=6" alt="Soud Trading" className="h-full w-full object-contain" />
+            </span>
             <div className="text-[10px] text-white/50 mt-1.5">{name}</div>
           </div>
         </div>
