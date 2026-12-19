@@ -34,7 +34,7 @@ export default function AdminLogin() {
       <motion.form initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} onSubmit={submit} className="glass relative w-full max-w-md rounded-3xl p-8 text-white shadow-2xl">
         <img src="/logo.png?v=3" alt="Soud Trading" className="mx-auto mb-3 h-20 w-20 rounded-full ring-2 ring-gold-500/70" />
         <div className="flex flex-col items-center justify-center text-center">
-          <img src="/logo-s.png" alt="Soud Trading" className="h-12 w-12 rounded-2xl bg-[#fafafa] p-1.5 object-contain ring-1 ring-gold-400/60 shadow-md" />
+          <img src="/logo-s.png?v=4" alt="Soud Trading" className="h-12 w-12 object-contain drop-shadow-[0_2px_10px_rgba(255,220,166,0.55)]" />
         </div>
         <h1 className="mt-4 text-center font-display text-xl font-bold text-white/90">لوحة تحكم الإدارة</h1>
         <div className="mt-8 space-y-4">

@@ -94,9 +94,9 @@ export default function NativeFooter({ settings = DEFAULT_SETTINGS }: { settings
                     />
                     <div className="flex flex-col items-start leading-tight gap-1">
                         <img
-                            src="/logo-s.png"
+                            src="/logo-s.png?v=4"
                             alt="Soud Trading"
-                            className="h-10 w-10 rounded-xl bg-[#fafafa] p-1 object-contain ring-1 ring-gold-400/50 shadow-sm"
+                            className="h-10 w-10 object-contain drop-shadow-[0_2px_8px_rgba(255,220,166,0.55)]"
                         />
                         <div className="text-[11px] font-semibold text-gold-400">
                             تجارب وباقات سياحية فاخرة

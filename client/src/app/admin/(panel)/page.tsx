@@ -83,7 +83,7 @@ const DEFAULT_ANALYTICS = {
   ],
   categoryDistribution: [
     { category: 'DESERT', label: 'تخييم وسفاري ومغامرات', count: 6, revenue: 84000, percentage: 38, color: '#d9b563' },
-    { category: 'LUXURY', label: 'تجارب فاخرة وتراثية', count: 5, revenue: 145000, percentage: 31, color: '#0E4D13' },
+    { category: 'LUXURY', label: 'تجارب فاخرة وتراثية', count: 5, revenue: 145000, percentage: 31, color: '#014c21' },
     { category: 'VIP', label: 'جزر ويخوت VIP', count: 3, revenue: 188000, percentage: 19, color: '#4d6ebd' },
     { category: 'UMRAH', label: 'عمرة ملكية', count: 2, revenue: 52400, percentage: 12, color: '#10b981' },
   ],
@@ -431,7 +431,7 @@ export default function PowerBIDashboard() {
                       );
                     }}
                   />
-                  <Area type="monotone" dataKey="revenue" stroke="#F3AB1B" strokeWidth={3} fillOpacity={1} fill="url(#goldRevenue)" dot={{ r: 4, fill: '#0E4D13', stroke: '#F3AB1B', strokeWidth: 2 }} />
+                  <Area type="monotone" dataKey="revenue" stroke="#F3AB1B" strokeWidth={3} fillOpacity={1} fill="url(#goldRevenue)" dot={{ r: 4, fill: '#014c21', stroke: '#F3AB1B', strokeWidth: 2 }} />
                   <Area type="monotone" dataKey="target" stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={2} fillOpacity={0} dot={false} />
                 </AreaChart>
               </ResponsiveContainer>

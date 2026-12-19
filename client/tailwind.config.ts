@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: { 50: '#eef6ef', 100: '#d5ead7', 200: '#add5b1', 300: '#78b87f', 400: '#479850', 500: '#267a30', 600: '#196422', 700: '#125819', 800: '#125C18', 900: '#0E4D13', 950: '#0A3B0E' },
+        navy: { 50: '#eef7f1', 100: '#d3ecdc', 200: '#a7d9bb', 300: '#70be92', 400: '#3c9e68', 500: '#1c7f49', 600: '#0f6535', 700: '#08582a', 800: '#045225', 900: '#014c21', 950: '#013818' },
         gold: { 50: '#fff9ed', 100: '#ffefd1', 200: '#FFDCA6', 300: '#fad17e', 400: '#F3AB1B', 500: '#F3AB1B', 600: '#d48c0d', 700: '#a86a08' },
       },
       fontFamily: {
@@ -16,7 +16,7 @@ const config: Config = {
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg,#FFDCA6 0%,#F3AB1B 50%,#FFDCA6 100%)',
-        'navy-gradient': 'linear-gradient(160deg,#136119 0%,#0E4D13 55%,#0A3B0E 100%)',
+        'navy-gradient': 'linear-gradient(160deg,#06632d 0%,#014c21 55%,#013818 100%)',
       },
       boxShadow: {
         gold: '0 10px 30px -10px rgba(243,171,27,.55)',

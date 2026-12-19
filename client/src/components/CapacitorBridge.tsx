@@ -116,9 +116,9 @@ export default function CapacitorBridge() {
   return (
     <div
       dir="rtl"
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#052207]/95 p-6 text-center backdrop-blur-md"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#013818]/95 p-6 text-center backdrop-blur-md"
     >
-      <div className="w-full max-w-sm rounded-3xl border border-[#F3AB1B]/40 bg-[#0E4D13] p-7 shadow-2xl">
+      <div className="w-full max-w-sm rounded-3xl border border-[#F3AB1B]/40 bg-[#014c21] p-7 shadow-2xl">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#F3AB1B]/60 bg-[#F3AB1B]/15 text-xl font-black text-[#FFDCA6]">
           SA
         </div>
@@ -129,7 +129,7 @@ export default function CapacitorBridge() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="w-full rounded-xl bg-gradient-to-r from-[#FFDCA6] via-[#F3AB1B] to-[#ffe6be] px-5 py-3 text-sm font-black text-[#052207]"
+          className="w-full rounded-xl bg-gradient-to-r from-[#FFDCA6] via-[#F3AB1B] to-[#ffe6be] px-5 py-3 text-sm font-black text-[#013818]"
         >
           إعادة المحاولة
         </button>
