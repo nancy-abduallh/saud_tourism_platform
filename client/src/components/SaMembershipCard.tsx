@@ -27,7 +27,7 @@ export default function SaMembershipCard({
       {/* Subtle golden & emerald ambient glow behind the card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-gold-500/25 via-emerald-400/15 to-sky-400/15 opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-gold-500/25 via-[#014c21]/30 to-[#FFDCA6]/15 opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
       />
 
       {/* Exact proportion rounded card frame (4.8% / 8.2% matches card corner radius at any width) */}
@@ -36,7 +36,7 @@ export default function SaMembershipCard({
         style={{ borderRadius: '4.8% / 8.2%' }}
       >
         <img
-          src="/images/sa-medical-club-card.webp"
+          src="/images/sa-medical-club-card.webp?v=2"
           alt="بطاقة عضوية نادي SA العلاجي - SA MEDICAL CLUB VIP Card"
           width={1200}
           height={709}
