@@ -77,9 +77,9 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                   />
                   <div className="flex flex-col items-start text-start leading-tight gap-1">
                     <img
-                      src="/logo-s.png?v=4"
+                      src="/logo-s.png?v=5"
                       alt="Soud Trading"
-                      className="h-10 w-10 object-contain drop-shadow-[0_2px_8px_rgba(255,220,166,0.55)]"
+                      className="h-10 w-10 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
                     />
                     <span className="font-display text-[11px] font-semibold tracking-wider text-gold-400">
                       تجارب وباقات سياحية فاخرة
