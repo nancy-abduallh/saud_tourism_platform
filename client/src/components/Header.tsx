@@ -100,7 +100,7 @@ export default function Header() {
       <div className="native-header-row container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
         <Link href="/" className="native-brand group flex min-w-0 items-center gap-2.5 sm:gap-3 shrink-0">
           <img src="/logo.png?v=3" alt="Soud Trading" className="native-brand-logo h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
-          <img src="/logo-s.png?v=5" alt="Soud Trading" className="h-9 w-9 md:h-11 md:w-11 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-105" />
+          <img src="/logo-s.png?v=6" alt="Soud Trading" className="h-9 w-9 md:h-11 md:w-11 object-contain drop-shadow-[0_0_2px_rgba(255,220,166,0.95)] drop-shadow-[0_0_8px_rgba(243,171,27,0.5)] transition-transform duration-300 group-hover:scale-105" />
         </Link>
 
         {/* Desktop Navigation Links (Single Line, No Awkward Stacking) */}
