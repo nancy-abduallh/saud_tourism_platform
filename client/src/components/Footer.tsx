@@ -71,7 +71,7 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
                   className="group inline-flex items-center gap-3 transition-transform hover:opacity-95"
                 >
                   <img
-                    src="/logo.png"
+                    src="/logo.png?v=3"
                     alt="SA للسياحة"
                     className="h-14 w-14 rounded-full object-contain ring-2 ring-gold-400/60 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-105 bg-navy-900"
                   />

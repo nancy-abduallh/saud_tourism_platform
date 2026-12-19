@@ -88,7 +88,7 @@ export default function NativeFooter({ settings = DEFAULT_SETTINGS }: { settings
                 {/* Brand */}
                 <div className="flex items-center gap-3">
                     <img
-                        src="/logo.png"
+                        src="/logo.png?v=3"
                         alt="SA للسياحة"
                         className="h-14 w-14 rounded-full bg-navy-900 object-contain ring-2 ring-gold-400/60"
                     />

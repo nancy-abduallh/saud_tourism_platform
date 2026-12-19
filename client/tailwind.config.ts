@@ -5,8 +5,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: { 50: '#eef6ef', 100: '#d5ead7', 200: '#add5b1', 300: '#78b87f', 400: '#479850', 500: '#267a30', 600: '#196422', 700: '#125819', 800: '#0E4D13', 900: '#09380D', 950: '#052207' },
-        gold: { 50: '#fff8eb', 100: '#ffedc9', 200: '#FFDCA6', 300: '#fac96b', 400: '#f7ba40', 500: '#F3AB1B', 600: '#d48c0d', 700: '#a86a08' },
+        navy: { 50: '#eef6ef', 100: '#d5ead7', 200: '#add5b1', 300: '#78b87f', 400: '#479850', 500: '#267a30', 600: '#196422', 700: '#125819', 800: '#125C18', 900: '#0E4D13', 950: '#0A3B0E' },
+        gold: { 50: '#fff9ed', 100: '#ffefd1', 200: '#FFDCA6', 300: '#fad17e', 400: '#F3AB1B', 500: '#F3AB1B', 600: '#d48c0d', 700: '#a86a08' },
       },
       fontFamily: {
         sans: ['Tajawal', 'Cairo', '"Noto Sans Arabic"', 'Arial', 'sans-serif'],
@@ -15,8 +15,8 @@ const config: Config = {
         allura: ['Allura', 'cursive'],
       },
       backgroundImage: {
-        'gold-gradient': 'linear-gradient(135deg,#FFDCA6 0%,#f8c65c 35%,#F3AB1B 70%,#ffe6be 100%)',
-        'navy-gradient': 'linear-gradient(160deg,#136119 0%,#0E4D13 50%,#052207 100%)',
+        'gold-gradient': 'linear-gradient(135deg,#FFDCA6 0%,#F3AB1B 50%,#FFDCA6 100%)',
+        'navy-gradient': 'linear-gradient(160deg,#136119 0%,#0E4D13 55%,#0A3B0E 100%)',
       },
       boxShadow: {
         gold: '0 10px 30px -10px rgba(243,171,27,.55)',

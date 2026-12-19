@@ -40,7 +40,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     <div className="flex min-h-screen bg-slate-100">
       <aside className={clsx('fixed inset-y-0 right-0 z-40 flex w-64 flex-col bg-navy-950 text-white transition-transform lg:static lg:translate-x-0', open ? 'translate-x-0' : 'translate-x-full')}>
         <div className="flex items-center gap-3 border-b border-white/10 p-5">
-          <img src="/logo.png" alt="SA للسياحة" className="h-11 w-11 rounded-full ring-2 ring-gold-500/60" />
+          <img src="/logo.png?v=3" alt="SA للسياحة" className="h-11 w-11 rounded-full ring-2 ring-gold-500/60" />
           <div className="flex flex-col text-start leading-none">
             <span
               className="allura-regular font-allura text-3xl leading-none text-gold-gradient"

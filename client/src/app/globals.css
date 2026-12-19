@@ -240,8 +240,8 @@ html.capacitor-ios {
 /* ---------- Upper navbar: always solid, never see-through ---------- */
 html.capacitor-native .site-header {
   padding-top: var(--native-top-inset);
-  background-color: #052207 !important;
-  background-image: linear-gradient(180deg, #0E4D13 0%, #052207 100%) !important;
+  background-color: #0E4D13 !important;
+  background-image: linear-gradient(180deg, #125C18 0%, #0E4D13 100%) !important;
   border-bottom: 1px solid rgba(243, 171, 27, 0.5) !important;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5) !important;
   -webkit-backdrop-filter: none !important;
@@ -284,7 +284,7 @@ html.capacitor-native body {
 
 html.capacitor-native .mobile-bottom-nav {
   padding-bottom: max(var(--native-bottom-inset), 6px);
-  background: linear-gradient(180deg, rgba(14, 77, 19, 0.98), rgba(5, 34, 7, 1));
+  background: linear-gradient(180deg, rgba(14, 77, 19, 0.98), rgba(10, 59, 14, 1));
   border-top-color: rgba(243, 171, 27, 0.45);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
   -webkit-transform: translateZ(0);

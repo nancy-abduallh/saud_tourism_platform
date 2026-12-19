@@ -68,10 +68,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/logo.png', type: 'image/png' },
+      { url: '/favicon.ico?v=3', sizes: 'any' },
+      { url: '/logo.png?v=3', type: 'image/png' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/apple-touch-icon.png?v=3',
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
@@ -104,7 +104,7 @@ const rootStructuredData = {
       name: 'SA للسياحة',
       alternateName: 'SA Tourism',
       url: BASE_URL,
-      logo: `${BASE_URL}/logo.png`,
+      logo: `${BASE_URL}/logo.png?v=3`,
       image: `${BASE_URL}/images/hero-1.jpg`,
       description:
         'باقات وتجارب سياحية استثنائية في حافة العالم والعلا والبحر الأحمر والدرعية وعسير بخدمات VIP متكاملة.',
