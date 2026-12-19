@@ -363,7 +363,7 @@ export default function PackageBooking({
                 type="checkbox"
                 checked={f.vipAddon}
                 onChange={(e) => set('vipAddon', e.target.checked)}
-                className="h-5 w-5 accent-[#c9a24b]"
+                className="h-5 w-5 accent-[#F3AB1B]"
               />
             </label>
 

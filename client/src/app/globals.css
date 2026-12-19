@@ -35,8 +35,8 @@ body {
 }
 
 ::selection {
-  background: #c9a24b;
-  color: #0a1631;
+  background: #F3AB1B;
+  color: #09380D;
 }
 
 /* Safe Area Insets for iOS & Android Mobile Apps */
@@ -64,12 +64,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #e8cf8a, #c9a24b);
+  background: linear-gradient(180deg, #FFDCA6, #F3AB1B);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #dfb758;
+  background: #f7ba40;
 }
 
 /* Hide scrollbar completely for carousels, tabs, and chip bars */
@@ -125,7 +125,7 @@ body {
   }
 
   .bg-pattern {
-    background-image: radial-gradient(rgba(201, 162, 75, 0.15) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(243, 171, 27, 0.15) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
@@ -142,7 +142,7 @@ body {
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F3AB1B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 1rem center;
     padding-left: 2.5rem !important;
@@ -150,7 +150,7 @@ body {
   }
 
   select option {
-    background-color: #081226 !important;
+    background-color: #09380D !important;
     color: #ffffff !important;
     padding: 12px 16px !important;
     font-size: 14px;
@@ -158,18 +158,18 @@ body {
 
   select.field option {
     background-color: #ffffff !important;
-    color: #0b1733 !important;
+    color: #09380D !important;
   }
 
   select.field-dark option {
-    background-color: #081226 !important;
+    background-color: #09380D !important;
     color: #ffffff !important;
   }
 
   /* Custom Luxury Dropdown Scrollbar */
   .custom-select-menu {
     scrollbar-width: thin;
-    scrollbar-color: #c9a24b rgba(8, 18, 38, 0.4);
+    scrollbar-color: #F3AB1B rgba(14, 77, 19, 0.4);
   }
 
   .custom-select-menu::-webkit-scrollbar {
@@ -177,18 +177,18 @@ body {
   }
 
   .custom-select-menu::-webkit-scrollbar-track {
-    background: rgba(8, 18, 38, 0.5);
+    background: rgba(14, 77, 19, 0.5);
     border-radius: 8px;
     margin: 6px 0;
   }
 
   .custom-select-menu::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #e8cf8a, #c9a24b);
+    background: linear-gradient(180deg, #FFDCA6, #F3AB1B);
     border-radius: 8px;
   }
 
   .custom-select-menu::-webkit-scrollbar-thumb:hover {
-    background: #dfb758;
+    background: #f7ba40;
   }
 
   @keyframes heroProgress {
@@ -240,9 +240,9 @@ html.capacitor-ios {
 /* ---------- Upper navbar: always solid, never see-through ---------- */
 html.capacitor-native .site-header {
   padding-top: var(--native-top-inset);
-  background-color: #060d1f !important;
-  background-image: linear-gradient(180deg, #0b1a3a 0%, #060d1f 100%) !important;
-  border-bottom: 1px solid rgba(217, 181, 99, 0.5) !important;
+  background-color: #052207 !important;
+  background-image: linear-gradient(180deg, #0E4D13 0%, #052207 100%) !important;
+  border-bottom: 1px solid rgba(243, 171, 27, 0.5) !important;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -267,8 +267,8 @@ html.capacitor-native .native-brand-logo {
 html.capacitor-native .native-icon-btn,
 html.capacitor-native .native-live-btn {
   height: 42px;
-  background: rgba(217, 181, 99, 0.16);
-  border: 1px solid rgba(232, 207, 138, 0.55);
+  background: rgba(243, 171, 27, 0.16);
+  border: 1px solid rgba(255, 220, 166, 0.55);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -284,8 +284,8 @@ html.capacitor-native body {
 
 html.capacitor-native .mobile-bottom-nav {
   padding-bottom: max(var(--native-bottom-inset), 6px);
-  background: linear-gradient(180deg, rgba(8, 18, 38, 0.98), rgba(6, 13, 31, 1));
-  border-top-color: rgba(217, 181, 99, 0.45);
+  background: linear-gradient(180deg, rgba(14, 77, 19, 0.98), rgba(5, 34, 7, 1));
+  border-top-color: rgba(243, 171, 27, 0.45);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
@@ -305,7 +305,7 @@ html.capacitor-native .native-bottom-nav-special-icon {
   width: 56px;
   height: 56px;
   border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(6, 13, 31, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(5, 34, 7, 0.96);
 }
 
 /* Scroll-to-top button must sit above the native bottom nav */

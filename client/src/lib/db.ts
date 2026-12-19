@@ -1323,7 +1323,7 @@ export async function getAdminStats() {
       // Category breakdown
       const categoryMap: Record<string, { label: string; count: number; revenue: number; color: string }> = {
         DESERT: { label: 'تخييم وسفاري ومغامرات', count: 0, revenue: 0, color: '#d9b563' },
-        LUXURY: { label: 'تجارب فاخرة وتراثية', count: 0, revenue: 0, color: '#0a1631' },
+        LUXURY: { label: 'تجارب فاخرة وتراثية', count: 0, revenue: 0, color: '#0E4D13' },
         VIP: { label: 'جزر ويخوت VIP', count: 0, revenue: 0, color: '#4d6ebd' },
         UMRAH: { label: 'عمرة ملكية', count: 0, revenue: 0, color: '#10b981' },
       };
@@ -1437,7 +1437,7 @@ export async function getAdminStats() {
     ],
     categoryDistribution: [
       { category: 'DESERT', label: 'تخييم وسفاري ومغامرات', count: 6, revenue: 112000, percentage: 38, color: '#d9b563' },
-      { category: 'LUXURY', label: 'تجارب فاخرة وتراثية', count: 5, revenue: 165000, percentage: 31, color: '#0a1631' },
+      { category: 'LUXURY', label: 'تجارب فاخرة وتراثية', count: 5, revenue: 165000, percentage: 31, color: '#0E4D13' },
       { category: 'VIP', label: 'جزر ويخوت VIP', count: 3, revenue: 147000, percentage: 19, color: '#4d6ebd' },
       { category: 'UMRAH', label: 'عمرة ملكية', count: 2, revenue: 61000, percentage: 12, color: '#10b981' },
     ],

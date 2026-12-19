@@ -409,7 +409,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={form.allowPayLater !== false}
                 onChange={(e) => handleChange('allowPayLater', e.target.checked)}
-                className="h-5 w-5 accent-[#c9a24b]"
+                className="h-5 w-5 accent-[#F3AB1B]"
               />
             </label>
 

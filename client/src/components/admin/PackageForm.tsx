@@ -106,8 +106,8 @@ export default function PackageForm({ id }: { id: string }) {
       <div><label className="label">برنامج الرحلة (سطر لكل يوم: العنوان | الوصف)</label><textarea rows={6} className="field" value={itin} onChange={(e) => setItin(e.target.value)} /></div>
 
       <div className="flex flex-wrap gap-6">
-        <label className="flex items-center gap-2"><input type="checkbox" className="h-5 w-5 accent-[#c9a24b]" checked={!!f.isFeatured} onChange={(e) => set('isFeatured', e.target.checked)} /> باقة مميزة (تظهر في الرئيسية)</label>
-        <label className="flex items-center gap-2"><input type="checkbox" className="h-5 w-5 accent-[#c9a24b]" checked={!!f.isActive} onChange={(e) => set('isActive', e.target.checked)} /> فعّالة</label>
+        <label className="flex items-center gap-2"><input type="checkbox" className="h-5 w-5 accent-[#F3AB1B]" checked={!!f.isFeatured} onChange={(e) => set('isFeatured', e.target.checked)} /> باقة مميزة (تظهر في الرئيسية)</label>
+        <label className="flex items-center gap-2"><input type="checkbox" className="h-5 w-5 accent-[#F3AB1B]" checked={!!f.isActive} onChange={(e) => set('isActive', e.target.checked)} /> فعّالة</label>
       </div>
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <div className="flex justify-end gap-3">

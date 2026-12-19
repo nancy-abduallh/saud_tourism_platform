@@ -187,7 +187,7 @@ export default function PackagesBrowser({ packages, destinations, initial }: Pro
               step={500}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#c9a24b]"
+              className="w-full accent-[#F3AB1B]"
             />
             <div className="mt-1 text-sm font-bold text-navy-900/80">
               حتى {formatPrice(maxPrice)}

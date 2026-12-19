@@ -97,7 +97,7 @@ function FormModal({ endpoint, fields, initial, onClose, onSaved }: { endpoint: 
               {f.type === 'image' ? (
                 <ImageUpload label={f.label} value={v[f.name]} onChange={(url) => setV({ ...v, [f.name]: url })} />
               ) : f.type === 'checkbox' ? (
-                <label className="flex items-center gap-2 pt-7"><input type="checkbox" className="h-5 w-5 accent-[#c9a24b]" checked={!!v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.checked })} /> {f.label}</label>
+                <label className="flex items-center gap-2 pt-7"><input type="checkbox" className="h-5 w-5 accent-[#F3AB1B]" checked={!!v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.checked })} /> {f.label}</label>
               ) : (
                 <>
                   <label className="label">{f.label}</label>

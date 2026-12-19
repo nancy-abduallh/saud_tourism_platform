@@ -219,7 +219,7 @@ export default function PaymentPartners() {
                 value={selectedAmount}
                 onChange={(e) => setSelectedAmount(Number(e.target.value))}
                 aria-label="اختيار مبلغ الباقة لحساب الأقساط"
-                className="w-full h-2 rounded-full bg-slate-200 accent-[#c9a24b] cursor-pointer"
+                className="w-full h-2 rounded-full bg-slate-200 accent-[#F3AB1B] cursor-pointer"
               />
               <div className="flex justify-between text-[9.5px] font-bold text-slate-400" dir="rtl">
                 <span>100 ر.س</span>
