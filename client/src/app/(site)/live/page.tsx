@@ -109,9 +109,15 @@ export default async function LivePage() {
 
       {/* Hero Header */}
       <section className="relative overflow-hidden py-12 md:py-16">
-        <div className="absolute inset-0 bg-pattern opacity-30" />
+        <img
+          src="/images/diriyah-night-palace.jpg"
+          alt="حفل تدشين منصة SA للسياحة"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-900/75 to-navy-950" />
+        <div className="absolute inset-0 bg-pattern opacity-25" />
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold-500/15 blur-3xl" />
-        <div className="absolute -left-32 top-1/2 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
+        <div className="absolute -left-32 top-1/2 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" />
 
         <div className="container-x relative">
           <div className="mx-auto max-w-4xl text-center">

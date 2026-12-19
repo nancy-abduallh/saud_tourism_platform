@@ -224,8 +224,14 @@ export default function MedicalTourismPage() {
     <div dir="rtl" className="min-h-screen bg-slate-50 text-navy-950 pb-24 md:pb-16 overflow-x-clip max-w-full">
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 text-white pt-28 pb-12 sm:pt-32 sm:pb-16">
+        <img
+          src="/images/medical-hero-bg.jpg"
+          alt="الشبكة الطبية في المملكة العربية السعودية"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-900/75 to-navy-950/95" />
         <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-gold-500/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-gold-400/10 blur-3xl" />
 
         <div className="container-x relative z-10 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-white/10 px-4 py-1.5 text-xs font-bold text-gold-300 backdrop-blur-md">
