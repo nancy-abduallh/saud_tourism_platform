@@ -32,18 +32,9 @@ export default function AdminLogin() {
     <main className="relative grid min-h-screen place-items-center overflow-hidden bg-navy-gradient p-4">
       <div className="absolute inset-0 bg-pattern opacity-60" />
       <motion.form initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} onSubmit={submit} className="glass relative w-full max-w-md rounded-3xl p-8 text-white shadow-2xl">
-        <img src="/logo.png?v=3" alt="SA للسياحة" className="mx-auto mb-3 h-20 w-20 rounded-full ring-2 ring-gold-500/70" />
+        <img src="/logo.png?v=3" alt="Soud Trading" className="mx-auto mb-3 h-20 w-20 rounded-full ring-2 ring-gold-500/70" />
         <div className="flex flex-col items-center justify-center text-center">
-          <span
-            className="allura-regular font-allura text-4xl leading-none text-gold-gradient drop-shadow"
-            style={{ fontFamily: '"Allura", cursive' }}
-            dir="ltr"
-          >
-            SA
-          </span>
-          <span className="font-display text-xs font-bold tracking-[0.25em] text-white leading-tight mt-1">
-            للسياحة
-          </span>
+          <img src="/logo-s.png" alt="Soud Trading" className="h-12 w-12 rounded-2xl bg-[#fafafa] p-1.5 object-contain ring-1 ring-gold-400/60 shadow-md" />
         </div>
         <h1 className="mt-4 text-center font-display text-xl font-bold text-white/90">لوحة تحكم الإدارة</h1>
         <div className="mt-8 space-y-4">

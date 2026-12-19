@@ -99,19 +99,8 @@ export default function Header() {
       <LiveBanner settings={liveSettings} />
       <div className="native-header-row container-x flex h-16 md:h-20 items-center justify-between gap-3 xl:gap-6">
         <Link href="/" className="native-brand group flex min-w-0 items-center gap-2.5 sm:gap-3 shrink-0">
-          <img src="/logo.png?v=3" alt="SA للسياحة" className="native-brand-logo h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
-          <div className="flex flex-col text-start leading-none">
-            <span
-              className="allura-regular font-allura text-3xl md:text-4xl leading-none text-gold-gradient drop-shadow-[0_2px_10px_rgba(243,211,122,0.45)]"
-              style={{ fontFamily: '"Allura", cursive' }}
-              dir="ltr"
-            >
-              SA
-            </span>
-            <span className="font-display text-[10px] md:text-[11px] font-bold tracking-[0.25em] text-white leading-tight -mt-0.5">
-              للسياحة
-            </span>
-          </div>
+          <img src="/logo.png?v=3" alt="Soud Trading" className="native-brand-logo h-10 w-10 md:h-12 md:w-12 rounded-full ring-2 ring-gold-500/60 transition-transform duration-300 group-hover:scale-105" />
+          <img src="/logo-s.png" alt="Soud Trading" className="h-9 w-9 md:h-11 md:w-11 rounded-xl bg-[#fafafa] p-1 object-contain ring-1 ring-gold-400/50 shadow-sm transition-transform duration-300 group-hover:scale-105" />
         </Link>
 
         {/* Desktop Navigation Links (Single Line, No Awkward Stacking) */}

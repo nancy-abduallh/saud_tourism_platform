@@ -89,13 +89,17 @@ export default function NativeFooter({ settings = DEFAULT_SETTINGS }: { settings
                 <div className="flex items-center gap-3">
                     <img
                         src="/logo.png?v=3"
-                        alt="SA للسياحة"
+                        alt="Soud Trading"
                         className="h-14 w-14 rounded-full bg-navy-900 object-contain ring-2 ring-gold-400/60"
                     />
-                    <div className="leading-tight">
-                        <div className="font-display text-lg font-black text-white">SA للسياحة</div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-gold-400">
-                            SA TOURISM • تجارب وباقات سياحية فاخرة
+                    <div className="flex flex-col items-start leading-tight gap-1">
+                        <img
+                            src="/logo-s.png"
+                            alt="Soud Trading"
+                            className="h-10 w-10 rounded-xl bg-[#fafafa] p-1 object-contain ring-1 ring-gold-400/50 shadow-sm"
+                        />
+                        <div className="text-[11px] font-semibold text-gold-400">
+                            تجارب وباقات سياحية فاخرة
                         </div>
                     </div>
                 </div>

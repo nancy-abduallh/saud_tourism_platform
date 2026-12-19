@@ -67,20 +67,22 @@ export default function Footer({ settings = DEFAULT_SETTINGS }: { settings?: Sit
               <div className="flex items-center gap-3">
                 <Link
                   href="/"
-                  title="SA للسياحة"
+                  title="Soud Trading"
                   className="group inline-flex items-center gap-3 transition-transform hover:opacity-95"
                 >
                   <img
                     src="/logo.png?v=3"
-                    alt="SA للسياحة"
+                    alt="Soud Trading"
                     className="h-14 w-14 rounded-full object-contain ring-2 ring-gold-400/60 shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-105 bg-navy-900"
                   />
-                  <div className="flex flex-col text-start leading-tight">
-                    <span className="font-display text-xl font-black text-white transition-colors group-hover:text-gold-300">
-                      SA للسياحة
-                    </span>
+                  <div className="flex flex-col items-start text-start leading-tight gap-1">
+                    <img
+                      src="/logo-s.png"
+                      alt="Soud Trading"
+                      className="h-10 w-10 rounded-xl bg-[#fafafa] p-1 object-contain ring-1 ring-gold-400/50 shadow-sm"
+                    />
                     <span className="font-display text-[11px] font-semibold tracking-wider text-gold-400">
-                      SA TOURISM • تجارب وباقات سياحية فاخرة
+                      تجارب وباقات سياحية فاخرة
                     </span>
                   </div>
                 </Link>
