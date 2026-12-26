@@ -47,6 +47,11 @@
   },
   "overrides": {
     "css-what": ">=8.1.0",
-    "tar": ">=8.0.2"
+    "tar": ">=8.0.2",
+    "node-html-parser": ">=9.0.23",
+    "css-select": ">=7.0.0",
+    "domutils": ">=4.1.0",
+    "plist": ">=5.0.1",
+    "glob": ">=15.0.14"
   }
 }
