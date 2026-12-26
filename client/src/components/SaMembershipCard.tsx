@@ -36,7 +36,7 @@ export default function SaMembershipCard({
         style={{ borderRadius: '4.8% / 8.2%' }}
       >
         <img
-          src="/images/sa-medical-club-card.webp?v=2"
+          src="/images/sa-medical-club-card.webp?v=3"
           alt="بطاقة عضوية نادي SA العلاجي - SA MEDICAL CLUB VIP Card"
           width={1200}
           height={709}
